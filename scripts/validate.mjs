@@ -31,10 +31,11 @@ function checkTopic(t, where) {
     for (const f of ["channel", "title", "approach", "why", "misses"]) {
       if (!isStr(c[f])) errors.push(`${cat}: ${f} missing or empty`);
     }
-    if (c.url != null && !/^https:\/\/(www\.)?(youtube\.com|youtu\.be)\//.test(c.url)) {
+    // A candidate with no link cannot be watched, so it is not a candidate.
+    if (!isStr(c.url)) errors.push(`${cat}: url missing — a listed video must link to its own page`);
+    else if (!/^https:\/\/(www\.)?(youtube\.com|youtu\.be)\//.test(c.url)) {
       errors.push(`${cat}: url is not a YouTube link: ${c.url}`);
     }
-    if (c.url === undefined) errors.push(`${cat}: url must be a string or null, not undefined`);
     // The honesty rule: a number only with the date it was read.
     if (c.views != null) {
       if (!isNum(c.views) || c.views < 0) errors.push(`${cat}: views must be a non-negative number or null`);

@@ -1,0 +1,862 @@
+{
+  "NOTES": "Batch B, full coverage. Survey was metadata-level (title, channel, view count, duration, stated scope); no transcripts, so every 'misses' is a scope claim the video's framing supports. Surveyed -> kept: sequences-and-series 14->7 (near saturated for series tests, thin on visual partial sums), eigenvectors-eigenvalues 14->7 (rich at the top, thin in the middle), trigonometry-identities 14->7 (saturated: the market is proof drills and memory tricks, no derivation video found), sampling-and-surveys 15->8 (rich, near saturated), hypothesis-testing 14->7 (rich, near saturated), big-o-complexity 12->6 (near saturated), shortest-paths 12->5 (thin: almost every video is one worked trace), error-correcting-codes 14->8 (rich; modern codes beyond Hamming do not appear at this level), differential-equations-intro 12->5 (thin: tourist guides, few real explanations), game-theory-basics 15->7 (near saturated). Total this pass 136 surveyed, 67 kept; cumulative 401 of the 500 budget. Carried forward on the thin list: expected-value lacks a simulation, functions-and-graphs lacks a real table-graph-formula video, circle-theorems lacks any candidate that proves a theorem badly enough to show the conditions. Least certain: the two game-theory entries that lean on Veritasium and TED-Ed, and trigonometry-identities, where I could not find a single video that derives the set from one source.",
+  "topics": [
+    {
+      "id": "sequences-and-series",
+      "topic": "Sequences and series: when a sum settles",
+      "prereqs": "limits, sigma notation, fractions",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=zg9N2gAf6a4",
+          "channel": "The Organic Chemistry Tutor",
+          "title": "Convergence and Divergence - Introduction to Series",
+          "views": 2068980,
+          "views_on": "2026-11-27",
+          "mins": 16,
+          "approach": "defines a series as a sum of terms and shows convergence through the sequence of partial sums",
+          "why": "the clearest first contact with partial sums, which is the whole machinery",
+          "misses": "tests are listed rather than motivated; no reason is given for why a sum can settle"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=0wefqjpQyKM",
+          "channel": "Dr. Trefor Bazett",
+          "title": "Choosing Which Convergence Test to Apply to 8 Series",
+          "views": 758950,
+          "views_on": "2026-11-27",
+          "mins": 12,
+          "approach": "eight series, each matched to the test that settles it, with the choice argued",
+          "why": "the only one that teaches choosing a test rather than the tests themselves",
+          "misses": "no test is proved; the strategy is heuristic and says so"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=5ejmgwXVSqQ",
+          "channel": "Dr. Trefor Bazett",
+          "title": "Harmonic Series | It diverges, but insanely slowly!",
+          "views": 93607,
+          "views_on": "2026-11-27",
+          "mins": 5,
+          "approach": "shows the harmonic series diverging although its terms go to zero, and names the rate",
+          "why": "the counterexample to every beginner intuition, handled gently",
+          "misses": "divergence only; the p-series family and its threshold are not developed"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=4yyLfrsSXQQ",
+          "channel": "Khan Academy",
+          "title": "Proof: harmonic series diverges | Series | AP Calculus BC | Khan Academy",
+          "views": 219537,
+          "views_on": "2026-11-27",
+          "mins": 7,
+          "approach": "proves divergence by grouping terms into blocks that each exceed one half",
+          "why": "the grouping proof is short enough to reconstruct from memory",
+          "misses": "one series only; no test is abstracted from the argument"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=Dgcoa2yAUfw",
+          "channel": "Tipping Point Math",
+          "title": "The Harmonic Series",
+          "views": 53546,
+          "views_on": "2026-11-27",
+          "mins": 7,
+          "approach": "the harmonic series through the stacked-blocks puzzle",
+          "why": "the only candidate that makes divergence physically visible",
+          "misses": "puzzle only; no partial sums and no convergence criterion"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=qQPNoq-G0e0",
+          "channel": "Infinium",
+          "title": "Sequences and Convergence (Real Analysis)",
+          "views": 19473,
+          "views_on": "2026-11-27",
+          "mins": 7,
+          "approach": "the epsilon-N definition of convergence, with worked sequence limits",
+          "why": "the only rigorous definition here, at a level a beginner can follow",
+          "misses": "no series at all; sums and tests are absent"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=hvIusavrRf8",
+          "channel": "Mathematical Visual Proofs",
+          "title": "Harmonic Sums and Divergence of Harmonic Series (visual proof)",
+          "views": 13109,
+          "views_on": "2026-11-27",
+          "mins": 3,
+          "approach": "a silent visual proof of harmonic divergence in under three minutes",
+          "why": "the fastest correct picture to keep",
+          "misses": "no narration or algebra; nothing explains the grouping"
+        }
+      ],
+      "gap": "none of them shows the partial sums settling on a value and staying there, so convergence is a verdict rather than something the viewer watches happen.",
+      "our_angle": "plot the running total as it grows, and let the viewer predict which of three sums will settle before it does.",
+      "level": "early undergrad",
+      "start": "The Organic Chemistry Tutor — Convergence and Divergence - Introduction to Series",
+      "domain": "Calculus"
+    },
+    {
+      "id": "eigenvectors-eigenvalues",
+      "topic": "Eigenvectors: directions that survive",
+      "prereqs": "matrices as transformations, determinants, solving linear systems",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=PFDu9oVAE-g",
+          "channel": "3Blue1Brown",
+          "title": "Eigenvectors and eigenvalues | Chapter 14, Essence of linear algebra",
+          "views": 6532348,
+          "views_on": "2026-11-27",
+          "mins": 17,
+          "approach": "eigenvectors as the directions a transformation only stretches, then the determinant link",
+          "why": "the standard everything else is measured against: one visual idea, algebra only when needed",
+          "misses": "2D only; the characteristic polynomial is mentioned late and not derived"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=4wTHFmZPhT0",
+          "channel": "Dr. Trefor Bazett",
+          "title": "What eigenvalues and eigenvectors mean geometrically",
+          "views": 230569,
+          "views_on": "2026-11-27",
+          "mins": 9,
+          "approach": "works the geometry on several matrices, including shear and rotation",
+          "why": "the clearest treatment of complex and repeated eigenvalues",
+          "misses": "no applications; the algebra stays at two dimensions"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=ue3yoeZvt8E",
+          "channel": "Leios",
+          "title": "What is an Eigenvector?",
+          "views": 499545,
+          "views_on": "2026-11-27",
+          "mins": 4,
+          "approach": "four-minute definition with a worked example",
+          "why": "the quickest correct statement of the defining equation",
+          "misses": "no picture of a transformation; nothing on why the direction survives"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=1sDBruay100",
+          "channel": "Brain Station Advanced",
+          "title": "No One Taught Eigenvalues & EigenVectors Like This",
+          "views": 415463,
+          "views_on": "2026-11-27",
+          "mins": 9,
+          "approach": "visual build from transformation to eigenvector with the equation at the end",
+          "why": "the best pacing for a first encounter, and the animation earns the definition",
+          "misses": "no repeated or complex eigenvalues; applications absent"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=i8FukKfMKCI",
+          "channel": "Zach Star",
+          "title": "The applications of eigenvectors and eigenvalues | That thing you heard in Endgame has other uses",
+          "views": 1293798,
+          "views_on": "2026-11-27",
+          "mins": 24,
+          "approach": "eigenvalues in PageRank, vibration and stability",
+          "why": "the only candidate that answers why anyone cares",
+          "misses": "applications sketched; no derivation and no practice"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=T9dlEt-L-Ws",
+          "channel": "Mathspark8",
+          "title": "Eigenvalues & Eigenvectors — Finally Explained Visually!",
+          "views": 26037,
+          "views_on": "2026-11-27",
+          "mins": 13,
+          "approach": "a slow visual walk through the definition on several matrices",
+          "why": "the most patient explanation of the invariant direction",
+          "misses": "small channel and no applications; the algebra is thin"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=R13Cwgmpuxc",
+          "channel": "Solid Mechanics Classroom",
+          "title": "Real life example of Eigen values and Eigen vectors",
+          "views": 144765,
+          "views_on": "2026-11-27",
+          "mins": 5,
+          "approach": "a physical vibration example where the eigenvalue is measured",
+          "why": "the only one where an eigenvalue is a physical quantity",
+          "misses": "one engineering example; the general theory is assumed"
+        }
+      ],
+      "gap": "none shows the eigenvector failing to exist, a rotation with no real invariant direction, so complex roots arrive without a picture.",
+      "our_angle": "rotate a square by 90 degrees, ask which arrow stayed pointing the same way, and let the answer be none.",
+      "level": "undergrad",
+      "start": "3Blue1Brown — Eigenvectors and eigenvalues",
+      "domain": "Linear Algebra"
+    },
+    {
+      "id": "trigonometry-identities",
+      "topic": "Trigonometric identities as consequences",
+      "prereqs": "sine, cosine, tangent, the unit circle, basic algebra",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=rS1T_b4WZzA",
+          "channel": "Eddie Woo",
+          "title": "How to Prove Trigonometric Identities (and how not to)",
+          "views": 205740,
+          "views_on": "2026-11-27",
+          "mins": 8,
+          "approach": "shows how to prove an identity and the habits that make a proof invalid",
+          "why": "the only candidate that teaches proof discipline rather than identity recall",
+          "misses": "no derivation of the identities themselves; they are assumed available"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=m1OitPmkydY",
+          "channel": "The Organic Chemistry Tutor",
+          "title": "Trig Identities",
+          "views": 1871368,
+          "views_on": "2026-11-27",
+          "mins": 28,
+          "approach": "a long catalogue of identities with worked verifications",
+          "why": "the most complete reference set in one place",
+          "misses": "presented as a table to use; nothing shows where any identity comes from"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=YYKGkYkKeMM",
+          "channel": "Professor Dave Explains",
+          "title": "Verifying Trigonometric Identities",
+          "views": 450381,
+          "views_on": "2026-11-27",
+          "mins": 9,
+          "approach": "verifies identities step by step, naming the strategy before each",
+          "why": "the clearest worked method for choosing which side to manipulate",
+          "misses": "verification only; derivations are never attempted"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=NK4MlZXepYQ",
+          "channel": "Brian McLogan",
+          "title": "Verifying trigonometric identities, hard with multiple steps",
+          "views": 666649,
+          "views_on": "2026-11-27",
+          "mins": 7,
+          "approach": "harder verifications with several steps, thinking aloud",
+          "why": "the best model of the trial and error a real proof needs",
+          "misses": "no structure taught; success depends on spotting the trick"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=jkpRkOKkaCw",
+          "channel": "Mario's Math Tutoring",
+          "title": "Verifying Trigonometric Identities Easily - Strategy Explained (14 Examples)",
+          "views": 555363,
+          "views_on": "2026-11-27",
+          "mins": 25,
+          "approach": "fourteen examples sorted by strategy",
+          "why": "the best practice bank, organised by the move rather than the identity",
+          "misses": "drill, with no derivation and no proof theory"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=LNm7mus7r8U",
+          "channel": "The Math Sorcerer",
+          "title": "The Best Way to Master Trigonometric Identities",
+          "views": 112502,
+          "views_on": "2026-11-27",
+          "mins": 4,
+          "approach": "advice on committing the identity set to memory efficiently",
+          "why": "the honest option for someone who needs the table in their head",
+          "misses": "memorisation by design; it concedes the identities have no origin"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=74RU56uNwi4",
+          "channel": "bwanamudzo",
+          "title": "Memorizing Trig Identities",
+          "views": 116573,
+          "views_on": "2026-11-27",
+          "mins": 4,
+          "approach": "a mnemonic system for the identities",
+          "why": "the fastest retention trick in the survey, and it says so",
+          "misses": "no mathematics; nothing is proved or derived"
+        }
+      ],
+      "gap": "none starts from one identity and generates the rest, so the set stays a list of facts rather than a system with a single source.",
+      "our_angle": "derive every identity on the page from the angle-sum formula, one line at a time, and show what cannot be reached.",
+      "level": "school → early undergrad",
+      "start": "Eddie Woo — How to Prove Trigonometric Identities (and how not to)",
+      "domain": "Foundations"
+    },
+    {
+      "id": "sampling-and-surveys",
+      "topic": "Samples and surveys: what a sample can tell you",
+      "prereqs": "percentages, the idea of a population",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=Rf-fIpB4D50",
+          "channel": "CrashCourse",
+          "title": "Sampling Methods and Bias with Surveys: Crash Course Statistics #10",
+          "views": 454738,
+          "views_on": "2026-11-27",
+          "mins": 12,
+          "approach": "sampling methods and the biases each invites, with survey examples",
+          "why": "the only one that treats bias as the main subject rather than a footnote",
+          "misses": "no margin of error; the numerical consequence of bias is absent"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=PdXDLNNXPik",
+          "channel": "Khan Academy",
+          "title": "Techniques for random sampling and avoiding bias | Study design | AP Statistics | Khan Academy",
+          "views": 362929,
+          "views_on": "2026-11-27",
+          "mins": 9,
+          "approach": "random sampling techniques and the biases each avoids",
+          "why": "the clearest statement of what makes a sample random",
+          "misses": "no confidence interval; the payoff of randomness is not shown"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=be9e-Q-jC-0",
+          "channel": "Dr Nic's Maths and Stats",
+          "title": "Sampling: Simple Random, Convenience, systematic, cluster, stratified - Statistics Help",
+          "views": 1841279,
+          "views_on": "2026-11-27",
+          "mins": 5,
+          "approach": "five sampling methods defined with examples",
+          "why": "the fastest complete vocabulary pass",
+          "misses": "no bias analysis; the methods are listed without failure modes"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=pTuj57uXWlk",
+          "channel": "Simple Learning Pro",
+          "title": "Types of Sampling Methods (4.1)",
+          "views": 1579876,
+          "views_on": "2026-11-27",
+          "mins": 5,
+          "approach": "sampling methods with simple worked cases",
+          "why": "the best-paced introduction for a first encounter",
+          "misses": "no margin of error and no survey design"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=qbiPkKi0hl8",
+          "channel": "Ez Academy",
+          "title": "Types of Bias | AP Statistics | Ez Academy",
+          "views": 8038,
+          "views_on": "2026-11-27",
+          "mins": 3,
+          "approach": "names the common biases with a one-line example each",
+          "why": "the most complete bias checklist in the survey",
+          "misses": "short and list-like; nothing on detecting a bias in a real sample"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=hlM7zdf7zwU",
+          "channel": "Khan Academy",
+          "title": "Confidence intervals and margin of error | AP Statistics | Khan Academy",
+          "views": 1200118,
+          "views_on": "2026-11-27",
+          "mins": 12,
+          "approach": "confidence intervals as the range a sample supports",
+          "why": "the only candidate that turns a sample into a stated uncertainty",
+          "misses": "no sampling methods; the interval arrives without the design behind it"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=tFWsuO9f74o",
+          "channel": "Dr Nic's Maths and Stats",
+          "title": "Understanding Confidence Intervals: Statistics Help",
+          "views": 2013838,
+          "views_on": "2026-11-27",
+          "mins": 4,
+          "approach": "confidence intervals with the 95 percent idea made concrete",
+          "why": "the clearest intuition for what the interval means",
+          "misses": "no margin of error formula and no survey context"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=NQtcGOhUWB4",
+          "channel": "jbstatistics",
+          "title": "What Factors Affect the Margin of Error? (In a Confidence Interval for One Mean)",
+          "views": 48338,
+          "views_on": "2026-11-27",
+          "mins": 4,
+          "approach": "what moves the margin of error: sample size, spread and confidence level",
+          "why": "the only one that explains the levers rather than the formula",
+          "misses": "no sampling design; a random sample is assumed"
+        }
+      ],
+      "gap": "none takes one survey and changes its sampling scheme, so design and uncertainty are taught as separate subjects that never meet.",
+      "our_angle": "run the same question on a convenience sample and a random one, and show the two answers diverge.",
+      "level": "school → undergrad",
+      "start": "CrashCourse — Sampling Methods and Bias with Surveys",
+      "domain": "Probability & Statistics"
+    },
+    {
+      "id": "hypothesis-testing",
+      "topic": "Hypothesis testing and the p-value",
+      "prereqs": "mean, standard deviation, the normal distribution",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=vemZtEM63GY",
+          "channel": "StatQuest with Josh Starmer",
+          "title": "p-values: What they are and how to interpret them",
+          "views": 1608221,
+          "views_on": "2026-11-27",
+          "mins": 11,
+          "approach": "builds the p-value as the probability of data this extreme under the null",
+          "why": "the best single explanation of what the number is",
+          "misses": "no test procedure; the p-value floats free of a decision"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=0oc49DyA3hU",
+          "channel": "StatQuest with Josh Starmer",
+          "title": "Hypothesis Testing and The Null Hypothesis, Clearly Explained!!!",
+          "views": 902819,
+          "views_on": "2026-11-27",
+          "mins": 15,
+          "approach": "null and alternative hypotheses, then the logic of the test",
+          "why": "the clearest account of why the null is the thing being tested",
+          "misses": "no p-value mechanics; it needs the companion video"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=eyknGvncKLw",
+          "channel": "Dr Nic's Maths and Stats",
+          "title": "P-value in statistics: Understanding the p-value and what it tells us - Statistics Help",
+          "views": 1749204,
+          "views_on": "2026-11-27",
+          "mins": 5,
+          "approach": "the p-value explained with a simulation and a plain-language summary",
+          "why": "the most intuitive route to what the number means",
+          "misses": "no test selection; significance is described, not computed"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=cn4S3QqEBRg",
+          "channel": "Khan Academy",
+          "title": "Idea behind hypothesis testing",
+          "views": 140560,
+          "views_on": "2026-11-27",
+          "mins": 10,
+          "approach": "the logic of assuming the null and asking how surprising the data is",
+          "why": "the best conceptual scaffolding before any formula",
+          "misses": "no calculation and no data example"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=KS6KEWaoOOE",
+          "channel": "Khan Academy",
+          "title": "P-values and significance tests | AP Statistics | Khan Academy",
+          "views": 1045552,
+          "views_on": "2026-11-27",
+          "mins": 8,
+          "approach": "p-values and significance tests with worked examples",
+          "why": "the clearest link from the number to the decision",
+          "misses": "no discussion of what the p-value is not"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=KOJnOCdBr4s",
+          "channel": "Tom Scott",
+          "title": "The null hypothesis",
+          "views": 993710,
+          "views_on": "2026-11-27",
+          "mins": 4,
+          "approach": "the null hypothesis as a general habit of thought",
+          "why": "the only candidate that explains why the null exists at all",
+          "misses": "no statistics; no test and no number"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=ibl85Flpm94",
+          "channel": "This Is Why with Dr. Busti",
+          "title": "P Values Explained Clearly: Statistical vs Clinical Significance",
+          "views": 149031,
+          "views_on": "2026-11-27",
+          "mins": 30,
+          "approach": "statistical versus clinical significance, with effect sizes discussed",
+          "why": "the only one that confronts the misinterpretation problem head-on",
+          "misses": "long and talk-heavy; the mechanics are assumed"
+        }
+      ],
+      "gap": "none shows a true null being rejected by chance alone, so the error rate is described in words but never watched happening.",
+      "our_angle": "run the same experiment a thousand times when nothing is true, and count the false positives live.",
+      "level": "undergrad",
+      "start": "StatQuest with Josh Starmer — p-values: What they are and how to interpret them",
+      "domain": "Probability & Statistics"
+    },
+    {
+      "id": "big-o-complexity",
+      "topic": "Big-O: why growth rate wins",
+      "prereqs": "functions, loops, basic algebra",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=BgLTDT03QtU",
+          "channel": "NeetCode",
+          "title": "Big-O Notation - For Coding Interviews",
+          "views": 837090,
+          "views_on": "2026-11-27",
+          "mins": 21,
+          "approach": "growth rates compared on real code, with the interview framing",
+          "why": "the best bridge from the notation to reading your own program",
+          "misses": "no formal definition; the proofs are absent"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=0oDAlMwTrLo",
+          "channel": "Back To Back SWE",
+          "title": "Asymptotic Notations 101: Big O, Big Omega, & Theta (Asymptotic Analysis Bootcamp)",
+          "views": 423540,
+          "views_on": "2026-11-27",
+          "mins": 23,
+          "approach": "Big O, Omega and Theta defined properly and contrasted",
+          "why": "the only candidate that distinguishes the three notations correctly",
+          "misses": "no code and no practice; it stays formal"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=XMUe3zFhM5c",
+          "channel": "Bro Code",
+          "title": "Learn Big O notation in 6 minutes 📈",
+          "views": 774050,
+          "views_on": "2026-11-27",
+          "mins": 6,
+          "approach": "a six-minute tour of the common complexity classes",
+          "why": "the fastest orientation to the ladder",
+          "misses": "no analysis of code; nothing on deriving a class"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=7NC-iyZ7vpQ",
+          "channel": "Quoc Dat Phung",
+          "title": "How to Prove or Disprove Big-O - Introduction to Computer Science",
+          "views": 110670,
+          "views_on": "2026-11-27",
+          "mins": 19,
+          "approach": "how to prove or disprove a Big-O claim with the definition",
+          "why": "the only one that teaches the inequality a proof needs",
+          "misses": "no code and no intuition for why the class matters"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=g2o22C3CRfU",
+          "channel": "Fireship",
+          "title": "Big-O Notation in 100 Seconds",
+          "views": 667596,
+          "views_on": "2026-11-27",
+          "mins": 2,
+          "approach": "a 100-second summary of the notation",
+          "why": "the fastest possible refresher",
+          "misses": "too fast to learn from; no example"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=_mZXqJwzLf4",
+          "channel": "Jacob Schrum",
+          "title": "Making Sense of Big-Oh, Formally and Intuitively",
+          "views": 1212,
+          "views_on": "2026-11-27",
+          "mins": 27,
+          "approach": "the formal definition and its intuition, worked slowly",
+          "why": "the most rigorous treatment in the survey",
+          "misses": "lecture pace and a tiny audience; no code"
+        }
+      ],
+      "gap": "none puts two algorithms with the same growth rate side by side to show a large constant factor, so 'constants do not matter' is asserted rather than demonstrated.",
+      "our_angle": "time two algorithms in the same class where one is a hundred times slower, and explain why the asymptotics still won.",
+      "level": "school → undergrad",
+      "start": "NeetCode — Big-O Notation - For Coding Interviews",
+      "domain": "Discrete/CS Maths"
+    },
+    {
+      "id": "shortest-paths",
+      "topic": "Shortest paths and the frontier",
+      "prereqs": "graphs, weighted edges, basic programming helps",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=EFg3u_E6eHU",
+          "channel": "Spanning Tree",
+          "title": "How Dijkstra's Algorithm Works",
+          "views": 2124961,
+          "views_on": "2026-11-27",
+          "mins": 9,
+          "approach": "Dijkstra animated step by step with the frontier highlighted",
+          "why": "the clearest picture of the frontier as a growing region",
+          "misses": "no proof and no code; the greedy choice is asserted"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=XB4MIexjvY0",
+          "channel": "Abdul Bari",
+          "title": "3.6 Dijkstra Algorithm - Single Source Shortest Path - Greedy Method",
+          "views": 5075325,
+          "views_on": "2026-11-27",
+          "mins": 19,
+          "approach": "the algorithm derived, then run on a full example with a table",
+          "why": "the most thorough teaching of the mechanics, including the table method",
+          "misses": "no frontier picture; correctness is stated, not argued"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=bZkzH5x0SKU",
+          "channel": "FelixTechTips",
+          "title": "Dijkstras Shortest Path Algorithm Explained | With Example | Graph Theory",
+          "views": 1281920,
+          "views_on": "2026-11-27",
+          "mins": 8,
+          "approach": "a worked example with the priority queue made explicit",
+          "why": "the best link between the algorithm and its data structure",
+          "misses": "one example; no complexity analysis"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=_lHSawdgXpI",
+          "channel": "Michael Sambol",
+          "title": "Dijkstra's algorithm in 3 minutes",
+          "views": 2176232,
+          "views_on": "2026-11-27",
+          "mins": 3,
+          "approach": "a three-minute run through one graph",
+          "why": "the fastest correct trace to check your understanding",
+          "misses": "no explanation of why the greedy step is safe"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=xQ3vjWwFRuI",
+          "channel": "codestorywithMIK",
+          "title": "Dijkstra's Algorithm | PART-1 | Graph Concepts & Qns - 24 | Explanation+Coding",
+          "views": 65215,
+          "views_on": "2026-11-27",
+          "mins": 31,
+          "approach": "implementation-first walkthrough with code and a dry run",
+          "why": "the only candidate that shows the algorithm as a program",
+          "misses": "no theory; correctness and complexity are assumed"
+        }
+      ],
+      "gap": "none gives the exchange argument for why the cheapest frontier node is safe, so Dijkstra's correctness is taken on trust.",
+      "our_angle": "settle a node that is not the cheapest, watch the answer break, and let the proof be the repair.",
+      "level": "undergrad → curious adult",
+      "start": "Spanning Tree — How Dijkstra's Algorithm Works",
+      "domain": "Discrete/CS Maths"
+    },
+    {
+      "id": "error-correcting-codes",
+      "topic": "Error correction: redundancy that survives noise",
+      "prereqs": "binary numbers, a little algebra",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=X8jsijhllIA",
+          "channel": "3Blue1Brown",
+          "title": "But what are Hamming codes? The origin of error correction",
+          "views": 3080752,
+          "views_on": "2026-11-27",
+          "mins": 20,
+          "approach": "redundancy as extra dimensions, then Hamming codes derived",
+          "why": "the only candidate that explains why redundancy can correct rather than merely detect",
+          "misses": "stops at Hamming; modern codes are named only"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=h0jloehRKas",
+          "channel": "Ben Eater",
+          "title": "What is error correction? Hamming codes in hardware",
+          "views": 267682,
+          "views_on": "2026-11-27",
+          "mins": 37,
+          "approach": "builds a Hamming code circuit on a breadboard",
+          "why": "the only one where the parity bits are physical wires you can trace",
+          "misses": "hardware-specific; the general theory is not stated"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=NQ4gLJYspdA",
+          "channel": "Spanning Tree",
+          "title": "Hamming Codes - How Data Corrects Itself",
+          "views": 74443,
+          "views_on": "2026-11-27",
+          "mins": 7,
+          "approach": "Hamming encoding and correction in seven minutes",
+          "why": "the best short worked correction",
+          "misses": "no distance argument; one code only"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=7SVSXiWc0-o",
+          "channel": "ALL ABOUT ELECTRONICS",
+          "title": "Error Correcting Codes: What is Hamming Distance and Minimum Hamming Distance ?",
+          "views": 178299,
+          "views_on": "2026-11-27",
+          "mins": 8,
+          "approach": "Hamming distance and minimum distance defined with examples",
+          "why": "the concept the whole subject rests on, explained cleanly",
+          "misses": "no correction procedure; detection and correction are not separated"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=t4kiy4Dsx5Y",
+          "channel": "ALL ABOUT ELECTRONICS",
+          "title": "How Hamming Code Corrects the Error | Hamming Code Explained",
+          "views": 149144,
+          "views_on": "2026-11-27",
+          "mins": 15,
+          "approach": "works a full Hamming correction, bit by bit",
+          "why": "the most complete correction walkthrough",
+          "misses": "one code; nothing on why the parity positions are powers of two"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=DdMcAUlxh1M",
+          "channel": "Neso Academy",
+          "title": "What is Parity?",
+          "views": 1084976,
+          "views_on": "2026-11-27",
+          "mins": 9,
+          "approach": "parity bits explained with examples",
+          "why": "the clearest first step, since parity is the atom of the subject",
+          "misses": "detection only; no correction"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=AtVWnyDDaDI",
+          "channel": "Neso Academy",
+          "title": "Checksum",
+          "views": 1360767,
+          "views_on": "2026-11-27",
+          "mins": 10,
+          "approach": "checksums explained with a worked sum",
+          "why": "the only candidate covering the other common detection scheme",
+          "misses": "no correction and no link to codes"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=wqJSKHuGfDg",
+          "channel": "Scott Wickersham",
+          "title": "Hamming Code - How To Find Corrupted Bit - Even Parity",
+          "views": 128751,
+          "views_on": "2026-11-27",
+          "mins": 7,
+          "approach": "finding the corrupted bit with even parity, worked",
+          "why": "the shortest practical correction drill",
+          "misses": "one method; no theory"
+        }
+      ],
+      "gap": "none shows a code failing, two bit errors slipping past a single-parity scheme, so the limit of each method is never exhibited.",
+      "our_angle": "transmit a message, flip two bits, and let the decoder confidently produce the wrong answer.",
+      "level": "school → undergrad",
+      "start": "3Blue1Brown — But what are Hamming codes? The origin of error correction",
+      "domain": "Applications"
+    },
+    {
+      "id": "differential-equations-intro",
+      "topic": "Differential equations: a rule about change",
+      "prereqs": "derivatives, integration basics, exponential growth",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=p_di4Zn4wz4",
+          "channel": "3Blue1Brown",
+          "title": "Differential equations, a tourist's guide | DE1",
+          "views": 6347974,
+          "views_on": "2026-11-27",
+          "mins": 27,
+          "approach": "what a differential equation is, then the pendulum and the heat equation visually",
+          "why": "the best tour of what these equations describe, with solutions drawn",
+          "misses": "no solution technique; the methods are shown as pictures"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=ifbaAqfqpc4",
+          "channel": "Zach Star",
+          "title": "This is why you're learning differential equations",
+          "views": 3970878,
+          "views_on": "2026-11-27",
+          "mins": 19,
+          "approach": "why the subject exists, through models in physics and biology",
+          "why": "the strongest motivation in the survey",
+          "misses": "no equation solved; technique absent"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=BSOOBxPyMcE",
+          "channel": "DIBEOS",
+          "title": "Here’s How to Read Differential Equations",
+          "views": 206985,
+          "views_on": "2026-11-27",
+          "mins": 13,
+          "approach": "how to read an equation as a statement about rates",
+          "why": "the only candidate that teaches reading the notation",
+          "misses": "no solving; one interpretation"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=_Hwux1KvqPQ",
+          "channel": "The Synthetic Mind",
+          "title": "The Intuition Behind Differential Equations",
+          "views": 76299,
+          "views_on": "2026-11-27",
+          "mins": 17,
+          "approach": "intuition for what a solution means, built slowly",
+          "why": "the calmest conceptual build",
+          "misses": "no worked example and no method"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=QbkWlNf2Xtw",
+          "channel": "Professor Dave Explains",
+          "title": "Introduction to Differential Equations",
+          "views": 295632,
+          "views_on": "2026-11-27",
+          "mins": 5,
+          "approach": "defines order, linearity and a solution, with examples",
+          "why": "the clearest vocabulary pass before solving",
+          "misses": "no solving technique; classification only"
+        }
+      ],
+      "gap": "none solves one equation three ways, numerically, graphically and analytically, so the choice of method is never presented as a choice.",
+      "our_angle": "take one equation, solve it by all three routes, and compare where each one lies.",
+      "level": "undergrad",
+      "start": "3Blue1Brown — Differential equations, a tourist's guide",
+      "domain": "Calculus"
+    },
+    {
+      "id": "game-theory-basics",
+      "topic": "Game theory: equilibria and rational losses",
+      "prereqs": "basic probability, payoff tables",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=0i7p9DNvtjk",
+          "channel": "William Spaniel",
+          "title": "Game Theory 101: What Is a Nash Equilibrium? (Stoplight Game)",
+          "views": 1388304,
+          "views_on": "2026-11-27",
+          "mins": 6,
+          "approach": "Nash equilibrium through a stoplight game, defined then used",
+          "why": "the cleanest definition-first treatment anywhere",
+          "misses": "no mixed strategies; one equilibrium concept"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=emyi4z-O0ls",
+          "channel": "TED-Ed",
+          "title": "How to outsmart the Prisoner’s Dilemma - Lucas Husted",
+          "views": 4913647,
+          "views_on": "2026-11-27",
+          "mins": 6,
+          "approach": "the prisoner's dilemma dramatised, then escaped",
+          "why": "the best story-led entry, and it shows the dilemma is escapable",
+          "misses": "no formal definition; equilibrium described loosely"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=mScpHTIi-kM",
+          "channel": "Veritasium",
+          "title": "Once you understand game theory, you understand the world.",
+          "views": 28201250,
+          "views_on": "2026-11-27",
+          "mins": 27,
+          "approach": "game theory across auctions, sport and evolution",
+          "why": "the widest tour, and the only one that reaches real institutions",
+          "misses": "popular framing; no worked equilibrium and no formalism"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=tDQ4_W3eUiw",
+          "channel": "Ashley Hodgson",
+          "title": "Nash Equilibrium in 5 Minutes",
+          "views": 387020,
+          "views_on": "2026-11-27",
+          "mins": 5,
+          "approach": "Nash equilibrium in five minutes with a payoff matrix",
+          "why": "the fastest correct worked example",
+          "misses": "no mixed strategies and no discussion of multiple equilibria"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=ewu_7Dmj_18",
+          "channel": "Khan Academy",
+          "title": "More on Nash equilibrium | Game theory and Nash equilibrium | Microeconomics | Khan Academy",
+          "views": 465501,
+          "views_on": "2026-11-27",
+          "mins": 7,
+          "approach": "more on Nash equilibrium with a second example",
+          "why": "the best follow-up once the definition is known",
+          "misses": "assumes the first video; no new concept"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=stzPcqmyhI4",
+          "channel": "William Spaniel",
+          "title": "Game Theory 101 (#4): Pure Strategy Nash Equilibrium and the Stag Hunt",
+          "views": 452325,
+          "views_on": "2026-11-27",
+          "mins": 8,
+          "approach": "pure strategies and the stag hunt's coordination problem",
+          "why": "the only candidate that shows why an equilibrium can be bad",
+          "misses": "one game; mixed strategies absent"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=-RiZiTz2hWA",
+          "channel": "Ashley Hodgson",
+          "title": "Mixed Strategies Nash Equilibrium: Intuition",
+          "views": 89658,
+          "views_on": "2026-11-27",
+          "mins": 10,
+          "approach": "mixed strategies and why randomness can be rational",
+          "why": "the only candidate covering mixed equilibria",
+          "misses": "intuition only; no computation of a mixed equilibrium"
+        }
+      ],
+      "gap": "none shows a game with two equilibria and asks which one players actually reach, so equilibrium selection is never the problem.",
+      "our_angle": "give two equilibria with different payoffs and see whether the room finds the good one.",
+      "level": "school → curious adult",
+      "start": "William Spaniel — Game Theory 101: What Is a Nash Equilibrium?",
+      "domain": "Applications"
+    }
+  ]
+}

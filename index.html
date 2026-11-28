@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>math-learning — which video, and what it leaves out</title>
+<meta name="description" content="A curated map of maths videos by topic, with the gap each one leaves open.">
+<style>
+  :root{
+    --bg:#0d1117; --panel:#161b22; --line:#24303f; --ink:#e6edf3; --dim:#9aa7b4;
+    --accent:#7ee787; --warn:#ffa657; --link:#79c0ff;
+  }
+  @media (prefers-color-scheme: light){
+    :root{ --bg:#fbfcfd; --panel:#fff; --line:#e3e8ee; --ink:#12181f; --dim:#5b6672;
+           --accent:#137333; --warn:#9a4b00; --link:#0b5cad; }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font:16px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  header{padding:2.2rem 1.2rem 1.2rem;max-width:960px;margin:0 auto}
+  h1{font-size:clamp(1.6rem,4vw,2.4rem);margin:0 0 .4rem;letter-spacing:-.02em}
+  .sub{color:var(--dim);margin:0 0 1.2rem;max-width:52ch}
+  .stat{display:flex;gap:1.4rem;flex-wrap:wrap;color:var(--dim);font-size:.86rem;
+        border-top:1px solid var(--line);padding-top:.8rem}
+  .stat b{color:var(--ink);font-weight:600}
+  main{max-width:960px;margin:0 auto;padding:0 1.2rem 4rem}
+  .tools{display:flex;gap:.6rem;flex-wrap:wrap;margin:1.4rem 0 1rem}
+  input[type=search]{flex:1 1 260px;padding:.6rem .8rem;border-radius:8px;border:1px solid var(--line);
+        background:var(--panel);color:var(--ink);font:inherit}
+  input[type=search]:focus{outline:2px solid var(--link);outline-offset:1px}
+  .pill{padding:.6rem .9rem;border-radius:999px;border:1px solid var(--line);background:var(--panel);
+        color:var(--dim);font:inherit;font-size:.86rem;cursor:pointer}
+  .pill[aria-pressed=true]{color:var(--ink);border-color:var(--link)}
+  section{margin:2rem 0 0}
+  .topic{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:1.1rem 1.2rem;margin:0 0 1rem}
+  .topic h2{margin:0 0 .2rem;font-size:1.15rem;letter-spacing:-.01em}
+  .pre{color:var(--dim);font-size:.84rem;margin:0 0 .9rem}
+  .cand{border-top:1px solid var(--line);padding:.85rem 0 0;margin:.85rem 0 0}
+  .cand:first-of-type{border-top:0;margin-top:0;padding-top:0}
+  .cand h3{margin:0 0 .15rem;font-size:1rem;font-weight:600}
+  .cand h3 a{color:var(--link);text-decoration:none}
+  .cand h3 a:hover{text-decoration:underline}
+  .meta{color:var(--dim);font-size:.8rem;margin:0 0 .4rem}
+  .meta .na{color:var(--warn)}
+  .why{font-size:.92rem;margin:.25rem 0}
+  .misses{font-size:.92rem;margin:.25rem 0;color:var(--ink)}
+  .misses .lab{color:var(--warn);font-weight:600}
+  .why .lab{color:var(--accent);font-weight:600}
+  .closing{margin-top:1rem;padding-top:.85rem;border-top:1px dashed var(--line)}
+  .closing p{margin:.3rem 0;font-size:.92rem}
+  .closing .lab{color:var(--dim);font-weight:600;font-size:.78rem;letter-spacing:.04em;text-transform:uppercase}
+  footer{max-width:960px;margin:0 auto;padding:0 1.2rem 3rem;color:var(--dim);font-size:.8rem;
+         border-top:1px solid var(--line);padding-top:1rem}
+  footer a{color:var(--link)}
+  .empty{color:var(--dim);padding:2rem 0}
+  @media (max-width:560px){ .stat{gap:1rem} }
+</style>
+</head>
+<body>
+<header>
+  <h1>Which video, and what it leaves out</h1>
+  <p class="sub">A topic-by-topic map of maths videos. Every entry says what it does, why it earns a
+  place, and the gap it leaves open — because the gap is the useful part.</p>
+  <div class="stat" id="stat"></div>
+</header>
+<main>
+  <div class="tools">
+    <input id="q" type="search" placeholder="Search a topic, a channel, a claim…" aria-label="Search">
+    <button class="pill" id="measured" aria-pressed="false">Measured only</button>
+  </div>
+  <div id="out"></div>
+</main>
+<footer>
+  <p>View counts are dated observations, not search demand. Anything unmeasured says
+  <span class="na">not measured</span> instead of a guess. Sources and observation dates live in
+  <a href="SOURCES.md">SOURCES.md</a>; the data is <a href="topics.json">topics.json</a>.</p>
+</footer>
+<script>
+const fmt = n => n == null ? null : n >= 1e6 ? (n/1e6).toFixed(n >= 1e7 ? 0 : 1).replace(/\.0$/,'') + 'M'
+                        : n >= 1e3 ? Math.round(n/1e3) + 'K' : String(n);
+let DATA = [];
+const out = document.getElementById('out');
+const q = document.getElementById('q');
+const measuredBtn = document.getElementById('measured');
+let measuredOnly = false;
+
+function esc(s){ return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+function card(t){
+  const cands = t.candidates.map(c => {
+    const v = c.views == null
+      ? `<span class="na">not measured</span>`
+      : `${fmt(c.views)} views <span aria-hidden="true">·</span> <span title="count read on ${esc(c.views_on||'')}">${esc(c.views_on||'undated')}</span>`;
+    const mins = c.mins ? ` · ${c.mins} min` : '';
+    const title = c.url
+      ? `<a href="${esc(c.url)}" target="_blank" rel="noopener noreferrer">${esc(c.title)}</a>`
+      : esc(c.title);
+    return `<div class="cand">
+      <h3>${title}</h3>
+      <p class="meta">${esc(c.channel)} · ${v}${mins}</p>
+      <p class="why"><span class="lab">Why:</span> ${esc(c.why)}</p>
+      <p class="misses"><span class="lab">Misses:</span> ${esc(c.misses)}</p>
+    </div>`;
+  }).join('');
+  return `<section class="topic" data-id="${esc(t.id)}">
+    <h2>${esc(t.topic)}</h2>
+    <p class="pre">Assumes: ${esc(t.prereqs)}</p>
+    ${cands}
+    <div class="closing">
+      <p><span class="lab">The gap</span><br>${esc(t.gap)}</p>
+      <p><span class="lab">Our angle</span><br>${esc(t.our_angle)}</p>
+    </div>
+  </section>`;
+}
+
+function render(){
+  const term = q.value.trim().toLowerCase();
+  const hits = DATA.filter(t => {
+    if (measuredOnly && !t.candidates.some(c => c.views != null)) return false;
+    if (!term) return true;
+    const hay = [t.topic, t.gap, t.our_angle, t.prereqs,
+      ...t.candidates.flatMap(c => [c.channel, c.title, c.why, c.misses])].join(' ').toLowerCase();
+    return hay.includes(term);
+  });
+  out.innerHTML = hits.length ? hits.map(card).join('')
+    : `<p class="empty">Nothing matches “${esc(q.value)}”. The repo has ${DATA.length} topics so far.</p>`;
+  const cands = DATA.reduce((n,t) => n + t.candidates.length, 0);
+  const measured = DATA.reduce((n,t) => n + t.candidates.filter(c => c.views != null).length, 0);
+  document.getElementById('stat').innerHTML =
+    `<span><b>${DATA.length}</b> topics</span>
+     <span><b>${cands}</b> videos mapped</span>
+     <span><b>${measured}</b> with a dated view count</span>
+     <span><b>${DATA.length}</b> gaps, one per topic</span>`;
+}
+
+q.addEventListener('input', render);
+measuredBtn.addEventListener('click', () => {
+  measuredOnly = !measuredOnly;
+  measuredBtn.setAttribute('aria-pressed', String(measuredOnly));
+  render();
+});
+
+fetch('topics.json', {cache:'no-store'})
+  .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .then(d => { DATA = d; render(); })
+  .catch(() => {
+    out.innerHTML = '<p class="empty">Could not load <code>topics.json</code>. Serve this folder over HTTP ' +
+      '(for example <code>python3 -m http.server</code>) rather than opening the file directly.</p>';
+  });
+</script>
+</body>
+</html>

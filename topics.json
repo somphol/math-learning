@@ -890,6 +890,17 @@
         "misses": "no graph at all, so the picture the topic promises never appears"
       },
       {
+        "url": "https://www.youtube.com/watch?v=ACZDnF8-9Ks",
+        "channel": "Mr. Harrington's Math",
+        "title": "Multiple Representations of Functions",
+        "views": 54133,
+        "views_on": "2026-11-27",
+        "mins": 5,
+        "approach": "shows one rule as a table, a graph, an equation and a mapping, then translates between them",
+        "why": "the only candidate that treats the four representations as one object rather than four skills",
+        "misses": "each translation is demonstrated, never justified; nothing says why a table cannot always become a formula"
+      },
+      {
         "url": "https://www.youtube.com/watch?v=EjsQWKq-dGQ",
         "channel": "Professor Dave Explains",
         "title": "Graphing Algebraic Functions: Domain and Range, Maxima and Minima",
@@ -899,20 +910,9 @@
         "approach": "sketches the standard function families and reads domain, range and extrema off each shape",
         "why": "the best bridge from a formula to what its curve actually does",
         "misses": "each family gets a sketch, but nothing explains why the curve has that shape"
-      },
-      {
-        "url": "https://www.youtube.com/watch?v=KirGQOwjBVI",
-        "channel": "The Organic Chemistry Tutor",
-        "title": "Domain and Range of a Function From a Graph",
-        "views": 2412945,
-        "views_on": "2026-11-27",
-        "mins": 13,
-        "approach": "worked examples of reading domain and range off a drawn graph, in interval notation",
-        "why": "the notation is taught properly, which is exactly where most learners fall down",
-        "misses": "no function is ever defined; you learn to read the box without opening it"
       }
     ],
-    "gap": "none of them shows the same rule in three costumes — table, graph, formula — so the graph stays an alternative to the algebra rather than the same object seen from the side.",
+    "gap": "no candidate shows a function that models a real situation, where deciding the domain is the hard part and the formula is the easy part.",
     "our_angle": "one rule, three representations side by side, and a viewer asked to move between them until the mapping stops being a metaphor.",
     "level": "school",
     "start": "mathantics — Algebra Basics: What Are Functions?",
@@ -935,26 +935,37 @@
         "misses": "no log laws; multiplication and division are left for the next part"
       },
       {
-        "url": "https://www.youtube.com/watch?v=LRbi_pMX1DM",
-        "channel": "The Organic Chemistry Tutor",
-        "title": "Logarithms Explained Rules & Properties, Condense, Expand, Graphing & Solving Equations Introduction",
-        "views": 2463404,
+        "url": "https://www.youtube.com/watch?v=bowrJ31ojOg",
+        "channel": "Math and Science",
+        "title": "06 - Proving the Logarithm (Log) Rules - Understand Logarithm Rules & Laws of Logarithms",
+        "views": 164273,
         "views_on": "2026-11-27",
-        "mins": 84,
-        "approach": "a full course: properties, condensing, expanding, graphing and solving",
-        "why": "the only complete reference here, and every law gets worked examples",
-        "misses": "laws are stated and drilled, never derived; the exponent link is asserted once and dropped"
+        "mins": 17,
+        "approach": "proves each log law by converting to exponents and applying the exponent rules",
+        "why": "the only candidate that actually derives the laws, which is the whole claim of the topic",
+        "misses": "proofs are clean but abstract; no numeric check and no graph, so the result stays formal"
       },
       {
-        "url": "https://www.youtube.com/watch?v=G1iX0sIjd2E",
-        "channel": "Kevinmathscience",
-        "title": "Log Laws Algebra",
-        "views": 92452,
+        "url": "https://www.youtube.com/watch?v=6bkB92-1JHM",
+        "channel": "Eddie Woo",
+        "title": "Proof: Law of Adding Logarithms",
+        "views": 26993,
         "views_on": "2026-11-27",
-        "mins": 11,
-        "approach": "log laws practised as algebra on exam-style expressions",
-        "why": "the fastest drill for turning a law into a fluent move",
-        "misses": "no graphs and no definition; it assumes you already know what a logarithm is"
+        "mins": 6,
+        "approach": "proves the addition law in six minutes by writing both logs as powers of the same base",
+        "why": "the shortest complete derivation anywhere in the survey, and the step is fully written",
+        "misses": "one law only; the subtraction and power laws are never proved here"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=Jtv9Lnf7Zw8",
+        "channel": "The Organic Chemistry Tutor",
+        "title": "Properties of Logarithms",
+        "views": 1289591,
+        "views_on": "2026-11-27",
+        "mins": 6,
+        "approach": "states the properties and demonstrates each with a quick numerical example",
+        "why": "the best compact reference: every law in six minutes with a number attached",
+        "misses": "laws are checked numerically but never proved; the exponent origin is asserted"
       },
       {
         "url": "https://www.youtube.com/watch?v=zzu2POfYv0Y",
@@ -968,7 +979,7 @@
         "misses": "stops before any law; you finish unable to combine two logs"
       }
     ],
-    "gap": "no candidate derives the log laws from the exponent laws on screen; they are listed as properties, so the reader never sees that nothing new was added.",
+    "gap": "none of them confronts the forbidden move, that log(A+B) is not log A + log B, so the error everyone actually makes is never named.",
     "our_angle": "write the exponent laws on one side, turn the page, and let each log law appear as the same line read right to left.",
     "level": "school → early undergrad",
     "start": "Eddie Woo — Introduction to Logarithms (1 of 2: Definition)",
@@ -991,15 +1002,26 @@
         "misses": "proofs are sketched; the inscribed angle theorem is stated, never derived"
       },
       {
-        "url": "https://www.youtube.com/watch?v=XUus6-9E9sQ",
-        "channel": "EasiAsPi",
-        "title": "Everything About Circle Theorems - In 3 minutes!",
-        "views": 3422639,
+        "url": "https://www.youtube.com/watch?v=MyzGVbCHh5M",
+        "channel": "Khan Academy",
+        "title": "Inscribed angle theorem proof | High School Geometry | High School Math | Khan Academy",
+        "views": 622619,
         "views_on": "2026-11-27",
-        "mins": 4,
-        "approach": "every theorem animated in under three minutes",
-        "why": "the fastest overview, and the one that shows the whole family at once",
-        "misses": "no worked example, so nothing shows which theorem a given diagram needs"
+        "mins": 14,
+        "approach": "proves the inscribed angle theorem from a central angle, one case at a time",
+        "why": "the only candidate that proves a theorem rather than quoting it, and the proof is drawable from memory",
+        "misses": "the case split is compressed; you do not see why the extra cases are needed"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=aNLwD4yyL0I",
+        "channel": "corbettmaths",
+        "title": "Angles in a Cyclic Quadrilateral Proof",
+        "views": 112420,
+        "views_on": "2026-11-27",
+        "mins": 2,
+        "approach": "proves opposite angles of a cyclic quadrilateral sum to 180 degrees in two minutes",
+        "why": "the cleanest short proof in the topic: three facts, one line each",
+        "misses": "too fast to learn from cold, and the converse (the test for cyclicity) is absent"
       },
       {
         "url": "https://www.youtube.com/watch?v=u2OYPDu_mhk",
@@ -1024,7 +1046,7 @@
         "misses": "no cyclic quadrilaterals and no alternate segment; the theorem set is incomplete"
       }
     ],
-    "gap": "every candidate lists the theorems to apply; none shows one chase done twice, once by theorem and once from first principles, so the results stay rules rather than consequences.",
+    "gap": "none of them breaks a condition on purpose, so the hypotheses of each theorem are never tested by watching the conclusion fail.",
     "our_angle": "one diagram, five theorems, each falling out of drawing a single extra radius — the same move every time.",
     "level": "school",
     "start": "1st Class Maths — Circle Theorems - GCSE Higher Maths",
@@ -1035,6 +1057,17 @@
     "topic": "Vectors in the plane and the dot product",
     "prereqs": "coordinates, Pythagoras, basic trigonometry",
     "candidates": [
+      {
+        "url": "https://www.youtube.com/watch?v=Ej3ZVxljJfo",
+        "channel": "FloatyMonkey",
+        "title": "Everything You Need to Know About VECTORS",
+        "views": 2161765,
+        "views_on": "2026-11-27",
+        "mins": 18,
+        "approach": "arrows, components, addition and scalar multiplication built in one continuous lesson",
+        "why": "the most complete single-video foundation, with the geometry kept alongside the arithmetic",
+        "misses": "the dot product arrives late and is left as a formula; projection is not shown"
+      },
       {
         "url": "https://www.youtube.com/watch?v=LyGKycYT2v0",
         "channel": "3Blue1Brown",
@@ -1069,21 +1102,21 @@
         "misses": "projection is mentioned but never drawn, and the duality idea is absent"
       },
       {
-        "url": "https://www.youtube.com/watch?v=BcxfxvYCL1g",
-        "channel": "Looking Glass Universe",
-        "title": "The meaning of the dot product | Linear algebra makes sense",
-        "views": 116316,
+        "url": "https://www.youtube.com/watch?v=afHTz7jrmGo",
+        "channel": "Dr. Will Wood",
+        "title": "Where Does the Dot Product Cosine Formula Come From?",
+        "views": 17721,
         "views_on": "2026-11-27",
-        "mins": 13,
-        "approach": "rebuilds the dot product from the question it ought to answer",
-        "why": "the strongest conceptual build for someone who has only memorised the formula",
-        "misses": "little numerical practice, and the cosine formula is justified loosely"
+        "mins": 2,
+        "approach": "derives the cosine form of the dot product from the law of cosines",
+        "why": "the only candidate that answers why the formula contains cos, in two minutes",
+        "misses": "no picture or worked example; it is a derivation and nothing else"
       }
     ],
-    "gap": "none of them uses the dot product to answer a question about a drawing — an angle, a projection, a shadow — so the operation stays algebraic even when the video is visual.",
+    "gap": "no candidate computes an angle in a real figure with it, so the dot product ends as a formula you can derive but have never used to measure anything.",
     "our_angle": "one arrow, one shadow: compute the dot product as the length of the shadow before the operation is ever named.",
     "level": "school → undergrad",
-    "start": "3Blue1Brown — Dot products and duality",
+    "start": "FloatyMonkey — Everything You Need to Know About VECTORS",
     "domain": "Geometry"
   },
   {
@@ -1091,6 +1124,17 @@
     "topic": "The epsilon-delta definition of a limit",
     "prereqs": "absolute value, inequalities, what a limit informally means",
     "candidates": [
+      {
+        "url": "https://www.youtube.com/watch?v=-ejyeII0i5c",
+        "channel": "Khan Academy",
+        "title": "Epsilon-delta limit definition 1 | Limits | Differential Calculus | Khan Academy",
+        "views": 1333209,
+        "views_on": "2026-11-27",
+        "mins": 13,
+        "approach": "builds the definition from the idea of getting arbitrarily close, with the inequalities written out",
+        "why": "the best balance of motivation and rigour, and the one to watch before any template proof",
+        "misses": "the delta search is done for you; the failure case is never tried"
+      },
       {
         "url": "https://www.youtube.com/watch?v=DdtEQk_DHQs",
         "channel": "blackpenredpen",
@@ -1123,23 +1167,12 @@
         "approach": "template proofs: state epsilon, choose delta, verify the inequality",
         "why": "the cleanest procedure for writing one under time pressure",
         "misses": "procedure without motivation; nothing on why the order of the quantifiers matters"
-      },
-      {
-        "url": "https://www.youtube.com/watch?v=AEIXlrLD2RY",
-        "channel": "The Math Sorcerer",
-        "title": "How to Write a Delta Epsilon Proof",
-        "views": 44594,
-        "views_on": "2026-11-27",
-        "mins": 4,
-        "approach": "one delta-epsilon proof written out line by line",
-        "why": "the shortest complete example to copy while practising",
-        "misses": "one example only, and no diagram of the epsilon band around the limit"
       }
     ],
-    "gap": "no candidate shows a choice of epsilon that fails, so the definition is only ever satisfied and never tested, and the quantifier order stays a sentence to memorise.",
+    "gap": "every candidate works near a point where the function is continuous and tame, so the definition is never tested on something that oscillates.",
     "our_angle": "hand the viewer a wrong delta, let the proof break in public, and make the correct choice feel forced.",
     "level": "undergrad",
-    "start": "blackpenredpen — epsilon-delta definition ultimate introduction",
+    "start": "Khan Academy — Epsilon-delta limit definition 1",
     "domain": "Calculus"
   },
   {
@@ -1148,37 +1181,37 @@
     "prereqs": "differentiation, the chain rule, setting up a formula from a description",
     "candidates": [
       {
-        "url": "https://www.youtube.com/watch?v=lx8RcYcYVuU",
-        "channel": "The Organic Chemistry Tutor",
-        "title": "Optimization Problems - Calculus",
-        "views": 2074106,
+        "url": "https://www.youtube.com/watch?v=dam16G6cZ8k",
+        "channel": "Khan Academy",
+        "title": "Optimization: profit | Applications of derivatives | AP Calculus AB | Khan Academy",
+        "views": 353237,
         "views_on": "2026-11-27",
-        "mins": 65,
-        "approach": "a long run of word problems — fences, boxes, cylinders — each set up then solved",
-        "why": "the only place with enough setups to learn the modelling half, which is the hard half",
-        "misses": "the second derivative test is applied mechanically, and endpoints and constraints are hand-waved"
+        "mins": 11,
+        "approach": "maximises profit from a revenue and cost model, then interprets the answer",
+        "why": "the only candidate where the quantity being maximised is a real number with units",
+        "misses": "one model only; the constraint is given and the endpoints are never checked"
       },
       {
-        "url": "https://www.youtube.com/watch?v=V239IIoGVT8",
-        "channel": "The Organic Chemistry Tutor",
-        "title": "Relative Extrema, Local Maximum and Minimum, First Derivative Test, Critical Points - Calculus",
-        "views": 1678154,
-        "views_on": "2026-11-27",
-        "mins": 12,
-        "approach": "critical points, the first derivative test, and sign charts",
-        "why": "the clearest statement of how a sign change certifies a maximum",
-        "misses": "no applied problem; the test is never used to answer a question about a real quantity"
-      },
-      {
-        "url": "https://www.youtube.com/watch?v=pvLj1s7SOtk",
+        "url": "https://www.youtube.com/watch?v=q1U6AmIa_uQ",
         "channel": "Professor Dave Explains",
-        "title": "Finding Local Maxima and Minima by Differentiation",
-        "views": 1117981,
+        "title": "Optimization Problems in Calculus",
+        "views": 324621,
         "views_on": "2026-11-27",
-        "mins": 6,
-        "approach": "local maxima and minima read off curves by differentiating",
-        "why": "the best visual link between a turning point and a zero of the derivative",
-        "misses": "local only; global maxima on a closed interval are never discussed"
+        "mins": 11,
+        "approach": "sets up and solves several classic problems: fences, boxes, distances",
+        "why": "the clearest teaching of the setup step, which is where learners actually fail",
+        "misses": "the second derivative test is applied without discussion, and global versus local is blurred"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=cUMvwG7wvzM",
+        "channel": "STEM Support",
+        "title": "How to Solve ANY Optimization Problem [Calc 1]",
+        "views": 939337,
+        "views_on": "2026-11-27",
+        "mins": 13,
+        "approach": "a procedure for any optimisation problem, then three worked instances of it",
+        "why": "the most transferable method video here, and the worked instances actually differ in structure",
+        "misses": "procedure first, meaning second; nothing on why a turning point is the best value"
       },
       {
         "url": "https://www.youtube.com/watch?v=5y8aiygU_5E",
@@ -1192,10 +1225,10 @@
         "misses": "no worked examples and no optimisation problem; it is a proof sketch alone"
       }
     ],
-    "gap": "none of them checks the answer against the situation, so a maximum is accepted because the derivative vanished rather than because the quantity is genuinely largest.",
+    "gap": "the optimum is never checked against a second method or a measurement, so the derivative's conclusion is trusted rather than verified.",
     "our_angle": "find the best value, then test it against a second method and a bad case, so the derivative test has to earn its conclusion.",
     "level": "school → early undergrad",
-    "start": "The Organic Chemistry Tutor — Optimization Problems - Calculus",
+    "start": "Khan Academy — Optimization: profit",
     "domain": "Calculus"
   },
   {
@@ -1215,6 +1248,17 @@
         "misses": "no standard deviation arithmetic and no z-scores; the two parameters never appear"
       },
       {
+        "url": "https://www.youtube.com/watch?v=cy8r7WSuT1I",
+        "channel": "3Blue1Brown",
+        "title": "Why π is in the normal distribution (beyond integral tricks)",
+        "views": 2240688,
+        "views_on": "2026-11-27",
+        "mins": 25,
+        "approach": "explains the constant in the density by the geometry of the distribution, not by an integral trick",
+        "why": "the only candidate that explains the formula itself rather than its parameters",
+        "misses": "assumes calculus; the empirical side, where a bell actually shows up in data, is absent"
+      },
+      {
         "url": "https://www.youtube.com/watch?v=rzFX5NWojp0",
         "channel": "StatQuest with Josh Starmer",
         "title": "The Normal Distribution, Clearly Explained!!!",
@@ -1224,17 +1268,6 @@
         "approach": "defines the curve by its two parameters and shows the 68-95 rule",
         "why": "the clearest explanation of what changing the mean and sigma actually does",
         "misses": "the bell is assumed; no CLT and no data"
-      },
-      {
-        "url": "https://www.youtube.com/watch?v=mtbJbDwqWLE",
-        "channel": "Simple Learning Pro",
-        "title": "The Normal Distribution and the 68-95-99.7 Rule (5.2)",
-        "views": 1869404,
-        "views_on": "2026-11-27",
-        "mins": 9,
-        "approach": "walks the 68-95-99.7 rule through shaded areas under the curve",
-        "why": "the best drill for the rule learners actually use",
-        "misses": "no derivation and no z-table; the percentages are stated, not obtained"
       },
       {
         "url": "https://www.youtube.com/watch?v=MRqtXL2WX2M",
@@ -1248,15 +1281,15 @@
         "misses": "no distribution beyond the normal case; skew and outliers are ignored"
       },
       {
-        "url": "https://www.youtube.com/watch?v=xlxaa9YhT6A",
-        "channel": "Socratica",
-        "title": "Normal Distributions Explained – With Real-World Examples",
-        "views": 448755,
+        "url": "https://www.youtube.com/watch?v=2tuBREK_mgE",
+        "channel": "Simple Learning Pro",
+        "title": "Z-Scores, Standardization, and the Standard Normal Distribution (5.3)",
+        "views": 2016657,
         "views_on": "2026-11-27",
-        "mins": 16,
-        "approach": "normal distributions toured through real examples, ending with z-scores",
-        "why": "the best applied tour, with contexts that make the abstraction concrete",
-        "misses": "the mathematics is light; no CLT and no derivation of the density"
+        "mins": 7,
+        "approach": "standardises values into z-scores and reads them off the standard normal curve",
+        "why": "the clearest bridge from a distribution to a usable number",
+        "misses": "the table lookup is mechanical; no derivation and no sense of when standardising misleads"
       }
     ],
     "gap": "none of them starts from data and lets a histogram become a bell, so the curve is always a given shape rather than something that emerges from averaging.",
@@ -1282,26 +1315,15 @@
         "misses": "no game and no simulation; the long-run reading is never demonstrated"
       },
       {
-        "url": "https://www.youtube.com/watch?v=b6VK2VPMXNI",
-        "channel": "The Organic Chemistry Tutor",
-        "title": "How To Calculate Expected Value",
-        "views": 743903,
+        "url": "https://www.youtube.com/watch?v=KLs_7b7SKi4",
+        "channel": "StatQuest with Josh Starmer",
+        "title": "Expected Values, Main Ideas!!!",
+        "views": 302335,
         "views_on": "2026-11-27",
-        "mins": 7,
-        "approach": "expected value computed from tables of outcomes and probabilities",
-        "why": "the fastest way to become fluent at the calculation",
-        "misses": "the answer is never interpreted; nothing on why it is not a prediction"
-      },
-      {
-        "url": "https://www.youtube.com/watch?v=CBgCR1kHSUI",
-        "channel": "Steve Brunton",
-        "title": "The Expected Value (Mean) of a Probability Distribution",
-        "views": 64833,
-        "views_on": "2026-11-27",
-        "mins": 15,
-        "approach": "the mean of a distribution, tied to the integral definition",
-        "why": "the only one that connects the discrete sum to the continuous case",
-        "misses": "engineering lecture pacing; no game, no variance, no risk"
+        "mins": 14,
+        "approach": "expected value as a weighted sum, with the weighting argued from frequencies",
+        "why": "the most careful intuition build in the survey, and it says plainly what the number is not",
+        "misses": "no variance, no decision, and no case where the average misleads"
       },
       {
         "url": "https://www.youtube.com/watch?v=BH6A5S1HDcU",
@@ -1313,9 +1335,31 @@
         "approach": "prices a bet with expectation and uses the number to decide",
         "why": "the only candidate that puts the number to work as a decision",
         "misses": "one example; variance and the possibility of ruin never appear"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=MntX3zWNWec",
+        "channel": "Jeremy Blitz-Jones",
+        "title": "Law of Large Numbers - Explained and Visualized",
+        "views": 290097,
+        "views_on": "2026-11-27",
+        "mins": 4,
+        "approach": "the running average converging as trials accumulate, shown as a moving plot",
+        "why": "the only candidate that shows the long run happening rather than describing it",
+        "misses": "the distribution is fixed and friendly; heavy tails and dependence are absent"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=HBluLfX2F_k",
+        "channel": "Veritasium",
+        "title": "You've (Likely) Been Playing The Game Of Life Wrong",
+        "views": 11794899,
+        "views_on": "2026-11-27",
+        "mins": 45,
+        "approach": "a long argument that a game can have a favourable average and still ruin the typical player",
+        "why": "the only candidate that makes the difference between the average and the experience the subject",
+        "misses": "popular-science framing and length; the mathematics is motivated, not proved, and a viewer cannot reproduce the result without outside material"
       }
     ],
-    "gap": "every candidate computes an average, but none shows a bet with positive expectation that still loses, so the gap between the long run and one play is asserted rather than felt.",
+    "gap": "none compares two bets with the same expected value and different variance, so expectation is never shown to be an incomplete summary.",
     "our_angle": "play the same bet ten times and fifty times, and let the running average crawl toward the number while single rounds stay wild.",
     "level": "school → undergrad",
     "start": "Harvard Online — Understanding Expectation of a Random Variable",
@@ -1338,17 +1382,6 @@
         "misses": "induction only; no recursion, and no example where a wrong base case breaks the chain"
       },
       {
-        "url": "https://www.youtube.com/watch?v=tHNVX3e9zd0",
-        "channel": "The Organic Chemistry Tutor",
-        "title": "Mathematical Induction Practice Problems",
-        "views": 2680091,
-        "views_on": "2026-11-27",
-        "mins": 18,
-        "approach": "a run of induction proofs on sums and divisibility",
-        "why": "the best practice bank for writing the algebra of the step",
-        "misses": "mechanical; strong induction and the well-ordering justification are missing"
-      },
-      {
         "url": "https://www.youtube.com/watch?v=Q83nN97LVOU",
         "channel": "Alex Hyett",
         "title": "This is a Better Way to Understand Recursion",
@@ -1360,18 +1393,18 @@
         "misses": "no proof and no induction; termination is mentioned but never proved"
       },
       {
-        "url": "https://www.youtube.com/watch?v=dMn5w4_ztSw",
-        "channel": "Learn Math Tutorials",
-        "title": "Proof by Mathematical Induction - How to do a Mathematical Induction Proof ( Example 1 )",
-        "views": 2405323,
+        "url": "https://www.youtube.com/watch?v=ivl5-snqul8",
+        "channel": "Bro Code",
+        "title": "Learn RECURSION in 5 minutes! 😵",
+        "views": 389246,
         "views_on": "2026-11-27",
-        "mins": 8,
-        "approach": "one induction proof worked slowly, for absolute beginners",
-        "why": "the gentlest full walkthrough of a first proof",
-        "misses": "one flavour of problem only, and recursion as a definition never appears"
+        "mins": 6,
+        "approach": "recursion demonstrated in code with a base case and a self-call",
+        "why": "the fastest working demonstration that a function can call itself and stop",
+        "misses": "no call stack diagram and no proof; termination is trusted, not shown"
       }
     ],
-    "gap": "none of them runs the same structure twice, once as code that calls itself and once as a proof that assumes itself, so the two ideas stay separate topics that share a word.",
+    "gap": "none runs the same structure twice, once as code that calls itself and once as a proof that assumes itself, so the two ideas stay separate topics that share a word.",
     "our_angle": "one recursive definition, proved correct by induction and then executed, with the same three lines doing all three jobs.",
     "level": "school → undergrad",
     "start": "Khan Academy — Proof by induction",
@@ -1382,6 +1415,17 @@
     "topic": "Modular arithmetic and why a public key can be public",
     "prereqs": "multiplication, primes, powers, the idea of an inverse",
     "candidates": [
+      {
+        "url": "https://www.youtube.com/watch?v=lJ3CD9M3nEQ",
+        "channel": "Zach Star",
+        "title": "This completely changed the way I see numbers | Modular Arithmetic Visually Explained",
+        "views": 2186964,
+        "views_on": "2026-11-27",
+        "mins": 21,
+        "approach": "clock arithmetic built visually, then extended to the ideas RSA depends on",
+        "why": "the best entry point in the topic: modular arithmetic as a picture before any notation",
+        "misses": "stops before keys and exponents; it is the background, not the algorithm"
+      },
       {
         "url": "https://www.youtube.com/watch?v=4zahvcJ9glg",
         "channel": "Eddie Woo",
@@ -1394,15 +1438,15 @@
         "misses": "no security argument; why the private key cannot be recovered is never discussed"
       },
       {
-        "url": "https://www.youtube.com/watch?v=hm8s6FAc4pg",
-        "channel": "BrainWave",
-        "title": "The RSA Encryption Algorithm - How Does It Actually Work + Step-by-Step Example.",
-        "views": 96557,
+        "url": "https://www.youtube.com/watch?v=5pswKNgVZSg",
+        "channel": "Mu Prime Math",
+        "title": "Euler's Totient Theorem and Fermat's Little Theorem - Complete Proof & Intuition",
+        "views": 98243,
         "views_on": "2026-11-27",
-        "mins": 7,
-        "approach": "the algorithm step by step with a small worked message",
-        "why": "the clearest procedural walkthrough for a first pass",
-        "misses": "no modular arithmetic background; the inverse step is given as a recipe"
+        "mins": 15,
+        "approach": "proves the totient theorem and Fermat's little theorem, with the intuition behind each step",
+        "why": "the only candidate that supplies the theorem RSA actually rests on",
+        "misses": "no RSA application; the connection has to be made by the viewer"
       },
       {
         "url": "https://www.youtube.com/watch?v=0wt9yaq7Axw",
@@ -1427,10 +1471,10 @@
         "misses": "no mathematical justification; the hard part, factoring, is assumed"
       }
     ],
-    "gap": "none of them explains why the modulus is public and the exponent is not, so the security claim is stated and the reason a public key can be public is left as a name.",
+    "gap": "none connects the totient proof to the security claim, so nothing shows why a public key leaves the private exponent out of reach.",
     "our_angle": "encrypt with the public key, then try to invert it by hand, and let the failure be the explanation.",
     "level": "undergrad → curious adult",
-    "start": "Eddie Woo — The RSA Encryption Algorithm (1 of 2: Computing an Example)",
+    "start": "Zach Star — Modular Arithmetic Visually Explained",
     "domain": "Applications"
   }
 ]

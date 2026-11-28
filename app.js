@@ -96,7 +96,7 @@ function thumb(url, title) {
   const id = videoId(url);
   if (!id) return "";
   return `<img src="https://i.ytimg.com/vi/${esc(id)}/mqdefault.jpg" alt="" loading="lazy" width="168" height="94"
-      class="h-[94px] w-[168px] shrink-0 rounded-lg border border-ink-line object-cover dark:border-ink-line border-paper-line"
+      class="hidden h-[94px] w-[168px] shrink-0 rounded-lg border border-ink-line object-cover sm:block dark:border-ink-line border-paper-line"
       onerror="this.remove()">`;
 }
 
@@ -251,6 +251,8 @@ document.addEventListener("click", (e) => {
   const id = a.getAttribute("href").slice(1);
   if (!id) return;
   e.preventDefault();
+  const details = a.closest("details");
+  if (details) details.removeAttribute("open");
   history.replaceState(null, "", "#" + id);
   if (!scrollToHash()) return;
   syncHashHighlight();

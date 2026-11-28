@@ -61,8 +61,13 @@ function altRow(c) {
   const img = id ? `<img src="https://i.ytimg.com/vi/${esc(id)}/mqdefault.jpg" alt="" loading="lazy" onerror="this.remove()">` : "";
   const views = c.views != null ? `${fmt(c.views)} · ${esc(c.views_on)}` : "not measured";
   const title = c.url ? `<a href="${esc(c.url)}" target="_blank" rel="noopener noreferrer">${esc(c.title)}</a>` : esc(c.title);
-  return `<div class="alt">${img}<div><p class="t">${title}</p>
-    <p class="m">${esc(c.channel)} · ${views}${c.mins ? ` · ${c.mins} min` : ""}</p></div></div>`;
+  return `<div class="alt">${img}<div style="min-width:0">
+    <p class="t">${title}</p>
+    <p class="m">${esc(c.channel)} · ${views}${c.mins ? ` · ${c.mins} min` : ""}</p>
+    <p class="wy"><span>Why:</span> ${esc(c.why || "")}</p>
+    <p class="ms"><span>Leaves out:</span> ${esc(c.misses || "")}</p>
+    <button class="chip" style="margin-top:6px" data-save="${esc(c.url || "")}">+ Watchlist</button>
+  </div></div>`;
 }
 
 function card(t) {
@@ -86,8 +91,8 @@ function card(t) {
       </div>
 
       <div class="gap">
-        <span class="lbl">What it leaves out</span>
-        <p>${esc(first.misses || t.gap || "")}</p>
+        <span class="lbl">What no video here does</span>
+        <p>${esc(t.gap || "")}</p>
       </div>
 
       <div class="row">
@@ -275,9 +280,9 @@ function wire() {
 function renderImages() {
   const ids = [];
   for (const t of DATA) for (const c of t.candidates) { const v = vid(c.url); if (v && !ids.includes(v)) ids.push(v); }
-  const hero = ids.slice(0, 12).map(id => `<img src="https://i.ytimg.com/vi/${esc(id)}/hqdefault.jpg" alt="" loading="eager" onerror="this.remove()">`).join("");
+  const hero = ids.slice(0, 6).map(id => `<img src="https://i.ytimg.com/vi/${esc(id)}/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()">`).join("");
   $("#mosaic").innerHTML = hero;
-  $("#band").innerHTML = ids.slice(12, 20).map(id => `<img src="https://i.ytimg.com/vi/${esc(id)}/mqdefault.jpg" alt="" loading="lazy" onerror="this.remove()">`).join("");
+  $("#band").innerHTML = ids.slice(6, 14).map(id => `<img src="https://i.ytimg.com/vi/${esc(id)}/mqdefault.jpg" alt="" loading="lazy" onerror="this.remove()">`).join("");
   const first = ids[0];
   if (first) {
     const wash = document.createElement("div");

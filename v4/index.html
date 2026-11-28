@@ -41,7 +41,7 @@
   /* nav */
   header.nav{position:sticky;top:0;z-index:40;backdrop-filter:blur(14px);
     background:color-mix(in srgb,var(--paper) 86%,transparent);border-bottom:1px solid var(--line)}
-  .nav-in{display:flex;align-items:center;gap:18px;padding:14px 0}
+  .nav-in{display:flex;align-items:center;gap:18px;padding-block:14px}
   .brand{display:flex;align-items:baseline;gap:9px;text-decoration:none}
   .brand b{font-family:Newsreader,Georgia,serif;font-size:1.28rem;font-weight:400}
   .nav-links{display:none;gap:22px;margin-left:auto}
@@ -52,7 +52,7 @@
   .icon-btn:hover{border-color:var(--gold);color:var(--gold)}
   @media(min-width:900px){.nav-links{display:flex}}
   /* hero */
-  .hero{padding:84px 0 56px}
+  .hero{padding-block:84px 56px}
   .hero .kick{color:var(--gold)}
   .hero h1{margin:18px 0 0;font-size:clamp(2.9rem,6.6vw,7.2rem);max-width:26ch}
   .hero p.lede{margin:22px 0 0;max-width:70ch;color:var(--dim);font-size:clamp(1rem,1.25vw,1.12rem)}
@@ -61,9 +61,9 @@
   .mosaic{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:38px;
     width:100vw;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);padding:0 clamp(18px,3vw,44px)}
   .mosaic img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:12px;
-    border:1px solid var(--line);filter:saturate(.95);transition:transform .35s ease,box-shadow .35s ease}
-  .mosaic img:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+    border:1px solid var(--line);filter:saturate(.95)}
   .mosaic img:nth-child(n+7){display:none}
+  .mosaic{grid-template-columns:repeat(6,1fr)}
   @media(min-width:900px){.mosaic img:nth-child(n+7){display:block}}
   @media(min-width:1500px){.mosaic{grid-template-columns:repeat(8,1fr)}}
   @media(max-width:640px){.mosaic{grid-template-columns:repeat(3,1fr);gap:7px}}
@@ -219,8 +219,6 @@
     <h1 class="display">Which video should you watch first — <em>and what will it not tell you?</em></h1>
     <p class="lede">Thirteen topics, forty-eight videos. Every entry names a start-here pick, says why it earns a place, and notes what it leaves out. No ranking by vibes; every count is dated.</p>
 
-    <div class="mosaic" id="mosaic" aria-hidden="true"></div>
-
     <div class="search">
       <label class="sr" for="heroQ">Search topics</label>
       <input id="heroQ" type="search" placeholder="Search a topic, a creator, or a claim…">
@@ -236,6 +234,7 @@
     </div>
 
     <div class="stats" id="stats"></div>
+    <div class="mosaic" id="mosaic" aria-hidden="true"></div>
   </div>
 
   <section class="block" id="atlas" style="scroll-margin-top:76px">
@@ -315,6 +314,6 @@
   </div>
 </aside>
 
-<script type="module" src="app.js"></script>
+<script type="module" src="app.js?v=20261128a"></script>
 </body>
 </html>

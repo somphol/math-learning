@@ -266,7 +266,13 @@ document.addEventListener("click", (e) => {
   syncHashHighlight();
 });
 window.addEventListener("hashchange", () => { syncHeaderOffset(); scrollToHash(false); syncHashHighlight(); });
-window.addEventListener("resize", syncHeaderOffset);
+let resizeTimer = 0;
+window.addEventListener("resize", () => {
+  syncHeaderOffset();
+  clearTimeout(resizeTimer);
+  // A reflow moves every anchor. If the URL names a topic, keep the reader on it.
+  resizeTimer = setTimeout(() => { if (location.hash) scrollToHash(false); }, 150);
+});
 if ("ResizeObserver" in window) {
   const hdr = document.querySelector("header");
   if (hdr) new ResizeObserver(syncHeaderOffset).observe(hdr);

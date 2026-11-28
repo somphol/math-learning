@@ -86,7 +86,7 @@ function card(t) {
       </div>
 
       <div class="gap">
-        <span class="lbl">The gap it leaves open</span>
+        <span class="lbl">What it leaves out</span>
         <p>${esc(first.misses || t.gap || "")}</p>
       </div>
 
@@ -96,8 +96,9 @@ function card(t) {
         <button class="btn save" data-save="${esc(first.url || "")}">+ Watchlist</button>
       </div>
 
-      ${rest.length ? `<details class="more"${(state.q || state.domain) ? " open" : ""}><summary>${rest.length} more on this topic</summary>
-        ${rest.map(altRow).join("")}</details>` : ""}
+      ${rest.length ? `<div class="more">
+        <p class="lbl" style="margin:0 0 6px">Complete list · all ${t.candidates.length} videos on this topic</p>
+        ${rest.map(altRow).join("")}</div>` : `<div class="more"><p class="lbl" style="margin:0">Complete list · 1 video</p></div>`}
     </div>
   </article>`;
 }

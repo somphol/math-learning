@@ -32,7 +32,7 @@
   body{margin:0;background:var(--paper);color:var(--ink);
     font-family:Inter,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.6;
     -webkit-font-smoothing:antialiased;transition:background .3s,color .3s}
-  .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+  .wrap{max-width:1400px;margin:0 auto;padding:0 clamp(18px,3vw,44px)}
   .display{font-family:Newsreader,Georgia,serif;font-weight:300;letter-spacing:-.02em;line-height:1.03}
   .display em{font-style:italic;color:var(--gold)}
   .mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.68rem;letter-spacing:.14em;
@@ -54,16 +54,18 @@
   /* hero */
   .hero{padding:84px 0 56px}
   .hero .kick{color:var(--gold)}
-  .hero h1{margin:18px 0 0;font-size:clamp(2.9rem,7.4vw,6.2rem);max-width:19ch}
-  .hero p.lede{margin:22px 0 0;max-width:56ch;color:var(--dim);font-size:clamp(1rem,1.25vw,1.12rem)}
+  .hero h1{margin:18px 0 0;font-size:clamp(2.9rem,6.6vw,7.2rem);max-width:26ch}
+  .hero p.lede{margin:22px 0 0;max-width:70ch;color:var(--dim);font-size:clamp(1rem,1.25vw,1.12rem)}
   .wash{position:fixed;inset:0 0 auto 0;height:70vh;pointer-events:none;z-index:-1;opacity:.06;
     background-size:cover;background-position:center;filter:blur(60px) saturate(.8)}
-  .mosaic{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:34px}
+  .mosaic{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:38px;
+    width:100vw;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);padding:0 clamp(18px,3vw,44px)}
   .mosaic img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:12px;
     border:1px solid var(--line);filter:saturate(.95);transition:transform .35s ease,box-shadow .35s ease}
   .mosaic img:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
   .mosaic img:nth-child(n+7){display:none}
   @media(min-width:900px){.mosaic img:nth-child(n+7){display:block}}
+  @media(min-width:1500px){.mosaic{grid-template-columns:repeat(8,1fr)}}
   @media(max-width:640px){.mosaic{grid-template-columns:repeat(3,1fr);gap:7px}}
   @media(max-width:640px){.mosaic img:nth-child(n+4){display:none}}
   .search{margin-top:28px;display:flex;flex-direction:column;gap:10px;max-width:640px}
@@ -89,7 +91,7 @@
   .stats b{display:block;font-family:Newsreader,Georgia,serif;font-weight:300;font-size:2rem;line-height:1.1}
   /* section */
   section.block{padding:64px 0}
-  section.block h2{margin:14px 0 0;font-size:clamp(1.9rem,3.9vw,3.1rem);max-width:24ch}
+  section.block h2{margin:14px 0 0;font-size:clamp(1.9rem,3.6vw,3.4rem);max-width:32ch}
   .rule{height:1px;background:var(--line);margin:0}
   /* toolbar */
   .toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:30px 0 26px;
@@ -101,6 +103,7 @@
   /* cards */
   .grid{display:grid;gap:26px}
   @media(min-width:820px){.grid{grid-template-columns:1fr 1fr}}
+  @media(min-width:1280px){.grid{grid-template-columns:repeat(3,1fr)}}
   .topic{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-lg);
     overflow:hidden;box-shadow:var(--shadow-sm);transition:box-shadow .25s,border-color .25s}
   .topic:hover{box-shadow:var(--shadow);border-color:var(--line-strong)}
@@ -131,9 +134,7 @@
     text-transform:uppercase;color:var(--gold)}
   .gap p{margin:5px 0 0;font-size:.9rem}
   .more{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}
-  .more summary{cursor:pointer;font-size:.82rem;color:var(--dim);list-style:none}
-  .more summary::-webkit-details-marker{display:none}
-  .more summary:hover{color:var(--gold)}
+  .more .lbl{color:var(--gold)}
   .alt{display:flex;gap:10px;align-items:flex-start;padding:11px 0;border-top:1px solid var(--line)}
   .alt:first-of-type{border-top:0}
   .alt img{width:74px;height:42px;object-fit:cover;border-radius:8px;flex:none;background:var(--paper-deep)}
@@ -151,8 +152,8 @@
   .path ol{margin:14px 0 0;padding-left:18px;font-size:.85rem;color:var(--ink-soft)}
   .path ol a{text-decoration:none;border-bottom:1px solid var(--line-strong)}
   .path ol a:hover{border-color:var(--gold);color:var(--gold)}
-  .band{display:flex;gap:8px;overflow:hidden;padding:0 22px;margin:0 auto;max-width:1180px}
-  .band img{height:88px;flex:1;object-fit:cover;border-radius:10px;opacity:.9;
+  .band{display:flex;gap:10px;overflow:hidden;padding:0 clamp(18px,3vw,44px);margin:0 auto;max-width:1600px}
+  .band img{height:120px;flex:1;object-fit:cover;border-radius:10px;opacity:.9;
     border:1px solid var(--line)}
   @media(max-width:760px){.band img:nth-child(n+4){display:none}}
   /* ethos */
@@ -216,7 +217,7 @@
   <div class="wrap hero">
     <p class="mono kick">Hand-picked · dated · honest</p>
     <h1 class="display">Which video should you watch first — <em>and what will it not tell you?</em></h1>
-    <p class="lede">Thirteen topics, forty-eight videos. Every entry names a start-here pick, says why it earns a place, and states the gap it leaves open. No ranking by vibes; every count is dated.</p>
+    <p class="lede">Thirteen topics, forty-eight videos. Every entry names a start-here pick, says why it earns a place, and notes what it leaves out. No ranking by vibes; every count is dated.</p>
 
     <div class="mosaic" id="mosaic" aria-hidden="true"></div>
 
@@ -240,7 +241,7 @@
   <section class="block" id="atlas" style="scroll-margin-top:76px">
     <div class="wrap">
       <p class="mono" style="color:var(--gold)">The atlas</p>
-      <h2 class="display">Not a list of everything. <em>A shortlist</em> that rewards attention.</h2>
+      <h2 class="display">The complete list for each topic — <em>and what each video leaves out.</em></h2>
 
       <div class="toolbar">
         <label class="sr" for="q">Filter the atlas</label>

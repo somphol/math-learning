@@ -1,0 +1,128 @@
+[
+  {
+    "id": "trig-one-idea",
+    "topic": "Trigonometry as one idea (the unit circle)",
+    "prereqs": "right triangles, SOH-CAH-TOA, what an angle is",
+    "candidates": [
+      {
+        "url": "https://www.youtube.com/watch?v=wgNLxPpWz5M",
+        "channel": "Lemma",
+        "title": "All of Trigonometry Is One Spinning Circle",
+        "views": 821074,
+        "views_on": "2026-11-27",
+        "mins": 6,
+        "approach": "one point spinning on a circle; every rule falls out of it",
+        "why": "the cleanest compression in the field: six minutes, no memorisation, tangent's blow-up included",
+        "misses": "no job, no instrument, no reason to need any of it; sec/csc/cot never appear"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=YX2V3TjSeoo",
+        "channel": "Visual Math Lab",
+        "title": "Trigonometry FULL Course — The One Idea That Explains Everything",
+        "views": 100187,
+        "views_on": "2026-11-27",
+        "mins": 100,
+        "approach": "long-form course from rotation, through identities to Fourier",
+        "why": "covers the whole syllabus in one sitting including inverse functions and the laws",
+        "misses": "a course, not an argument; nothing is measured, so nothing is checkable"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=kzAR3JdZ6d4",
+        "channel": "PhysAnim",
+        "title": "You've Been Learning Trig Wrong. Here's Why (From scratch)",
+        "views": 111411,
+        "views_on": "2026-11-27",
+        "mins": 29,
+        "approach": "wrong-mental-model framing, then the full rebuild",
+        "why": "names the misconception in the first sentence, which is the strongest opening in this topic",
+        "misses": "still syllabus-shaped; the circle is a picture, never an instrument"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=0TQQ7Lss-7A",
+        "channel": "The Science Asylum",
+        "title": "Understand Trig in Under 10 Minutes",
+        "views": 140261,
+        "views_on": "2026-11-27",
+        "mins": 10,
+        "approach": "builds from why right triangles, names all six functions",
+        "why": "the only one in this list that names sec, csc and cot and defines them",
+        "misses": "definitions without use; the six functions never do work"
+      }
+    ],
+    "gap": "every candidate explains the circle; none of them shows a person who needs it, and none makes the viewer compute anything they can check.",
+    "our_angle": "e11: the circle as an instrument, ending on the six segments as one drawing, with the tangent segment as the guess."
+  },
+  {
+    "id": "linear-algebra-intuition",
+    "topic": "Linear algebra, visual intuition",
+    "prereqs": "vectors as arrows, basic algebra",
+    "candidates": [
+      {
+        "url": "https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab",
+        "channel": "3Blue1Brown",
+        "title": "Essence of linear algebra",
+        "views": 62000000,
+        "views_on": "2026-11-27",
+        "mins": 180,
+        "approach": "matrices as transformations of space",
+        "why": "the reference; 16 chapters, 13M on the first alone",
+        "misses": "no applications at all — nothing is ever done with a matrix"
+      },
+      {
+        "url": "https://www.youtube.com/playlist?list=PLE7DDD91010BC51F8",
+        "channel": "MIT OpenCourseWare",
+        "title": "18.06 Linear Algebra, Spring 2005 (Strang)",
+        "views": null,
+        "views_on": null,
+        "mins": 1200,
+        "approach": "full university course, lecture theatre",
+        "why": "the canonical course; factorisation, spaces and eigenvalues from the source",
+        "misses": "900+ minutes; no reason to start unless you are enrolled somewhere"
+      },
+      {
+        "url": "https://www.youtube.com/playlist?list=PLHXZ9OQGMqxfUl0tcqPNTJsb7R6BqSLo6",
+        "channel": "Dr. Trefor Bazett",
+        "title": "Linear Algebra (Full Course)",
+        "views": null,
+        "views_on": null,
+        "mins": 600,
+        "approach": "84 short videos, worked examples throughout",
+        "why": "the most followable course for self-study; one idea per video",
+        "misses": "procedural fluency over intuition; the transformation idea arrives late"
+      }
+    ],
+    "gap": "nobody makes linear algebra do a job: ranking a page, compressing an image, rotating a character, fitting a line. The intuition and the procedure are both covered; the use is not.",
+    "our_angle": "not yet — needs a 3D kit (space deforming under a matrix) that we do not have."
+  },
+  {
+    "id": "log-scale",
+    "topic": "Logarithmic scales",
+    "prereqs": "powers of ten, reading a graph",
+    "candidates": [
+      {
+        "url": "https://www.youtube.com/watch?v=eJF9hiv3c-A",
+        "channel": "zedstatistics",
+        "title": "What's a Log Scale?? Pandemic Plots Explained!",
+        "views": null,
+        "views_on": null,
+        "mins": 14,
+        "approach": "log scales as the correct display for outbreak data",
+        "why": "the clearest reason-to-exist framing: a linear axis hides the story",
+        "misses": "tied to one news event; the decibel and the Richter scale never come up"
+      },
+      {
+        "url": null,
+        "channel": "3Blue1Brown",
+        "title": "How (and why) to take a logarithm of an image",
+        "views": 1600000,
+        "views_on": "2026-11-27",
+        "mins": null,
+        "approach": "logarithms as a brightness transform you can see",
+        "why": "1.6M views in a month on a logarithms video — the strongest demand signal in this repo",
+        "misses": "one transform, not the family of log scales in the world"
+      }
+    ],
+    "gap": "log scales are taught either as exam technique or as one clever trick; nobody builds the single idea that decibels, pH, Richter and a brightness curve are the same move.",
+    "our_angle": "Series 2, episode 4: one axis, ten orders of magnitude, then the four scales that use it."
+  }
+]

@@ -682,5 +682,184 @@
     "level": "undergrad → curious adult",
     "start": "3Blue1Brown — Gradient descent, how neural networks learn",
     "domain": "Applications"
+  },
+  {
+    "id": "catenary-two-shapes",
+    "topic": "Hanging chains and the two shapes of a suspension bridge",
+    "prereqs": "exponential functions, forces in equilibrium, the idea that a curve has an equation",
+    "candidates": [
+      {
+        "url": "https://www.youtube.com/watch?v=m8nx92UBShM",
+        "channel": "DartmouthX - The Engineering of Structures Around Us",
+        "title": "Funicular Forms - What is the difference between a parabola and a catenary?",
+        "views": 30551,
+        "views_on": "2026-11-27",
+        "mins": 7,
+        "approach": "puts an unloaded chain and a uniformly loaded cable side by side and names each curve",
+        "why": "the only candidate whose entire subject is the difference this topic is about",
+        "misses": "says dead load pulls the cable toward a parabola, but never shows the load term changing the equation"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=-vmVMTzbIxA",
+        "channel": "Physics with Elliot",
+        "title": "How Do You Find The Shape of a Hanging Rope? Classic Physics Problem",
+        "views": 67756,
+        "views_on": "2026-11-27",
+        "mins": 14,
+        "approach": "derives the catenary from a force balance on a short segment of rope",
+        "why": "the derivation is built from tension components you can follow, not quoted from a table of curves",
+        "misses": "stops at the free chain, so the bridge deck and its parabola never enter"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=RAaFAbnUseQ",
+        "channel": "Daniel Rubin",
+        "title": "The Catenary (hanging chain), how it was first solved.",
+        "views": 30676,
+        "views_on": "2026-11-27",
+        "mins": 22,
+        "approach": "the history: how Huygens, Bernoulli and Leibniz raced to solve the hanging chain",
+        "why": "the best account of why the problem was hard, which makes the answer feel earned",
+        "misses": "the mathematics is narrated rather than performed; cosh is named but never derived on screen"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=caTaBeKUh-U",
+        "channel": "Engineering Models",
+        "title": "4. Suspension Bridges",
+        "views": 779696,
+        "views_on": "2026-11-27",
+        "mins": 7,
+        "approach": "suspension bridge statics: main cable, hangers, deck, and the path the load takes",
+        "why": "shows what the deck actually does to the cable, which is the mechanism the maths videos skip",
+        "misses": "engineering conventions only; neither the catenary nor the parabola equation appears"
+      }
+    ],
+    "gap": "no candidate takes one bridge and changes its load, so the two curves stay two separate lessons instead of one shape moving as the deck is hung.",
+    "our_angle": "hang a chain, then hang weights along it, and let the shape drift from cosh to parabola in a single continuous shot.",
+    "level": "undergrad → curious adult",
+    "start": "DartmouthX - The Engineering of Structures Around Us — Funicular Forms",
+    "domain": "Applications"
+  },
+  {
+    "id": "signed-numbers-datum",
+    "topic": "Numbers below zero, and what a datum is",
+    "prereqs": "counting numbers, subtraction, reading a scale",
+    "candidates": [
+      {
+        "url": "https://www.youtube.com/watch?v=q65O3qA0-n4",
+        "channel": "minutephysics",
+        "title": "What is Sea Level?",
+        "views": 3716758,
+        "views_on": "2026-11-27",
+        "mins": 3,
+        "approach": "sea level as an average surface, then the geoid as the lumpy version of it",
+        "why": "the only one that turns zero into an object you could point at, which is exactly what a datum is",
+        "misses": "never mentions a survey mark, a tide gauge, or how a country fixes its own zero"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=1PuXZhhZTeo",
+        "channel": "GIS Resources",
+        "title": "Understanding Three Types of Elevation: Orthometric, Ellipsoidal & Geoidal Explained Simply!",
+        "views": 5858,
+        "views_on": "2026-11-27",
+        "mins": 5,
+        "approach": "orthometric, ellipsoidal and geoidal heights compared for the same point",
+        "why": "the only candidate that shows three different zeros applying to one place at once",
+        "misses": "no arithmetic; the differences are described and never subtracted"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=OAoLCXpao6s",
+        "channel": "mathantics",
+        "title": "Math Antics - Negative Numbers",
+        "views": 3610639,
+        "views_on": "2026-11-27",
+        "mins": 8,
+        "approach": "temperature on the number line, then ordering, opposites and absolute value",
+        "why": "the cleanest school-level build of the line below zero",
+        "misses": "temperature is the only context, so the zero stays arbitrary and nothing is measured"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=DIy-xygc45I",
+        "channel": "Insights into Mathematics",
+        "title": "Negative Numbers and Arithmetic's missing Chapter | Sociology and Pure Maths | N J Wildberger",
+        "views": 5242,
+        "views_on": "2026-11-27",
+        "mins": 17,
+        "approach": "asks what a negative number is as an algebraic object and what arithmetic was missing",
+        "why": "the only one that treats the definition as a decision rather than a fact of nature",
+        "misses": "abstract and lecture-paced; no datum, no measurement, no application"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=j_TKQWpPZXQ",
+        "channel": "MindYourDecisions",
+        "title": "Why Is Negative Times Negative A Positive?",
+        "views": 915837,
+        "views_on": "2026-11-27",
+        "mins": 13,
+        "approach": "several arguments for the sign rule, including a number-line pattern and a debt story",
+        "why": "the best attempt at the question everyone asks and most videos dodge",
+        "misses": "most arguments are plausibility rather than proof; the distributive-law proof arrives last and is rushed"
+      }
+    ],
+    "gap": "none of them connects the line below zero to a place that actually lives there, so the datum is either a physics surface or a school exercise, never a reading on a pole.",
+    "our_angle": "start at a brass bolt beside a Dutch road, read minus two metres off it, and build the negative line as the only way to write that number down.",
+    "level": "school → curious adult",
+    "start": "minutephysics — What is Sea Level?",
+    "domain": "Foundations"
+  },
+  {
+    "id": "circle-in-perspective",
+    "topic": "A circle seen at an angle: why it becomes an oval",
+    "prereqs": "circles, ellipses, the idea of projecting a shape onto a plane",
+    "candidates": [
+      {
+        "url": "https://www.youtube.com/watch?v=pQa_tWZmlGs",
+        "channel": "3Blue1Brown",
+        "title": "Why slicing a cone gives an ellipse (beautiful proof)",
+        "views": 2376412,
+        "views_on": "2026-11-27",
+        "mins": 13,
+        "approach": "a plane slicing a cone, with the ellipse proved from the geometry of the slice",
+        "why": "the only candidate that proves the outline is an ellipse rather than asserting it",
+        "misses": "the cone is not a viewer; nothing about the eye, the viewing angle or foreshortening"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=_8sMkJXoKHA",
+        "channel": "Drawsh Studio",
+        "title": "Ellipses in Perspective",
+        "views": 89775,
+        "views_on": "2026-11-27",
+        "mins": 8,
+        "approach": "constructs ellipses on a perspective grid and tilts them",
+        "why": "the only one where you watch the oval behave correctly as the angle changes, which is what a drawing exposes",
+        "misses": "drawing conventions, no algebra; the ellipse is never defined as a set of points"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=gPcts5dC9uI",
+        "channel": "Stijn Oomes",
+        "title": "Geometric Vision | Lesson 5 | Ellipse Projection 1",
+        "views": 535,
+        "views_on": "2026-11-27",
+        "mins": 15,
+        "approach": "projects a circle through a camera model and derives the resulting conic",
+        "why": "the actual projection argument with the algebra left visible",
+        "misses": "low production and no worked numbers, so the matrix step has to be taken on trust"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=CPD7lVq3n1o",
+        "channel": "Steve Stein",
+        "title": "Ellipses as Stretched Circles (Precalculus / Conic Sections / Lesson 6)",
+        "views": 4156,
+        "views_on": "2026-11-27",
+        "mins": 8,
+        "approach": "an ellipse as a circle scaled differently in two directions",
+        "why": "the simplest correct statement of why the shape survives a change of view",
+        "misses": "no perspective; uniform scaling is not the same as looking at a circle edge-on"
+      }
+    ],
+    "gap": "no candidate moves the viewpoint, so the oval is explained as a shape on paper rather than as what one particular eye sees from one particular angle.",
+    "our_angle": "put the camera inside the ring and walk it outward, so one circle opens from an arc to an oval and finally flattens to a line.",
+    "level": "school → undergrad",
+    "start": "3Blue1Brown — Why slicing a cone gives an ellipse",
+    "domain": "Geometry"
   }
 ]

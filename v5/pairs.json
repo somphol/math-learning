@@ -40,7 +40,7 @@
         "Golden Gate Bridge Highway & Transportation District, design and construction statistics",
         "Engineering statics case study (GGB properties table: main span 1280 m, sag 144 m, hanger spacing 15.2 m)"
       ],
-      "topic_id": null
+      "topic_id": "catenary-two-shapes"
     },
     {
       "id": "angkor",
@@ -80,7 +80,7 @@
         "Datum definition: NAP (Normaal Amsterdams Peil) - to cite from Rijkswaterstaat",
         "Airport and polder elevations need a survey source, not a travel page"
       ],
-      "topic_id": null
+      "topic_id": "signed-numbers-datum"
     },
     {
       "id": "grand-canyon",
@@ -120,7 +120,7 @@
         "Magnetic latitude and oval geometry need a NOAA/Space Weather source",
         "The colour-with-height claim needs the same source"
       ],
-      "topic_id": null
+      "topic_id": "circle-in-perspective"
     }
   ]
 }

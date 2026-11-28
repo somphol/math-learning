@@ -1,163 +1,114 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>math-learning — which video, and what it leaves out</title>
-<meta name="description" content="A curated map of maths videos by topic, with the gap each one leaves open.">
+<title>Math Learning — Topic-by-Topic Video Map</title>
+<meta name="description" content="A curated map of maths videos by topic: what each one covers, and what it leaves out.">
+<meta name="color-scheme" content="dark light">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    darkMode: 'class',
+    theme: {
+      extend: {
+        colors: {
+          ink: { DEFAULT: '#0d1117', soft: '#161b22', line: '#24303f' },
+          paper: { DEFAULT: '#fbfcfd', soft: '#ffffff', line: '#e3e8ee' },
+          accent: '#7ee787',
+          warn: '#ffa657',
+          link: '#79c0ff'
+        },
+        fontFamily: {
+          sans: ['ui-sans-serif','system-ui','-apple-system','Segoe UI','Roboto','Helvetica Neue','Arial','sans-serif'],
+          mono: ['ui-monospace','SFMono-Regular','Menlo','Consolas','monospace']
+        }
+      }
+    }
+  };
+</script>
 <style>
-  :root{
-    --bg:#0d1117; --panel:#161b22; --line:#24303f; --ink:#e6edf3; --dim:#9aa7b4;
-    --accent:#7ee787; --warn:#ffa657; --link:#79c0ff;
-  }
-  @media (prefers-color-scheme: light){
-    :root{ --bg:#fbfcfd; --panel:#fff; --line:#e3e8ee; --ink:#12181f; --dim:#5b6672;
-           --accent:#137333; --warn:#9a4b00; --link:#0b5cad; }
-  }
-  *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--ink);
-       font:16px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-  header{padding:2.2rem 1.2rem 1.2rem;max-width:960px;margin:0 auto}
-  h1{font-size:clamp(1.6rem,4vw,2.4rem);margin:0 0 .4rem;letter-spacing:-.02em}
-  .sub{color:var(--dim);margin:0 0 1.2rem;max-width:52ch}
-  .stat{display:flex;gap:1.4rem;flex-wrap:wrap;color:var(--dim);font-size:.86rem;
-        border-top:1px solid var(--line);padding-top:.8rem}
-  .stat b{color:var(--ink);font-weight:600}
-  main{max-width:960px;margin:0 auto;padding:0 1.2rem 4rem}
-  .index{display:flex;flex-wrap:wrap;gap:.45rem;margin:1.6rem 0 0}
-.index a{text-decoration:none;color:var(--dim);border:1px solid var(--line);background:var(--panel);
-         padding:.35rem .7rem;border-radius:999px;font-size:.82rem}
-.index a:hover{color:var(--ink);border-color:var(--link)}
-.tools{display:flex;gap:.6rem;flex-wrap:wrap;margin:1.4rem 0 1rem}
-  input[type=search]{flex:1 1 260px;padding:.6rem .8rem;border-radius:8px;border:1px solid var(--line);
-        background:var(--panel);color:var(--ink);font:inherit}
-  input[type=search]:focus{outline:2px solid var(--link);outline-offset:1px}
-  .pill{padding:.6rem .9rem;border-radius:999px;border:1px solid var(--line);background:var(--panel);
-        color:var(--dim);font:inherit;font-size:.86rem;cursor:pointer}
-  .pill[aria-pressed=true]{color:var(--ink);border-color:var(--link)}
-  section{margin:2rem 0 0}
-  .topic{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:1.1rem 1.2rem;margin:0 0 1rem}
-  .topic h2{margin:0 0 .2rem;font-size:1.15rem;letter-spacing:-.01em}
-  .pre{color:var(--dim);font-size:.84rem;margin:0 0 .9rem}
-  .cand{border-top:1px solid var(--line);padding:.85rem 0 0;margin:.85rem 0 0}
-  .cand:first-of-type{border-top:0;margin-top:0;padding-top:0}
-  .cand h3{margin:0 0 .15rem;font-size:1rem;font-weight:600}
-  .cand h3 a{color:var(--link);text-decoration:none}
-  .cand h3 a:hover{text-decoration:underline}
-  .meta{color:var(--dim);font-size:.8rem;margin:0 0 .4rem}
-  .meta .na{color:var(--warn)}
-  .why{font-size:.92rem;margin:.25rem 0}
-  .misses{font-size:.92rem;margin:.25rem 0;color:var(--ink)}
-  .misses .lab{color:var(--warn);font-weight:600}
-  .why .lab{color:var(--accent);font-weight:600}
-  .start{margin:.15rem 0 .9rem;font-size:.9rem;color:var(--ink)}
-  .start .lab{color:var(--accent);font-weight:700;font-size:.72rem;letter-spacing:.05em;
-              text-transform:uppercase;margin-right:.4rem}
-  .closing{margin-top:1rem;padding-top:.85rem;border-top:1px dashed var(--line)}
-  .closing p{margin:.3rem 0;font-size:.92rem}
-  .closing .lab{color:var(--dim);font-weight:600;font-size:.78rem;letter-spacing:.04em;text-transform:uppercase}
-  footer{max-width:960px;margin:0 auto;padding:0 1.2rem 3rem;color:var(--dim);font-size:.8rem;
-         border-top:1px solid var(--line);padding-top:1rem}
-  footer a{color:var(--link)}
-  .empty{color:var(--dim);padding:2rem 0}
-  @media (max-width:560px){ .stat{gap:1rem} }
+  /* Fallbacks that hold the page together if the CDN is blocked. */
+  :root { color-scheme: dark; }
+  html:not(.dark) { color-scheme: light; }
+  html { scroll-padding-top: 11rem; }
+  body { margin: 0; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .flash { animation: flash 1.6s ease-out 1; }
+  @keyframes flash { 0%,40% { background-color: rgb(121 192 255 / .14); } 100% { background-color: transparent; } }
+  .toc summary::-webkit-details-marker { display: none; }
+  @media (prefers-reduced-motion: reduce) { .flash { animation: none; } }
 </style>
 </head>
-<body>
-<header>
-  <h1>Which video, and what it leaves out</h1>
-  <p class="sub">A topic-by-topic map of maths videos. Every entry says what it does, why it earns a
-  place, and the gap it leaves open — because the gap is the useful part.</p>
-  <div class="stat" id="stat"></div>
-</header>
-<main>
-  <nav class="index" id="index" aria-label="Topics"></nav>
-  <div class="tools">
-    <input id="q" type="search" placeholder="Search a topic, a channel, a claim…" aria-label="Search">
-    <button class="pill" id="measured" aria-pressed="false">Measured only</button>
-  </div>
-  <div id="out"></div>
-</main>
-<footer>
-  <p>View counts are dated observations, not search demand. Anything unmeasured says
-  <span class="na">not measured</span> instead of a guess. Sources and observation dates live in
-  <a href="SOURCES.md">SOURCES.md</a>; the data is <a href="topics.json">topics.json</a>.</p>
-</footer>
-<script>
-const fmt = n => n == null ? null : n >= 1e6 ? (n/1e6).toFixed(n >= 1e7 ? 0 : 1).replace(/\.0$/,'') + 'M'
-                        : n >= 1e3 ? Math.round(n/1e3) + 'K' : String(n);
-let DATA = [];
-const out = document.getElementById('out');
-const q = document.getElementById('q');
-const measuredBtn = document.getElementById('measured');
-let measuredOnly = false;
+<body class="min-h-screen bg-ink text-slate-100 antialiased dark:bg-ink dark:text-slate-100 bg-paper text-slate-900">
+<a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:m-3 focus:rounded focus:bg-link focus:px-3 focus:py-2 focus:text-ink">Skip to content</a>
 
-function esc(s){ return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
-
-function card(t){
-  const cands = t.candidates.map(c => {
-    const v = c.views == null
-      ? `<span class="na">not measured</span>`
-      : `${fmt(c.views)} views <span aria-hidden="true">·</span> <span title="count read on ${esc(c.views_on||'')}">${esc(c.views_on||'undated')}</span>`;
-    const mins = c.mins ? ` · ${c.mins} min` : '';
-    const title = c.url
-      ? `<a href="${esc(c.url)}" target="_blank" rel="noopener noreferrer">${esc(c.title)}</a>`
-      : esc(c.title);
-    return `<div class="cand">
-      <h3>${title}</h3>
-      <p class="meta">${esc(c.channel)} · ${v}${mins}</p>
-      <p class="why"><span class="lab">Why:</span> ${esc(c.why)}</p>
-      <p class="misses"><span class="lab">Misses:</span> ${esc(c.misses)}</p>
-    </div>`;
-  }).join('');
-  return `<section class="topic" id="${esc(t.id)}" data-id="${esc(t.id)}">
-    <h2>${esc(t.topic)}</h2>
-    <p class="pre">${esc(t.level || '')} · assumes ${esc(t.prereqs)}</p>
-    ${t.start ? `<p class="start"><span class="lab">Start here</span> ${esc(t.start)}</p>` : ''}
-    ${cands}
-    <div class="closing">
-      <p><span class="lab">The gap</span><br>${esc(t.gap)}</p>
-      <p><span class="lab">Our angle</span><br>${esc(t.our_angle)}</p>
+<header class="sticky top-0 z-30 border-b border-ink-line/80 bg-ink/90 backdrop-blur dark:border-ink-line dark:bg-ink/90 border-paper-line bg-paper/90">
+  <div class="mx-auto max-w-6xl px-4 py-3 sm:px-6">
+    <div class="flex items-start justify-between gap-4">
+      <div class="min-w-0">
+        <h1 class="truncate text-lg font-semibold tracking-tight sm:text-xl">Math Learning — Topic-by-Topic Video Map</h1>
+        <p class="mt-0.5 hidden text-xs text-slate-400 sm:block dark:text-slate-400 text-slate-600">
+          Every entry says <span class="text-accent dark:text-accent">what it covers</span> and
+          <span class="text-warn dark:text-warn">what it leaves out</span>. The gap is the reason it is here.
+        </p>
+      </div>
+      <div class="flex shrink-0 items-center gap-2">
+        <button id="clearBtn" type="button" class="hidden rounded-lg border border-ink-line px-2.5 py-1.5 text-xs text-slate-400 hover:text-slate-100 dark:border-ink-line dark:text-slate-400 dark:hover:text-slate-100" title="Clear filters">Clear</button>
+        <button id="themeBtn" type="button" aria-pressed="true" class="rounded-lg border border-ink-line px-2.5 py-1.5 text-xs text-slate-300 hover:text-white dark:border-ink-line dark:text-slate-300 dark:hover:text-white">
+          <span aria-hidden="true">◐</span> <span id="themeLabel">Dark</span>
+        </button>
+      </div>
     </div>
-  </section>`;
-}
 
-function render(){
-  const term = q.value.trim().toLowerCase();
-  const hits = DATA.filter(t => {
-    if (measuredOnly && !t.candidates.some(c => c.views != null)) return false;
-    if (!term) return true;
-    const hay = [t.topic, t.gap, t.our_angle, t.prereqs,
-      ...t.candidates.flatMap(c => [c.channel, c.title, c.why, c.misses])].join(' ').toLowerCase();
-    return hay.includes(term);
-  });
-  out.innerHTML = hits.length ? hits.map(card).join('')
-    : `<p class="empty">Nothing matches “${esc(q.value)}”. The repo has ${DATA.length} topics so far.</p>`;
-  document.getElementById('index').innerHTML =
-    DATA.map(t => `<a href="#${esc(t.id)}">${esc(t.topic)}</a>`).join('');
-  const cands = DATA.reduce((n,t) => n + t.candidates.length, 0);
-  const measured = DATA.reduce((n,t) => n + t.candidates.filter(c => c.views != null).length, 0);
-  document.getElementById('stat').innerHTML =
-    `<span><b>${DATA.length}</b> topics</span>
-     <span><b>${cands}</b> videos mapped</span>
-     <span><b>${measured}</b> with a dated view count</span>
-     <span><b>${DATA.length}</b> gaps, one per topic</span>`;
-}
+    <div class="mt-3 flex flex-col gap-2 sm:flex-row sm:items-center">
+      <div class="relative flex-1">
+        <label for="q" class="sr-only">Search topics, channels and claims</label>
+        <input id="q" type="search" autocomplete="off" placeholder="Search a topic, a channel, a claim…  ( / )"
+          class="w-full rounded-xl border border-ink-line bg-ink-soft px-3 py-2 pr-16 text-sm text-inherit placeholder:text-slate-500 focus:border-link focus:outline-none focus:ring-2 focus:ring-link/30 dark:border-ink-line dark:bg-ink-soft border-paper-line bg-paper-soft">
+        <kbd class="pointer-events-none absolute right-2 top-1/2 hidden -translate-y-1/2 rounded border border-ink-line px-1.5 py-0.5 font-mono text-[10px] text-slate-500 sm:block dark:border-ink-line">/</kbd>
+      </div>
+      <button id="measuredBtn" type="button" aria-pressed="false"
+        class="shrink-0 rounded-xl border border-ink-line px-3 py-2 text-xs text-slate-400 hover:text-slate-100 aria-pressed:border-link aria-pressed:text-link dark:border-ink-line dark:text-slate-400 dark:hover:text-slate-100">
+        Measured only
+      </button>
+    </div>
 
-q.addEventListener('input', render);
-measuredBtn.addEventListener('click', () => {
-  measuredOnly = !measuredOnly;
-  measuredBtn.setAttribute('aria-pressed', String(measuredOnly));
-  render();
-});
+    <nav id="pills" aria-label="Filter by domain" class="mt-2.5 flex flex-wrap gap-1.5 pb-0.5"></nav>
+  </div>
+</header>
 
-fetch('topics.json', {cache:'no-store'})
-  .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
-  .then(d => { DATA = d; render(); })
-  .catch(() => {
-    out.innerHTML = '<p class="empty">Could not load <code>topics.json</code>. Serve this folder over HTTP ' +
-      '(for example <code>python3 -m http.server</code>) rather than opening the file directly.</p>';
-  });
-</script>
+<div class="mx-auto flex max-w-6xl gap-8 px-4 py-6 sm:px-6">
+  <aside class="hidden w-52 shrink-0 lg:block">
+    <div class="sticky top-40">
+      <p class="mb-2 text-[11px] font-semibold uppercase tracking-wider text-slate-500">Topics</p>
+      <nav id="toc" aria-label="Topics" class="flex flex-col gap-0.5 border-l border-ink-line pl-3 dark:border-ink-line border-paper-line"></nav>
+      <p id="tocCount" class="mt-4 text-[11px] text-slate-500"></p>
+    </div>
+  </aside>
+
+  <main id="main" class="min-w-0 flex-1">
+    <details class="mb-4 rounded-xl border border-ink-line bg-ink-soft px-3 py-2 lg:hidden dark:border-ink-line dark:bg-ink-soft border-paper-line bg-paper-soft">
+      <summary class="cursor-pointer select-none text-sm font-medium text-slate-300 dark:text-slate-300">Jump to a topic <span id="mobileCount" class="text-slate-500"></span></summary>
+      <nav id="tocMobile" class="mt-2 grid gap-1"></nav>
+    </details>
+
+    <div id="status" class="mb-4 hidden rounded-lg border border-warn/40 bg-warn/10 px-3 py-2 text-xs text-warn" role="status"></div>
+    <div id="out" class="flex flex-col gap-4"></div>
+    <p id="empty" class="hidden py-16 text-center text-sm text-slate-500"></p>
+  </main>
+</div>
+
+<footer class="border-t border-ink-line/70 py-6 dark:border-ink-line/70 border-paper-line">
+  <div class="mx-auto flex max-w-6xl flex-col gap-2 px-4 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+    <p>View counts are dated observations, not search demand. Unmeasured is shown as <span class="text-warn">not measured</span>, never a guess.</p>
+    <p class="flex gap-3">
+      <a class="underline decoration-dotted hover:text-link" href="SOURCES.md">SOURCES.md</a>
+      <a class="underline decoration-dotted hover:text-link" href="topics.json">topics.json</a>
+      <a class="underline decoration-dotted hover:text-link" href="https://github.com/somphol/math-learning">repository</a>
+    </p>
+  </div>
+</footer>
+
+<script type="module" src="app.js"></script>
 </body>
 </html>

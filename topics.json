@@ -50,7 +50,9 @@
       }
     ],
     "gap": "every candidate explains the circle; none of them shows a person who needs it, and none makes the viewer compute anything they can check.",
-    "our_angle": "e11: the circle as an instrument, ending on the six segments as one drawing, with the tangent segment as the guess."
+    "our_angle": "e11: the circle as an instrument, ending on the six segments as one drawing, with the tangent segment as the guess.",
+    "level": "school → early undergrad",
+    "start": "Lemma — All of Trigonometry Is One Spinning Circle"
   },
   {
     "id": "linear-algebra-intuition",
@@ -92,7 +94,9 @@
       }
     ],
     "gap": "nobody makes linear algebra do a job: ranking a page, compressing an image, rotating a character, fitting a line. The intuition and the procedure are both covered; the use is not.",
-    "our_angle": "not yet — needs a 3D kit (space deforming under a matrix) that we do not have."
+    "our_angle": "not yet — needs a 3D kit (space deforming under a matrix) that we do not have.",
+    "level": "undergrad",
+    "start": "3Blue1Brown — Essence of linear algebra, chapter 1"
   },
   {
     "id": "log-scale",
@@ -123,6 +127,8 @@
       }
     ],
     "gap": "log scales are taught either as exam technique or as one clever trick; nobody builds the single idea that decibels, pH, Richter and a brightness curve are the same move.",
-    "our_angle": "Series 2, episode 4: one axis, ten orders of magnitude, then the four scales that use it."
+    "our_angle": "Series 2, episode 4: one axis, ten orders of magnitude, then the four scales that use it.",
+    "level": "school → adult",
+    "start": "3Blue1Brown — How (and why) to take a logarithm of an image"
   }
 ]

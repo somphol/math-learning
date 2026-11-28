@@ -24,7 +24,11 @@
         border-top:1px solid var(--line);padding-top:.8rem}
   .stat b{color:var(--ink);font-weight:600}
   main{max-width:960px;margin:0 auto;padding:0 1.2rem 4rem}
-  .tools{display:flex;gap:.6rem;flex-wrap:wrap;margin:1.4rem 0 1rem}
+  .index{display:flex;flex-wrap:wrap;gap:.45rem;margin:1.6rem 0 0}
+.index a{text-decoration:none;color:var(--dim);border:1px solid var(--line);background:var(--panel);
+         padding:.35rem .7rem;border-radius:999px;font-size:.82rem}
+.index a:hover{color:var(--ink);border-color:var(--link)}
+.tools{display:flex;gap:.6rem;flex-wrap:wrap;margin:1.4rem 0 1rem}
   input[type=search]{flex:1 1 260px;padding:.6rem .8rem;border-radius:8px;border:1px solid var(--line);
         background:var(--panel);color:var(--ink);font:inherit}
   input[type=search]:focus{outline:2px solid var(--link);outline-offset:1px}
@@ -46,6 +50,9 @@
   .misses{font-size:.92rem;margin:.25rem 0;color:var(--ink)}
   .misses .lab{color:var(--warn);font-weight:600}
   .why .lab{color:var(--accent);font-weight:600}
+  .start{margin:.15rem 0 .9rem;font-size:.9rem;color:var(--ink)}
+  .start .lab{color:var(--accent);font-weight:700;font-size:.72rem;letter-spacing:.05em;
+              text-transform:uppercase;margin-right:.4rem}
   .closing{margin-top:1rem;padding-top:.85rem;border-top:1px dashed var(--line)}
   .closing p{margin:.3rem 0;font-size:.92rem}
   .closing .lab{color:var(--dim);font-weight:600;font-size:.78rem;letter-spacing:.04em;text-transform:uppercase}
@@ -64,6 +71,7 @@
   <div class="stat" id="stat"></div>
 </header>
 <main>
+  <nav class="index" id="index" aria-label="Topics"></nav>
   <div class="tools">
     <input id="q" type="search" placeholder="Search a topic, a channel, a claim…" aria-label="Search">
     <button class="pill" id="measured" aria-pressed="false">Measured only</button>
@@ -102,9 +110,10 @@ function card(t){
       <p class="misses"><span class="lab">Misses:</span> ${esc(c.misses)}</p>
     </div>`;
   }).join('');
-  return `<section class="topic" data-id="${esc(t.id)}">
+  return `<section class="topic" id="${esc(t.id)}" data-id="${esc(t.id)}">
     <h2>${esc(t.topic)}</h2>
-    <p class="pre">Assumes: ${esc(t.prereqs)}</p>
+    <p class="pre">${esc(t.level || '')} · assumes ${esc(t.prereqs)}</p>
+    ${t.start ? `<p class="start"><span class="lab">Start here</span> ${esc(t.start)}</p>` : ''}
     ${cands}
     <div class="closing">
       <p><span class="lab">The gap</span><br>${esc(t.gap)}</p>
@@ -124,6 +133,8 @@ function render(){
   });
   out.innerHTML = hits.length ? hits.map(card).join('')
     : `<p class="empty">Nothing matches “${esc(q.value)}”. The repo has ${DATA.length} topics so far.</p>`;
+  document.getElementById('index').innerHTML =
+    DATA.map(t => `<a href="#${esc(t.id)}">${esc(t.topic)}</a>`).join('');
   const cands = DATA.reduce((n,t) => n + t.candidates.length, 0);
   const measured = DATA.reduce((n,t) => n + t.candidates.filter(c => c.views != null).length, 0);
   document.getElementById('stat').innerHTML =

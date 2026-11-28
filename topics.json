@@ -133,5 +133,140 @@
     "level": "school → adult",
     "start": "3Blue1Brown — How (and why) to take a logarithm of an image",
     "domain": "Functions & Growth"
+  },
+  {
+    "id": "derivative-intuition",
+    "topic": "The derivative, and why it is a paradox",
+    "domain": "Calculus",
+    "level": "high school → undergrad",
+    "prereqs": "functions, graphs, slope of a line",
+    "start": "3Blue1Brown — The essence of calculus (chapter 1)",
+    "candidates": [
+      {
+        "url": "https://www.youtube.com/watch?v=WUvTyaaNkzM",
+        "channel": "3Blue1Brown",
+        "title": "The essence of calculus",
+        "views": 12058144,
+        "views_on": "2026-11-27",
+        "mins": 17,
+        "approach": "rediscovers the area of a circle and arrives at derivatives and integrals",
+        "why": "makes the subject feel inventable rather than handed down; the circle's area is a problem you could have had yourself",
+        "misses": "never computes a single derivative - it is the why, not the how"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=9vKqVkMQHKk",
+        "channel": "3Blue1Brown",
+        "title": "The paradox of the derivative (chapter 2)",
+        "views": 4543141,
+        "views_on": "2026-11-27",
+        "mins": 17,
+        "approach": "a car's speed at an instant, and the limit that rescues it",
+        "why": "names the actual difficulty - a rate over zero time - instead of skipping to notation",
+        "misses": "no rules at all; you cannot differentiate anything when it ends"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=S0_qX4VJhMQ",
+        "channel": "3Blue1Brown",
+        "title": "Derivative formulas through geometry (chapter 3)",
+        "views": 3267205,
+        "views_on": "2026-11-27",
+        "mins": 18,
+        "approach": "power rule and sine derived from pictures of nudged squares",
+        "why": "the first place the rules stop being memorised facts",
+        "misses": "the chain rule is a separate chapter, and nothing here says what a derivative is for"
+      }
+    ],
+    "gap": "none of them uses a derivative on a measurement: the films teach the idea and the rules, but never the decision 'is this thing speeding up, and by how much?'",
+    "our_angle": "e04b already does this for a Ferris wheel - the rate of climb falling to zero at the top. Series 2 could do it for a graph you can point at."
+  },
+  {
+    "id": "bayes-updating",
+    "topic": "Bayes' theorem, and updating a belief",
+    "domain": "Probability & Statistics",
+    "level": "undergrad → adult",
+    "prereqs": "fractions, the idea of a probability",
+    "start": "3Blue1Brown — Bayes theorem, the geometry of changing beliefs",
+    "candidates": [
+      {
+        "url": "https://www.youtube.com/watch?v=HZGCoVF3YvM",
+        "channel": "3Blue1Brown",
+        "title": "Bayes theorem, the geometry of changing beliefs",
+        "views": 5929698,
+        "views_on": "2026-11-27",
+        "mins": 15,
+        "approach": "the librarian-or-farmer example drawn as a rectangle of counts",
+        "why": "turns a formula into a picture: base rates become area, and the answer stops being a guess",
+        "misses": "stops after one update; nothing shows what happens when evidence arrives repeatedly"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=U_85TaXbeIo",
+        "channel": "3Blue1Brown",
+        "title": "The quick proof of Bayes' theorem",
+        "views": 534630,
+        "views_on": "2026-11-27",
+        "mins": 4,
+        "approach": "three minutes of algebra from conditional probability",
+        "why": "the shortest honest derivation available, and it says so",
+        "misses": "proof only - no intuition, no example, nothing to check"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=9wCnvr7Xw4E",
+        "channel": "StatQuest",
+        "title": "Bayes' Theorem, Clearly Explained!!!!",
+        "views": 524400,
+        "views_on": "2026-11-27",
+        "mins": 14,
+        "approach": "spells the notation out slowly and derives the theorem step by step",
+        "why": "the version to watch if the symbols are what defeat you",
+        "misses": "never shows a case where the prior decides the answer, which is the point of the theorem"
+      }
+    ],
+    "gap": "no candidate makes the viewer compute a posterior from a test result they might actually meet; the medical-test paradox gets mentioned rather than worked",
+    "our_angle": "one test, one prevalence, one plausible wrong answer - and the arithmetic that overturns it."
+  },
+  {
+    "id": "pythagoras-why",
+    "topic": "Pythagoras, and why it is true",
+    "domain": "Geometry",
+    "level": "school",
+    "prereqs": "areas of squares, right triangles",
+    "start": "Eddie Woo — Visual Proof of Pythagoras' Theorem",
+    "candidates": [
+      {
+        "url": "https://www.youtube.com/watch?v=tTHhBE5lYTg",
+        "channel": "Eddie Woo",
+        "title": "Visual Proof of Pythagoras' Theorem",
+        "views": 4266104,
+        "views_on": "2026-11-27",
+        "mins": 11,
+        "approach": "one rearrangement proof drawn live, without hurry",
+        "why": "the clearest single proof on the internet, and it is a classroom rather than a script",
+        "misses": "one proof only; nothing suggests there are hundreds, or why anyone needed another"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=YompsDlEdtc",
+        "channel": "TED-Ed",
+        "title": "How many ways are there to prove the Pythagorean theorem?",
+        "views": 4037955,
+        "views_on": "2026-11-27",
+        "mins": 5,
+        "approach": "three proofs, including Einstein's and Garfield's, in five minutes",
+        "why": "the widest view of the theorem in the shortest time",
+        "misses": "ninety seconds per proof, so none of them is checkable by the viewer"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=BNCj-K2hd_k",
+        "channel": "Socratica",
+        "title": "Pythagorean Theorem Proof (Geometry)",
+        "views": 266569,
+        "views_on": "2026-11-27",
+        "mins": 4,
+        "approach": "the similar-triangles proof, the one that generalises",
+        "why": "the proof that explains why the theorem is about shape rather than about one triangle",
+        "misses": "no connection to the distance formula, the unit circle or the cosine rule"
+      }
+    ],
+    "gap": "every candidate proves it; none shows that the distance formula, sin squared plus cos squared, and the cosine rule are this one fact in three costumes",
+    "our_angle": "e11 ends on six segments of one circle - the natural place to say out loud that the identity is Pythagoras."
   }
 ]

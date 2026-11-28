@@ -43,3 +43,25 @@ does not belong in the data.
 - No retention or click-through figures are available for any video in this repo, including ours
   once published.
 - Subscriber counts and view counts drift. Re-observe before citing anything older than a month.
+
+## 2026-11-27 (later) — three more topics, counts read from the pages themselves
+
+**Calculus (3Blue1Brown, Essence of calculus):**
+- *The essence of calculus*, ch1 — 12,058,144 views, published 2017-04-28.
+- *The paradox of the derivative*, ch2 — 4,543,141 views, 2017-04-29.
+- *Derivative formulas through geometry*, ch3 — 3,267,205 views, 2017-04-30.
+
+**Probability (Bayes):**
+- 3Blue1Brown, *Bayes theorem, the geometry of changing beliefs* — 5,929,698 views, 2019-12-22.
+- 3Blue1Brown, *The quick proof of Bayes' theorem* — 534,630 views, 2019-12-22.
+- StatQuest, *Bayes' Theorem, Clearly Explained!!!!* — 524,400 views, 2021-08-16.
+
+**Geometry (Pythagoras):**
+- Eddie Woo, *Visual Proof of Pythagoras' Theorem* — 4,266,104 views, 2017-01-26.
+- TED-Ed, *How many ways are there to prove the Pythagorean theorem?* — 4,037,955 views, 2017-09-11.
+- Socratica, *Pythagorean Theorem Proof* — 266,569 views, 2014-09-20.
+
+**Deliberately left out:** several further candidates showed only a rounded figure ("2M views",
+"4.5M views") on related-video lists rather than on the video's own page. Those are recorded as
+absent rather than rounded into `topics.json`, because a 2M that is really 1,540,000 is a number
+we would be inventing.

@@ -135,138 +135,552 @@
     "domain": "Functions & Growth"
   },
   {
-    "id": "derivative-intuition",
-    "topic": "The derivative, and why it is a paradox",
-    "domain": "Calculus",
-    "level": "high school → undergrad",
-    "prereqs": "functions, graphs, slope of a line",
-    "start": "3Blue1Brown — The essence of calculus (chapter 1)",
+    "id": "derivative-as-limit",
+    "topic": "The derivative as a limit",
+    "prereqs": "slope of a line, function notation, what a graph is",
     "candidates": [
-      {
-        "url": "https://www.youtube.com/watch?v=WUvTyaaNkzM",
-        "channel": "3Blue1Brown",
-        "title": "The essence of calculus",
-        "views": 12058144,
-        "views_on": "2026-11-27",
-        "mins": 17,
-        "approach": "rediscovers the area of a circle and arrives at derivatives and integrals",
-        "why": "makes the subject feel inventable rather than handed down; the circle's area is a problem you could have had yourself",
-        "misses": "never computes a single derivative - it is the why, not the how"
-      },
       {
         "url": "https://www.youtube.com/watch?v=9vKqVkMQHKk",
         "channel": "3Blue1Brown",
-        "title": "The paradox of the derivative (chapter 2)",
-        "views": 4543141,
+        "title": "The paradox of the derivative",
+        "views": 4569310,
         "views_on": "2026-11-27",
         "mins": 17,
-        "approach": "a car's speed at an instant, and the limit that rescues it",
-        "why": "names the actual difficulty - a rate over zero time - instead of skipping to notation",
-        "misses": "no rules at all; you cannot differentiate anything when it ends"
+        "approach": "starts from a slope that cannot be computed because the two points collapse, then rescues it with a limit",
+        "why": "the only one that opens with the contradiction instead of resolving it for you, so the limit arrives as a necessity",
+        "misses": "no worked slope ever produces a number, so the paradox is never actually discharged"
       },
       {
-        "url": "https://www.youtube.com/watch?v=S0_qX4VJhMQ",
+        "url": "https://www.youtube.com/watch?v=kfF40MiS7zA",
         "channel": "3Blue1Brown",
-        "title": "Derivative formulas through geometry (chapter 3)",
-        "views": 3267205,
+        "title": "Limits, L'Hôpital's rule, and epsilon delta definitions",
+        "views": 2680761,
         "views_on": "2026-11-27",
         "mins": 18,
-        "approach": "power rule and sine derived from pictures of nudged squares",
-        "why": "the first place the rules stop being memorised facts",
-        "misses": "the chain rule is a separate chapter, and nothing here says what a derivative is for"
+        "approach": "makes the formal limit visible with epsilon and delta, then uses it to justify L'Hôpital",
+        "why": "the only candidate where the quantifiers of the definition are shown as ranges rather than recited",
+        "misses": "the machinery arrives without a single function where you must actually find a delta"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=N2PpRnFqnqY",
+        "channel": "Khan Academy",
+        "title": "Derivative as a concept",
+        "views": 1549766,
+        "views_on": "2026-11-27",
+        "mins": 7,
+        "approach": "one worked example of secant lines sliding into a tangent, then the notation",
+        "why": "the shortest honest route from a picture of two points to a written limit",
+        "misses": "stops at notation; nothing asks why the limit should be trusted when the algebra breaks"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=-aTLjoDT1GQ",
+        "channel": "The Organic Chemistry Tutor",
+        "title": "Definition of the Derivative",
+        "views": 3205493,
+        "views_on": "2026-11-27",
+        "mins": 24,
+        "approach": "states the difference quotient, then computes it for a run of functions",
+        "why": "the best practice bank: the same limit enough times that the pattern becomes automatic",
+        "misses": "the derivative never does anything — no rate, no motion, no optimising"
       }
     ],
-    "gap": "none of them uses a derivative on a measurement: the films teach the idea and the rules, but never the decision 'is this thing speeding up, and by how much?'",
-    "our_angle": "e04b already does this for a Ferris wheel - the rate of climb falling to zero at the top. Series 2 could do it for a graph you can point at."
+    "gap": "no candidate makes you compute a derivative at a point from a real measurement, so the limit stays a symbol you recognise rather than a number you could check.",
+    "our_angle": "start from a speedometer photo and a single frozen frame, and let the limit be the only way to get a number out of it.",
+    "level": "school → early undergrad",
+    "start": "3Blue1Brown — The paradox of the derivative",
+    "domain": "Calculus"
+  },
+  {
+    "id": "integral-as-accumulation",
+    "topic": "Integration as accumulation",
+    "prereqs": "functions, area of rectangles, the idea of a limit",
+    "candidates": [
+      {
+        "url": "https://www.youtube.com/watch?v=rfG8ce4nNh0",
+        "channel": "3Blue1Brown",
+        "title": "Integration and the fundamental theorem of calculus",
+        "views": 3211056,
+        "views_on": "2026-11-27",
+        "mins": 21,
+        "approach": "accumulation reframed as area, then the fundamental theorem assembled from thin rectangles",
+        "why": "the only one where the theorem looks discovered rather than announced",
+        "misses": "the rectangles are drawn perfectly; over-estimate, under-estimate and error never appear"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=FsC3do74UIo",
+        "channel": "Professor Dave Explains",
+        "title": "What is Integration? Finding the Area Under a Curve",
+        "views": 539318,
+        "views_on": "2026-11-27",
+        "mins": 8,
+        "approach": "area under a curve by Riemann sums, then the antiderivative shortcut",
+        "why": "the clearest statement of what the integral is for before any rules arrive",
+        "misses": "every function is smooth and positive; signed area and units are never mentioned"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=YTKQswb60Pw",
+        "channel": "The Organic Chemistry Tutor",
+        "title": "Riemann Sums - Left Endpoints and Right Endpoints",
+        "views": 2094519,
+        "views_on": "2026-11-27",
+        "mins": 20,
+        "approach": "left and right endpoints, worked sums, notation drills",
+        "why": "the endpoint mechanics most videos skip, with enough repetition to stick",
+        "misses": "no reason is given to prefer a limit of sums over an antiderivative; the two never meet"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=5-qpfFTaY8c",
+        "channel": "Khan Academy",
+        "title": "Interpreting definite integral as net change",
+        "views": 30407,
+        "views_on": "2026-11-27",
+        "mins": 5,
+        "approach": "reads a definite integral as the change in a quantity across an interval",
+        "why": "the only one that keeps units: the answer is litres, metres or people, not square units",
+        "misses": "five minutes is too short to show accumulation building, so it asserts instead of accumulating"
+      }
+    ],
+    "gap": "not one candidate totals something with units, so the integral never becomes a quantity you could compare against a measurement.",
+    "our_angle": "fill a real vessel at a varying rate and predict the level before showing it, so the integral is a prediction you can be wrong about.",
+    "level": "school → early undergrad",
+    "start": "3Blue1Brown — Integration and the fundamental theorem of calculus",
+    "domain": "Calculus"
+  },
+  {
+    "id": "probability-space",
+    "topic": "Probability and its sample space",
+    "prereqs": "fractions, sets, the idea of an event",
+    "candidates": [
+      {
+        "url": "https://www.youtube.com/watch?v=H6pWY2VQ9xI",
+        "channel": "Zachary Huang",
+        "title": "Give Me 1 Hour, I'll Make Probability Click Forever",
+        "views": 570093,
+        "views_on": "2026-11-27",
+        "mins": 62,
+        "approach": "one hour building the sample space, then conditioning, independence and expectation on top of it",
+        "why": "long enough to keep re-deriving the same rules from the space, which is what makes them stick",
+        "misses": "no data: nothing is estimated from a sample, so probability never meets statistics"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=SkidyDQuupA",
+        "channel": "The Organic Chemistry Tutor",
+        "title": "Introduction to Probability, Basic Overview - Sample Space, & Tree Diagrams",
+        "views": 4114250,
+        "views_on": "2026-11-27",
+        "mins": 17,
+        "approach": "sample spaces, tree diagrams, then the addition and multiplication rules",
+        "why": "the fastest complete vocabulary pass, and tree diagrams make dependence visible",
+        "misses": "every example is a die, a card or a bag; no model is ever wrong and then repaired"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=ibRZr768S84",
+        "channel": "Probably Optimal",
+        "title": "What IS a Probability, Really?",
+        "views": 4426,
+        "views_on": "2026-11-27",
+        "mins": 4,
+        "approach": "asks what the number means — long-run frequency, degree of belief, or neither",
+        "why": "the only candidate that treats the definition as a question rather than a given",
+        "misses": "short and philosophical; the axioms are named but never used to compute"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=DqGUwoz4d4M",
+        "channel": "Intelligent Systems Lab",
+        "title": "Probability spaces and random variables",
+        "views": 68425,
+        "views_on": "2026-11-27",
+        "mins": 7,
+        "approach": "formal probability space: sample space, event collection, random variable",
+        "why": "the one place the measurability condition is stated plainly enough to see why it exists",
+        "misses": "lecture capture quality, and no example where a badly chosen event collection would bite"
+      }
+    ],
+    "gap": "every candidate begins with the outcomes already listed; none starts from a messy situation where deciding what the outcomes are is the actual work.",
+    "our_angle": "open with an ambiguous event — 'a bus arrives soon' — and show the answer changing as the sample space is chosen.",
+    "level": "school → curious adult",
+    "start": "Zachary Huang — Give Me 1 Hour, I'll Make Probability Click Forever",
+    "domain": "Probability & Statistics"
   },
   {
     "id": "bayes-updating",
-    "topic": "Bayes' theorem, and updating a belief",
-    "domain": "Probability & Statistics",
-    "level": "undergrad → adult",
-    "prereqs": "fractions, the idea of a probability",
-    "start": "3Blue1Brown — Bayes theorem, the geometry of changing beliefs",
+    "topic": "Bayes' theorem as belief updating",
+    "prereqs": "conditional probability, fractions, reading a two-way table",
     "candidates": [
       {
         "url": "https://www.youtube.com/watch?v=HZGCoVF3YvM",
         "channel": "3Blue1Brown",
         "title": "Bayes theorem, the geometry of changing beliefs",
-        "views": 5929698,
+        "views": 6058220,
         "views_on": "2026-11-27",
         "mins": 15,
-        "approach": "the librarian-or-farmer example drawn as a rectangle of counts",
-        "why": "turns a formula into a picture: base rates become area, and the answer stops being a guess",
-        "misses": "stops after one update; nothing shows what happens when evidence arrives repeatedly"
+        "approach": "belief as an area that gets rescaled when evidence arrives",
+        "why": "turns the formula into a picture you can redraw from memory",
+        "misses": "one update only; nothing shows a second observation correcting an overconfident prior"
       },
       {
-        "url": "https://www.youtube.com/watch?v=U_85TaXbeIo",
-        "channel": "3Blue1Brown",
-        "title": "The quick proof of Bayes' theorem",
-        "views": 534630,
+        "url": "https://www.youtube.com/watch?v=XQoLVl31ZfQ",
+        "channel": "Dr. Trefor Bazett",
+        "title": "Bayes' Theorem - The Simplest Case",
+        "views": 2105776,
         "views_on": "2026-11-27",
-        "mins": 4,
-        "approach": "three minutes of algebra from conditional probability",
-        "why": "the shortest honest derivation available, and it says so",
-        "misses": "proof only - no intuition, no example, nothing to check"
+        "mins": 6,
+        "approach": "the classic disease test, computed line by line",
+        "why": "the clearest single worked example, with the base-rate trap named out loud",
+        "misses": "no picture and no follow-up; the prior is a given number, never a judgement"
       },
       {
         "url": "https://www.youtube.com/watch?v=9wCnvr7Xw4E",
-        "channel": "StatQuest",
+        "channel": "StatQuest with Josh Starmer",
         "title": "Bayes' Theorem, Clearly Explained!!!!",
-        "views": 524400,
+        "views": 531033,
         "views_on": "2026-11-27",
         "mins": 14,
-        "approach": "spells the notation out slowly and derives the theorem step by step",
-        "why": "the version to watch if the symbols are what defeat you",
-        "misses": "never shows a case where the prior decides the answer, which is the point of the theorem"
+        "approach": "derives the theorem from a contingency table, then applies it to a test result",
+        "why": "the derivation is shown at every step, so the denominator stops being mysterious",
+        "misses": "assumes the table exists; says nothing about where a prior comes from when there is no table"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=1LzdESG6-2E",
+        "channel": "BBC Ideas",
+        "title": "The power of Bayesian reasoning",
+        "views": 933589,
+        "views_on": "2026-11-27",
+        "mins": 5,
+        "approach": "Bayesian reasoning as a habit of mind, framed through a detective story",
+        "why": "the only one that argues you should update, not just how to compute an update",
+        "misses": "no arithmetic at all; you finish unable to produce a posterior yourself"
       }
     ],
-    "gap": "no candidate makes the viewer compute a posterior from a test result they might actually meet; the medical-test paradox gets mentioned rather than worked",
-    "our_angle": "one test, one prevalence, one plausible wrong answer - and the arithmetic that overturns it."
+    "gap": "all of them compute a single posterior; none shows a belief updated twice, where the second update would expose whether the first was understood.",
+    "our_angle": "update the same belief three times with three pieces of evidence and let the viewer predict the third posterior before it is shown.",
+    "level": "school → undergrad",
+    "start": "3Blue1Brown — Bayes theorem, the geometry of changing beliefs",
+    "domain": "Probability & Statistics"
   },
   {
     "id": "pythagoras-why",
-    "topic": "Pythagoras, and why it is true",
-    "domain": "Geometry",
-    "level": "school",
-    "prereqs": "areas of squares, right triangles",
-    "start": "Eddie Woo — Visual Proof of Pythagoras' Theorem",
+    "topic": "Pythagoras: why it is true",
+    "prereqs": "area of a square, right angles, what a proof is",
     "candidates": [
       {
         "url": "https://www.youtube.com/watch?v=tTHhBE5lYTg",
         "channel": "Eddie Woo",
         "title": "Visual Proof of Pythagoras' Theorem",
-        "views": 4266104,
+        "views": 4268488,
         "views_on": "2026-11-27",
         "mins": 11,
-        "approach": "one rearrangement proof drawn live, without hurry",
-        "why": "the clearest single proof on the internet, and it is a classroom rather than a script",
-        "misses": "one proof only; nothing suggests there are hundreds, or why anyone needed another"
+        "approach": "four copies of the triangle rearranged inside a square, with the algebra written alongside",
+        "why": "the rearrangement is performed slowly enough that you can watch the empty space do the work",
+        "misses": "only the rearrangement proof; similarity and the converse never appear"
       },
       {
         "url": "https://www.youtube.com/watch?v=YompsDlEdtc",
         "channel": "TED-Ed",
         "title": "How many ways are there to prove the Pythagorean theorem?",
-        "views": 4037955,
+        "views": 4040409,
         "views_on": "2026-11-27",
         "mins": 5,
-        "approach": "three proofs, including Einstein's and Garfield's, in five minutes",
-        "why": "the widest view of the theorem in the shortest time",
-        "misses": "ninety seconds per proof, so none of them is checkable by the viewer"
+        "approach": "surveys several proofs and the history in five animated minutes",
+        "why": "the best breadth anywhere: rearrangement, similarity and Garfield's trapezoid in one sitting",
+        "misses": "each proof gets about forty seconds, so none is followable without pausing"
       },
       {
-        "url": "https://www.youtube.com/watch?v=BNCj-K2hd_k",
-        "channel": "Socratica",
-        "title": "Pythagorean Theorem Proof (Geometry)",
-        "views": 266569,
+        "url": "https://www.youtube.com/watch?v=o2mbN452ywA",
+        "channel": "Mathematical Visual Proofs",
+        "title": "Ten Epic Pythagorean Proofs Without Words",
+        "views": 25272,
         "views_on": "2026-11-27",
-        "mins": 4,
-        "approach": "the similar-triangles proof, the one that generalises",
-        "why": "the proof that explains why the theorem is about shape rather than about one triangle",
-        "misses": "no connection to the distance formula, the unit circle or the cosine rule"
+        "mins": 8,
+        "approach": "ten silent visual proofs in sequence, no narration",
+        "why": "the fastest way to feel that the theorem is over-determined rather than lucky",
+        "misses": "no narration and no algebra, so nothing tells you which lines are equal or why"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=_e6w5GtkcGI",
+        "channel": "BBC",
+        "title": "Demonstrating Pythagoras' theorem using a clever gadget",
+        "views": 541205,
+        "views_on": "2026-11-27",
+        "mins": 2,
+        "approach": "a physical water-filled device on television, tilting to balance the areas",
+        "why": "the only one where the theorem is measured with liquid instead of drawn",
+        "misses": "two minutes of television; the general case is demonstrated, never argued"
       }
     ],
-    "gap": "every candidate proves it; none shows that the distance formula, sin squared plus cos squared, and the cosine rule are this one fact in three costumes",
-    "our_angle": "e11 ends on six segments of one circle - the natural place to say out loud that the identity is Pythagoras."
+    "gap": "each candidate proves the theorem for a picture on a page; none ties it to a distance you could measure in the room, so it stays a diagram rather than a fact about space.",
+    "our_angle": "prove it, then predict a diagonal you cannot reach and check it with a tape measure.",
+    "level": "school",
+    "start": "Eddie Woo — Visual Proof of Pythagoras' Theorem",
+    "domain": "Geometry"
+  },
+  {
+    "id": "complex-plane",
+    "topic": "Complex numbers on the plane",
+    "prereqs": "coordinates, the number line, what a function does",
+    "candidates": [
+      {
+        "url": "https://www.youtube.com/watch?v=T647CGsuOVU",
+        "channel": "Welch Labs",
+        "title": "Imaginary Numbers Are Real [Part 1: Introduction]",
+        "views": 8635230,
+        "views_on": "2026-11-27",
+        "mins": 6,
+        "approach": "rebuilds imaginary numbers from the need to solve cubics, then places them on a plane",
+        "why": "the only one that earns i historically instead of announcing it",
+        "misses": "part one only; multiplication as rotation is promised and deferred to later parts"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=v0YEaeIClKY",
+        "channel": "3Blue1Brown",
+        "title": "e^(iπ) in 3.14 minutes, using dynamics",
+        "views": 3434597,
+        "views_on": "2026-11-27",
+        "mins": 4,
+        "approach": "what happens when you keep multiplying by i, read as motion",
+        "why": "one idea, four minutes, and Euler's identity falls out as a trajectory rather than a fact",
+        "misses": "no algebra; you cannot multiply two arbitrary complex numbers after watching"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=pfIGMWxjFTQ",
+        "channel": "Ali the Dazzling",
+        "title": "Imaginary numbers aren't imaginary",
+        "views": 823701,
+        "views_on": "2026-11-27",
+        "mins": 14,
+        "approach": "ground-up build to the plane, then modulus and argument",
+        "why": "the best-paced ground-up build that keeps the geometry in view the whole way",
+        "misses": "applications are gestured at; no impedance, no rotation of a physical vector"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=HozImwsr2ho",
+        "channel": "Mathimaginatio",
+        "title": "Why Complex Multiplication Produces Rotation",
+        "views": 10761,
+        "views_on": "2026-11-27",
+        "mins": 6,
+        "approach": "isolates the one fact everyone stumbles on and proves it with angle algebra",
+        "why": "the most-confused point in the topic, treated on its own instead of rushed past",
+        "misses": "one fact only; addition, conjugates and the modulus never appear"
+      }
+    ],
+    "gap": "none of them makes multiplication do work on something physical — rotation, impedance, oscillation — so the plane stays a picture of algebra rather than a tool.",
+    "our_angle": "multiply two complex numbers, then use the result to steer something, so the rotation is a consequence you can see.",
+    "level": "school → undergrad",
+    "start": "Welch Labs — Imaginary Numbers Are Real [Part 1: Introduction]",
+    "domain": "Algebra"
+  },
+  {
+    "id": "quadratics-completing-square",
+    "topic": "Quadratics: why completing the square works",
+    "prereqs": "expanding brackets, squares, factorising",
+    "candidates": [
+      {
+        "url": "https://www.youtube.com/watch?v=EBbtoFMJvFc",
+        "channel": "MindYourDecisions",
+        "title": "Why do we \"complete the square\"?",
+        "views": 1362887,
+        "views_on": "2026-11-27",
+        "mins": 10,
+        "approach": "draws the area model first, then reads the formula off the picture",
+        "why": "the geometric reason arrives before the algebra, which is the right order",
+        "misses": "one example; the quadratic formula is quoted, not derived from the completed square"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=McDdEw_Fb5E",
+        "channel": "Eddie Woo",
+        "title": "Beautiful Visual Explanation of Completing the Square",
+        "views": 240787,
+        "views_on": "2026-11-27",
+        "mins": 4,
+        "approach": "a rectangle reorganised into a square on screen, in real time",
+        "why": "the fastest correct picture of what 'completing' actually means",
+        "misses": "no algebra is written down, and a coefficient other than one is never touched"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=7gJdMEIBGSg",
+        "channel": "BriTheMathGuy",
+        "title": "The Better Quadratic Formula You Won't Be Taught",
+        "views": 1271306,
+        "views_on": "2026-11-27",
+        "mins": 3,
+        "approach": "derives an alternative formula by completing the square in a smarter order",
+        "why": "turns the technique into a result you can check against the standard formula",
+        "misses": "the derivation is compressed, and the area picture behind it never appears"
+      }
+    ],
+    "gap": "no candidate asks why the square is the shape that works — completion is presented as a trick that happens to succeed, never as the only figure that can absorb the linear term.",
+    "our_angle": "start from the rectangle you cannot solve, and let the missing corner be the thing you are forced to add.",
+    "level": "school",
+    "start": "MindYourDecisions — Why do we \"complete the square\"?",
+    "domain": "Algebra"
+  },
+  {
+    "id": "graph-theory-first",
+    "topic": "Graphs: a first real problem",
+    "prereqs": "sets, relations, basic counting",
+    "candidates": [
+      {
+        "url": "https://www.youtube.com/watch?v=LFKZLXVO-Dg",
+        "channel": "Reducible",
+        "title": "Introduction to Graph Theory: A Computer Science Perspective",
+        "views": 813371,
+        "views_on": "2026-11-27",
+        "mins": 16,
+        "approach": "graphs as a CS object: representation, traversal, and why the abstraction pays for itself",
+        "why": "the only candidate that makes the graph an algorithm's home rather than a diagram",
+        "misses": "no proof; invariants such as the degree sum are used, never established"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=82zlRaRUsaY",
+        "channel": "Systems Innovation Network",
+        "title": "Graph Theory Overview",
+        "views": 186868,
+        "views_on": "2026-11-27",
+        "mins": 4,
+        "approach": "vocabulary plus a tour of real networks — social, transport, biological",
+        "why": "the best at showing where graphs turn up outside mathematics",
+        "misses": "no problem is solved; you learn the words and stop"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=-VgHk7UMPP4",
+        "channel": "Bro Code",
+        "title": "Learn Graphs in 5 minutes",
+        "views": 365759,
+        "views_on": "2026-11-27",
+        "mins": 5,
+        "approach": "adjacency list and adjacency matrix, shown in code",
+        "why": "the implementation view that almost every maths video skips",
+        "misses": "no theory; nothing on when one representation beats the other"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=8iq4_kuHu58",
+        "channel": "Anh Le",
+        "title": "Introduction to Graph Theory",
+        "views": 4559,
+        "views_on": "2026-11-27",
+        "mins": 26,
+        "approach": "a slow lecture build from definitions through degrees and paths",
+        "why": "the most careful definitions of the four, which is what later proofs depend on",
+        "misses": "whiteboard pace; no worked exercise and no algorithm"
+      }
+    ],
+    "gap": "every candidate introduces vocabulary and stops; none poses a question where drawing the graph is the only way to see the answer.",
+    "our_angle": "open with a scheduling or crossing problem, and let the graph be the thing that makes the impossibility obvious.",
+    "level": "undergrad → curious adult",
+    "start": "Reducible — Introduction to Graph Theory: A Computer Science Perspective",
+    "domain": "Discrete/CS Maths"
+  },
+  {
+    "id": "fourier-decompose",
+    "topic": "Fourier: a signal as sine waves",
+    "prereqs": "sine and cosine, frequency, vectors",
+    "candidates": [
+      {
+        "url": "https://www.youtube.com/watch?v=spUNpyF58BY",
+        "channel": "3Blue1Brown",
+        "title": "But what is the Fourier Transform? A visual introduction.",
+        "views": 12738945,
+        "views_on": "2026-11-27",
+        "mins": 20,
+        "approach": "wraps the signal around a circle and reads the centre of mass",
+        "why": "one visual operation explains both the transform and its inverse",
+        "misses": "stays with signals as drawings; the FFT and its cost never arrive"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=3gjJDuCAEQQ",
+        "channel": "Zach Star",
+        "title": "The intuition behind Fourier and Laplace transforms I was never taught in school",
+        "views": 1217705,
+        "views_on": "2026-11-27",
+        "mins": 18,
+        "approach": "Fourier alongside Laplace, with the engineering motivation for both",
+        "why": "the only one that says why both transforms exist and when each is used",
+        "misses": "intuition only; the integral is written but never evaluated"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=iN0VG9N2q0U",
+        "channel": "Better Explained",
+        "title": "Fourier Transform Intuition",
+        "views": 223432,
+        "views_on": "2026-11-27",
+        "mins": 22,
+        "approach": "frequency as a rate of rotation, built from everyday sound",
+        "why": "the best entry point for someone who has never seen a transform",
+        "misses": "long and discursive; discrete signals and sampling never appear"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=PcYFnVBS_bg",
+        "channel": "Brain Station Advanced",
+        "title": "Fourier Transform Best Explanation (for Beginners)",
+        "views": 789112,
+        "views_on": "2026-11-27",
+        "mins": 13,
+        "approach": "step-by-step decomposition with worked examples on screen",
+        "why": "the most complete worked walkthrough among the beginner videos",
+        "misses": "no physical signal is used; every example is a clean synthetic waveform"
+      }
+    ],
+    "gap": "none of them decomposes a sound the viewer can hear, so the transform stays a drawing of a signal rather than an operation on one.",
+    "our_angle": "play a chord, predict its spectrum, then remove one partial and let the viewer hear what the transform claimed was there.",
+    "level": "undergrad → curious adult",
+    "start": "3Blue1Brown — But what is the Fourier Transform? A visual introduction.",
+    "domain": "Applications"
+  },
+  {
+    "id": "gradient-descent",
+    "topic": "Gradient descent: how a model learns",
+    "prereqs": "functions of several variables, slope, the chain rule",
+    "candidates": [
+      {
+        "url": "https://www.youtube.com/watch?v=IHZwWFHWa-w",
+        "channel": "3Blue1Brown",
+        "title": "Gradient descent, how neural networks learn",
+        "views": 9834833,
+        "views_on": "2026-11-27",
+        "mins": 21,
+        "approach": "loss as a landscape and the gradient as the steepest direction down it",
+        "why": "the picture that makes 'learning' a place you can point at",
+        "misses": "one step size, no failure modes; divergence and bad minima are skipped"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=qg4PchTECck",
+        "channel": "Visually Explained",
+        "title": "Gradient Descent in 3 minutes",
+        "views": 478894,
+        "views_on": "2026-11-27",
+        "mins": 3,
+        "approach": "a ball rolling downhill with the update rule written beside it",
+        "why": "the shortest correct statement of the procedure, useful as a refresher",
+        "misses": "no loss function; the landscape is drawn, never computed"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=i62czvwDlsw",
+        "channel": "IBM Technology",
+        "title": "Gradient Descent Explained",
+        "views": 189349,
+        "views_on": "2026-11-27",
+        "mins": 7,
+        "approach": "defines the method and names the variants, with the learning rate in plain terms",
+        "why": "the only one that distinguishes batch, stochastic and mini-batch without jargon",
+        "misses": "no derivation; the gradient is asserted to point downhill"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=AwQHqWyHRpU",
+        "channel": "Stanford Online",
+        "title": "Stanford CS230: Deep Learning | Lecture 2 - Deep Learning Intuition",
+        "views": 220379,
+        "views_on": "2026-11-27",
+        "mins": 83,
+        "approach": "lecture treatment: update rule, learning rate, and how training behaves",
+        "why": "the most rigorous of the four, from a course that uses it immediately",
+        "misses": "lecture-theatre pacing, and the first stretch is course admin"
+      }
+    ],
+    "gap": "none of them runs the descent by hand, step by step, on a surface the viewer can see, so learning stays an animation rather than a procedure.",
+    "our_angle": "give the viewer a surface, a step size and three steps to predict, then show the overshoot that a too-large step causes.",
+    "level": "undergrad → curious adult",
+    "start": "3Blue1Brown — Gradient descent, how neural networks learn",
+    "domain": "Applications"
   }
 ]

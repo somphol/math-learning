@@ -1,0 +1,126 @@
+{
+  "project": "math-trails — a field atlas of places that make a maths idea unavoidable",
+  "rule": "The place must cause the maths. If you can swap the destination and keep the concept, the pairing is decoration and does not belong here.",
+  "pairs": [
+    {
+      "id": "venice",
+      "place": "Venice",
+      "country": "Italy",
+      "coords": [
+        45.434,
+        12.339
+      ],
+      "concept": "The tide is a sinusoid",
+      "formula": "h(t) = A·cos(2πt / T),  T ≈ 12 h 25 min",
+      "why_here": "The lagoon is shallow and the city sits inside it, so the semi-diurnal tide becomes a thing you walk through, twice a day, on a schedule you can set a watch by.",
+      "measure": "Stand in Piazza San Marco and note the time of a high tide, then the next one. The gap is the period - the same number for every coast on Earth that has a semi-diurnal tide.",
+      "expected": "Two peaks per day, about 12 h 25 min apart; the piazza begins to flood around 80 cm above the Punta della Salute datum.",
+      "status": "sourced",
+      "sources": [
+        "ISPRA, Venice Lagoon tide service: 'tides last 12 hours and 25 minutes' (venezia.isprambiente.it)",
+        "Comune di Venezia tide centre thresholds: 80 cm wets San Marco, lowest ground ~63 cm"
+      ],
+      "topic_id": "trig-one-idea"
+    },
+    {
+      "id": "golden-gate",
+      "place": "Golden Gate Bridge",
+      "country": "United States",
+      "coords": [
+        37.82,
+        -122.478
+      ],
+      "concept": "A hanging chain is not a parabola",
+      "formula": "chain: y = a·cosh(x/a)   ·   uniformly loaded cable: sag d = w·L² / (8H)",
+      "why_here": "You can see the two curves in one structure: the cable alone hangs as a catenary, and once a dead-weight deck hangs from it the shape moves toward a parabola. The bridge is a diagram of the difference.",
+      "measure": "From the Marin headlands, estimate sag against span with your thumb. The ratio sag/span is the shape's fingerprint; then ask which curve predicts it.",
+      "expected": "Main span 1,280 m, towers 227 m above water, maximum cable sag ≈ 144 m, so sag/span ≈ 0.113.",
+      "status": "sourced",
+      "sources": [
+        "Golden Gate Bridge Highway & Transportation District, design and construction statistics",
+        "Engineering statics case study (GGB properties table: main span 1280 m, sag 144 m, hanger spacing 15.2 m)"
+      ],
+      "topic_id": null
+    },
+    {
+      "id": "angkor",
+      "place": "Angkor Wat",
+      "country": "Cambodia",
+      "coords": [
+        13.412,
+        103.867
+      ],
+      "concept": "Sunrise azimuth is a solvable angle",
+      "formula": "cos A = sin δ / cos φ   (at sunrise, on the horizon)",
+      "why_here": "The temple's axis is aimed, and the sun rises on that axis on one day of the year. The aim is not mystical once you know the two numbers it depends on: your latitude and the sun's declination.",
+      "measure": "At your own latitude, on the June solstice, note where the sun rises against a landmark. A phone compass gives the azimuth; the formula above predicts it before you look.",
+      "expected": "At φ = 13.4° N and δ = +23.44°, the predicted sunrise azimuth is ≈ 65.9° from north - not due east.",
+      "status": "maths checked, temple claim to verify",
+      "sources": [
+        "Trigonometry computed here: cos A = sin(23.44°)/cos(13.41°) = 0.409 → A = 65.9°",
+        "The alignment claim itself needs a primary source before publishing"
+      ],
+      "topic_id": "trig-one-idea"
+    },
+    {
+      "id": "netherlands",
+      "place": "The Netherlands",
+      "country": "Netherlands",
+      "coords": [
+        52.37,
+        4.895
+      ],
+      "concept": "Sea level is a number with a sign",
+      "formula": "h_NAP = h_local − datum   ·   negative heights are real heights",
+      "why_here": "A third of the country sits below a datum the country defined, so 'below sea level' stops being a metaphor and becomes a survey reading on a pole beside a road.",
+      "measure": "Find a NAP elevation marker - they are on bridges and buildings - and read the sign of the number. Then work out the height of the dike you would need to keep the water out of that spot.",
+      "expected": "Amsterdam Airport Schiphol sits roughly 3 m below NAP; the lowest polder ground is lower still.",
+      "status": "figures to verify at source",
+      "sources": [
+        "Datum definition: NAP (Normaal Amsterdams Peil) - to cite from Rijkswaterstaat",
+        "Airport and polder elevations need a survey source, not a travel page"
+      ],
+      "topic_id": null
+    },
+    {
+      "id": "grand-canyon",
+      "place": "Grand Canyon",
+      "country": "United States",
+      "coords": [
+        36.107,
+        -112.113
+      ],
+      "concept": "Deep time only reads at exponential scale",
+      "formula": "t = thickness / rate   ·   and a human life is 10⁻⁷ of the total",
+      "why_here": "You can see a mile of rock in one view, which is the only place most people ever meet a billion years as a distance rather than a number.",
+      "measure": "From the rim, estimate the depth in metres, then divide by a plausible deposition rate - a millimetre a year - and see how many years the wall in front of you would take to build.",
+      "expected": "Roughly 1.6 km of section; at 1 mm/year that is 1.6 million years per kilometre, and the oldest rocks are far older than the exposed stack suggests.",
+      "status": "illustrative arithmetic",
+      "sources": [
+        "Depth and stratigraphy need a USGS source before publishing",
+        "The archive is compressed by unconformities - the honest gap is that the wall is not continuous time"
+      ],
+      "topic_id": "log-scale"
+    },
+    {
+      "id": "lapland",
+      "place": "Lapland",
+      "country": "Finland / Sweden / Norway",
+      "coords": [
+        68.0,
+        25.0
+      ],
+      "concept": "A ring seen from inside is an arc, and from outside an ellipse",
+      "formula": "auroral oval ≈ a circle in magnetic latitude; perspective maps it to an ellipse",
+      "why_here": "The aurora is not overhead weather: it is a ring around the magnetic pole, and what you see depends entirely on where in the ring you stand.",
+      "measure": "Note how high in the sky the aurora appears on successive nights, then find your magnetic latitude. The ring explains both the height and why a traveller 1,000 km south sees it lower and redder.",
+      "expected": "The oval sits around 65–70° magnetic latitude; from inside it, the arc lies to the north, from outside it, low on the horizon.",
+      "status": "concept to verify with a geomagnetic source",
+      "sources": [
+        "Magnetic latitude and oval geometry need a NOAA/Space Weather source",
+        "The colour-with-height claim needs the same source"
+      ],
+      "topic_id": null
+    }
+  ]
+}

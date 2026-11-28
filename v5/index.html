@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Math Trails — places that make an idea unavoidable</title>
+<meta name="description" content="Six destinations, each paired with the maths that place actually produces, one measurement you can make there, and the videos that teach it.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f7f2e8; --deep:#efe7d7; --card:#fffdf8; --ink:#17251f; --dim:#5b6a62; --muted:#8a958e;
+    --line:rgba(23,37,31,.13); --gold:#a97c2a; --gold-wash:rgba(169,124,42,.10); --emerald:#0d3b2e;
+    --warn:#a63f31; --warn-wash:rgba(166,63,49,.08);
+    --radius:22px; --radius-lg:30px;
+    --shadow-sm:0 8px 24px -14px rgba(23,37,31,.28);
+    --shadow:0 22px 60px -34px rgba(23,37,31,.40);
+  }
+  html[data-theme="dark"]{
+    --paper:#0f1115; --deep:#15181e; --card:#161920; --ink:#f5f2eb; --dim:#a8a49b; --muted:#7b7770;
+    --line:rgba(245,242,235,.13); --gold:#d9a75c; --gold-wash:rgba(217,167,92,.10); --emerald:#e3eee8;
+    --shadow-sm:0 8px 24px -14px rgba(0,0,0,.6); --shadow:0 22px 60px -34px rgba(0,0,0,.7);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.6}
+  .wrap{max-width:1400px;margin:0 auto;padding:0 clamp(18px,3vw,44px)}
+  .display{font-family:Newsreader,Georgia,serif;font-weight:300;letter-spacing:-.02em;line-height:1.04}
+  .display em{font-style:italic;color:var(--gold)}
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.66rem;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--muted)}
+  header.nav{position:sticky;top:0;z-index:40;backdrop-filter:blur(14px);
+    background:color-mix(in srgb,var(--paper) 88%,transparent);border-bottom:1px solid var(--line)}
+  .nav-in{display:flex;align-items:center;gap:16px;padding-block:14px}
+  .brand{font-family:Newsreader,Georgia,serif;font-size:1.25rem;text-decoration:none;color:inherit}
+  .nav-links{margin-left:auto;display:none;gap:20px}
+  .nav-links a{color:var(--dim);text-decoration:none;font-size:.88rem}
+  @media(min-width:820px){.nav-links{display:flex}}
+  .btn{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;
+    padding:8px 15px;font:inherit;font-size:.82rem;cursor:pointer}
+  .btn:hover{border-color:var(--gold);color:var(--gold)}
+  .hero{padding-block:70px 34px}
+  .hero h1{margin:14px 0 0;font-size:clamp(2.7rem,6.8vw,6rem);max-width:22ch}
+  .hero p{margin:20px 0 0;max-width:64ch;color:var(--dim);font-size:1.04rem}
+  .rule{margin-top:28px;border-left:3px solid var(--gold);background:var(--gold-wash);
+    padding:13px 17px;max-width:66ch;font-size:.92rem;border-radius:0 12px 12px 0}
+  .strip{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:34px}
+  @media(max-width:900px){.strip{grid-template-columns:repeat(3,1fr)}}
+  .strip img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:14px;border:1px solid var(--line)}
+  .pair{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-lg);
+    box-shadow:var(--shadow-sm);margin:26px 0;overflow:hidden}
+  .pair:hover{box-shadow:var(--shadow)}
+  .pair-head{display:grid;grid-template-columns:1fr}
+  @media(min-width:820px){.pair-head{grid-template-columns:38% 1fr}}
+  .pair-img{width:100%;height:100%;min-height:240px;object-fit:cover;background:var(--deep);display:block}
+  .pair-body{padding:26px 28px 24px}
+  .pair h2{margin:0;font-family:Newsreader,Georgia,serif;font-weight:400;
+    font-size:clamp(1.6rem,2.8vw,2.15rem);line-height:1.1}
+  .place{color:var(--dim);font-size:.84rem;margin-top:4px}
+  .concept{margin:14px 0 0;font-family:Newsreader,Georgia,serif;font-style:italic;
+    font-size:1.2rem;color:var(--emerald)}
+  .formula{margin:10px 0 0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.78rem;
+    background:var(--deep);border-radius:10px;padding:9px 13px;display:inline-block}
+  .lab{display:block;margin-top:18px;color:var(--gold);font-family:ui-monospace,monospace;
+    font-size:.6rem;letter-spacing:.12em;text-transform:uppercase}
+  .pair p.body{margin:6px 0 0;font-size:.92rem}
+  .measure{border-left:3px solid var(--emerald);background:rgba(13,59,46,.05);
+    border-radius:0 12px 12px 0;padding:12px 15px;margin-top:8px}
+  .expected{margin-top:8px;font-size:.87rem;color:var(--dim)}
+  .status{display:inline-block;margin-top:16px;border-radius:999px;padding:4px 11px;font-size:.64rem;
+    font-family:ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase}
+  .status.ok{background:rgba(13,59,46,.10);color:var(--emerald)}
+  .status.todo{background:var(--warn-wash);color:var(--warn)}
+  .src{margin-top:10px;font-size:.74rem;color:var(--muted)}
+  .learn{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
+  .learn .t{font-size:.92rem;font-weight:500}
+  .learn .m{font-size:.78rem;color:var(--muted);margin-top:2px}
+  .learn a{color:var(--gold);text-decoration:none;border-bottom:1px solid var(--gold-wash);font-size:.86rem}
+  .learn a:hover{border-color:var(--gold)}
+  .empty{color:var(--dim);font-size:.86rem;margin-top:4px}
+  footer{border-top:1px solid var(--line);padding:32px 0 48px;margin-top:24px;font-size:.8rem;color:var(--muted)}
+  .foot-in{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between}
+  .foot-in a{color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line)}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap nav-in">
+  <a class="brand" href="../">Maths Field Guide</a>
+  <nav class="nav-links">
+    <a href="../">Atlas</a><a href="./">Trails</a><a href="../v4/">v4</a>
+  </nav>
+  <button class="btn" id="themeBtn" style="margin-left:auto">◐ Light</button>
+</div></header>
+
+<main>
+  <section class="wrap hero">
+    <p class="mono">A field atlas · six pairs</p>
+    <h1 class="display">Places that make an idea <em>unavoidable.</em></h1>
+    <p>Six destinations, each paired with the maths that place actually produces — one measurement you can make there, and the videos that teach it. Not “maths near a landmark”: the place has to be the reason the idea is true.</p>
+    <div class="rule"><strong>The rule.</strong> If you can swap the destination and keep the concept, the pairing is decoration and gets cut. That is why this list is six and not sixty.</div>
+    <div class="strip" id="strip" aria-hidden="true"></div>
+  </section>
+
+  <div class="wrap" id="pairs"></div>
+</main>
+
+<footer><div class="wrap foot-in">
+  <p style="margin:0">Every figure is sourced or marked as needing a source. A travel page is not a source.</p>
+  <p style="margin:0;display:flex;gap:16px">
+    <a href="../">the atlas</a><a href="../SOURCES.md">SOURCES.md</a><a href="../topics.json">topics.json</a>
+  </p>
+</div></footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

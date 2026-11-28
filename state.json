@@ -1,0 +1,29 @@
+{
+  "project": "math-learning \u2014 v3 root site",
+  "branch": "v3",
+  "built_on": "2026-11-27",
+  "duration_seconds": 388,
+  "duration_human": "6 min 28 s",
+  "tool": "OpenCode",
+  "model": "DeepSeek V4.1 Flash 1017",
+  "tokens": null,
+  "tokens_note": "The runtime did not report token counts to the agent, so they are null rather than estimated.",
+  "verification": {
+    "viewports": [
+      "390x844",
+      "320x640",
+      "1440x900"
+    ],
+    "checks": [
+      "no horizontal scroll and 13 cards at each viewport",
+      "deep link #gradient-descent lands below the sticky header",
+      "search, domain chips, A-Z sort",
+      "watchlist save survives reload; drawer opens and closes on Escape",
+      "views null renders not measured; url null renders no anchor; counts carry dates",
+      "theme persists across reload; / focuses search, Escape clears it",
+      "topics.json blocked renders labelled sample data without broken images"
+    ],
+    "result": "final pass 13/13 assertions; earlier layout sweep 36/36 before the last copy tweak"
+  },
+  "page_weight_bytes": 39973
+}

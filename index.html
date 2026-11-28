@@ -1,116 +1,111 @@
 <!doctype html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Math Learning — Topic-by-Topic Video Map</title>
-<meta name="description" content="A curated map of maths videos by topic: what each one covers, and what it leaves out.">
+<title>Maths Field Guide — which video, and what it leaves out</title>
+<meta name="description" content="A hand-picked map of maths videos by topic: where to start, why each one earns its place, and the gap it leaves open.">
 <meta name="color-scheme" content="dark light">
-<script src="https://cdn.tailwindcss.com"></script>
 <script>
-  tailwind.config = {
-    darkMode: 'class',
-    theme: {
-      extend: {
-        colors: {
-          ink: { DEFAULT: '#0d1117', soft: '#161b22', line: '#24303f' },
-          paper: { DEFAULT: '#fbfcfd', soft: '#ffffff', line: '#e3e8ee' },
-          accent: '#7ee787',
-          warn: '#ffa657',
-          link: '#79c0ff'
-        },
-        fontFamily: {
-          sans: ['ui-sans-serif','system-ui','-apple-system','Segoe UI','Roboto','Helvetica Neue','Arial','sans-serif'],
-          mono: ['ui-monospace','SFMono-Regular','Menlo','Consolas','monospace']
-        }
-      }
-    }
-  };
+  try {
+    const t = localStorage.getItem("mfg-theme");
+    if (t === "dark" || t === "light") document.documentElement.dataset.theme = t;
+  } catch {}
 </script>
-<style>
-  /* Fallbacks that hold the page together if the CDN is blocked. */
-  :root { color-scheme: dark; }
-  html:not(.dark) { color-scheme: light; }
-  /* The sticky header grows with the number of domain pills, which comes from the data.
-     A fixed offset cannot track it, so app.js measures the header and sets --header-h. */
-  html { scroll-padding-top: calc(var(--header-h, 240px) + 12px); }
-  body { margin: 0; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-  .flash { animation: flash 1.6s ease-out 1; }
-  @keyframes flash { 0%,40% { background-color: rgb(121 192 255 / .14); } 100% { background-color: transparent; } }
-  .toc summary::-webkit-details-marker { display: none; }
-  @media (prefers-reduced-motion: reduce) { .flash { animation: none; } }
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
-<body class="min-h-screen bg-ink text-slate-100 antialiased dark:bg-ink dark:text-slate-100 bg-paper text-slate-900">
-<a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:m-3 focus:rounded focus:bg-link focus:px-3 focus:py-2 focus:text-ink">Skip to content</a>
+<body>
+<a class="skip" href="#atlas">Skip to the topics</a>
 
-<header class="sticky top-0 z-30 border-b border-ink-line/80 bg-ink/90 backdrop-blur dark:border-ink-line dark:bg-ink/90 border-paper-line bg-paper/90">
-  <div class="mx-auto max-w-6xl px-4 py-3 sm:px-6">
-    <div class="flex items-start justify-between gap-4">
-      <div class="min-w-0">
-        <h1 class="truncate text-lg font-semibold tracking-tight sm:text-xl">Math Learning — Topic-by-Topic Video Map</h1>
-        <p class="mt-0.5 hidden text-xs text-slate-400 sm:block dark:text-slate-400 text-slate-600">
-          Every entry says <span class="text-accent dark:text-accent">what it covers</span> and
-          <span class="text-warn dark:text-warn">what it leaves out</span>. The gap is the reason it is here.
-        </p>
-      </div>
-      <div class="flex shrink-0 items-center gap-2">
-        <button id="clearBtn" type="button" class="hidden rounded-lg border border-ink-line px-2.5 py-1.5 text-xs text-slate-400 hover:text-slate-100 dark:border-ink-line dark:text-slate-400 dark:hover:text-slate-100" title="Clear filters">Clear</button>
-        <button id="themeBtn" type="button" aria-pressed="true" class="rounded-lg border border-ink-line px-2.5 py-1.5 text-xs text-slate-300 hover:text-white dark:border-ink-line dark:text-slate-300 dark:hover:text-white">
-          <span aria-hidden="true">◐</span> <span id="themeLabel">Dark</span>
-        </button>
-      </div>
-    </div>
-
-    <div class="mt-3 flex flex-col gap-2 sm:flex-row sm:items-center">
-      <div class="relative flex-1">
-        <label for="q" class="sr-only">Search topics, channels and claims</label>
-        <input id="q" type="search" autocomplete="off" placeholder="Search a topic, a channel, a claim…  ( / )"
-          class="w-full rounded-xl border border-ink-line bg-ink-soft px-3 py-2 pr-16 text-sm text-inherit placeholder:text-slate-500 focus:border-link focus:outline-none focus:ring-2 focus:ring-link/30 dark:border-ink-line dark:bg-ink-soft border-paper-line bg-paper-soft">
-        <kbd class="pointer-events-none absolute right-2 top-1/2 hidden -translate-y-1/2 rounded border border-ink-line px-1.5 py-0.5 font-mono text-[10px] text-slate-500 sm:block dark:border-ink-line">/</kbd>
-      </div>
-      <button id="measuredBtn" type="button" aria-pressed="false"
-        class="shrink-0 rounded-xl border border-ink-line px-3 py-2 text-xs text-slate-400 hover:text-slate-100 aria-pressed:border-link aria-pressed:text-link dark:border-ink-line dark:text-slate-400 dark:hover:text-slate-100">
-        Measured only
+<header class="top" id="top">
+  <div class="top-bar">
+    <a class="brand" href="#top">
+      <span class="brand-mark" aria-hidden="true">∑</span>
+      <span class="brand-text"><span class="brand-prefix">Maths </span>Field Guide</span>
+    </a>
+    <div class="bar-actions">
+      <button class="btn watch-btn" id="watchBtn" type="button" aria-haspopup="dialog" aria-controls="drawer">
+        <span class="watch-label">Watchlist</span><span class="watch-label-short">Saved</span> <span class="count" id="watchCount">0</span>
       </button>
+      <button class="icon-btn" id="themeBtn" type="button" aria-pressed="false">Dark</button>
     </div>
-
-    <nav id="pills" aria-label="Filter by domain" class="mt-2.5 flex flex-wrap gap-1.5 pb-0.5"></nav>
+    <div class="bar-search">
+      <label class="search" for="q">
+        <span class="sr">Search topics, channels or gaps</span>
+        <input id="q" type="search" placeholder="Search topics, channels, gaps…" autocomplete="off">
+        <kbd aria-hidden="true">/</kbd>
+      </label>
+      <label class="sort" for="sort">
+        <span class="sr">Sort topics</span>
+        <select id="sort">
+          <option value="curated">Curated order</option>
+          <option value="az">Topic A–Z</option>
+        </select>
+      </label>
+    </div>
   </div>
 </header>
 
-<div class="mx-auto flex max-w-6xl gap-8 px-4 py-6 sm:px-6">
-  <aside class="hidden w-52 shrink-0 lg:block">
-    <div class="sticky top-40">
-      <p class="mb-2 text-[11px] font-semibold uppercase tracking-wider text-slate-500">Topics</p>
-      <nav id="toc" aria-label="Topics" class="flex flex-col gap-0.5 border-l border-ink-line pl-3 dark:border-ink-line border-paper-line"></nav>
-      <p id="tocCount" class="mt-4 text-[11px] text-slate-500"></p>
+<main class="page">
+  <section class="hero" aria-labelledby="pageTitle">
+    <p class="kicker">Hand-picked · dated · honest</p>
+    <h1 id="pageTitle">Which video should you watch first —<br><em>and what will it not tell you?</em></h1>
+    <p class="lede">Every topic below picks a start-here video, says why it earns the place, and names the gap it leaves open. No ranking by vibes; every count is dated.</p>
+    <p class="stats" id="stats"></p>
+    <div class="domain-bar">
+      <div class="chips" id="domains" role="group" aria-label="Filter by domain"></div>
     </div>
-  </aside>
+  </section>
 
-  <main id="main" class="min-w-0 flex-1">
-    <details class="mb-4 rounded-xl border border-ink-line bg-ink-soft px-3 py-2 lg:hidden dark:border-ink-line dark:bg-ink-soft border-paper-line bg-paper-soft">
-      <summary class="cursor-pointer select-none text-sm font-medium text-slate-300 dark:text-slate-300">Jump to a topic <span id="mobileCount" class="text-slate-500"></span></summary>
-      <nav id="tocMobile" class="mt-2 grid gap-1"></nav>
-    </details>
+  <p class="notice" id="notice" role="status" hidden></p>
 
-    <div id="status" class="mb-4 hidden rounded-lg border border-warn/40 bg-warn/10 px-3 py-2 text-xs text-warn" role="status"></div>
-    <div id="out" class="flex flex-col gap-4"></div>
-    <p id="empty" class="hidden py-16 text-center text-sm text-slate-500"></p>
-  </main>
-</div>
+  <div class="layout">
+    <aside class="contents" aria-labelledby="contentsTitle">
+      <div class="contents-inner">
+        <h2 id="contentsTitle">Contents</h2>
+        <nav id="indexList" aria-label="Topics on this page"></nav>
+        <p class="contents-note" id="contentsNote"></p>
+      </div>
+    </aside>
 
-<footer class="border-t border-ink-line/70 py-6 dark:border-ink-line/70 border-paper-line">
-  <div class="mx-auto flex max-w-6xl flex-col gap-2 px-4 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-    <p>View counts are dated observations, not search demand. Unmeasured is shown as <span class="text-warn">not measured</span>, never a guess.</p>
-    <p class="flex gap-3">
-      <a class="underline decoration-dotted hover:text-link" href="SOURCES.md">SOURCES.md</a>
-      <a class="underline decoration-dotted hover:text-link" href="topics.json">topics.json</a>
-      <a class="underline decoration-dotted hover:text-link" href="https://github.com/somphol/math-learning">repository</a>
+    <div class="content">
+      <div class="results-head">
+        <p id="resultCount" role="status" aria-live="polite"></p>
+        <button class="text-btn" id="clear" type="button" hidden>Clear search and filters</button>
+      </div>
+      <div class="topics" id="atlas"></div>
+      <div class="empty" id="empty" hidden></div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p>Each number here was read from its watch page on the date shown. An unmeasured count is labelled, never guessed. Links go to the creator; nothing is re-hosted.</p>
+    <p class="foot-links">
+      <a href="SOURCES.md">Sources</a>
+      <a href="topics.json">topics.json</a>
+      <a href="README.md">README</a>
+      <a href="v2/">Editorial v2</a>
     </p>
+    <p class="foot-meta">Data observed · <span id="dataDate">—</span></p>
   </div>
 </footer>
 
-<script type="module" src="app.js"></script>
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" hidden>
+  <div class="drawer-head">
+    <div>
+      <p class="kicker">Saved for later</p>
+      <h2 id="drawerTitle">Watchlist</h2>
+    </div>
+    <button class="icon-btn" id="closeDrawer" type="button" aria-label="Close watchlist">Close</button>
+  </div>
+  <p class="drawer-intro">Local to this browser. Nothing is sent anywhere.</p>
+  <ul class="watch-list" id="watchList"></ul>
+  <p class="drawer-empty" id="drawerEmpty">Nothing saved yet. Use <strong>Save</strong> on any video.</p>
+</aside>
+
+<script type="module" src="script.js"></script>
 </body>
 </html>

@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Math Atlas — Topic-by-Topic Video Explorer</title>
+<meta name="description" content="A topic-by-topic map of maths videos. Every entry says what it does, why it earns a place, and the gap it leaves open.">
+<meta name="color-scheme" content="dark light">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,600;1,6..72,300;1,6..72,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = { theme: { extend: { fontFamily: {
+    display: ['Newsreader', 'Georgia', 'serif'],
+    body: ['Inter', 'system-ui', 'sans-serif'],
+    mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace']
+  } } } };
+</script>
+<style>
+  :root{
+    --bg:#0f1115; --panel:#161920; --panel-2:#1b1f27; --ink:#f5f2eb; --dim:#a8a49b;
+    --muted:#6f6c66; --line:rgba(245,242,235,.12); --line-strong:rgba(245,242,235,.24);
+    --amber:#d9a75c; --amber-soft:rgba(217,167,92,.12);
+  }
+  html[data-theme="light"]{
+    --bg:#f7f2e8; --panel:#fffdf8; --panel-2:#f0e8d9; --ink:#17251f; --dim:#4d5c53;
+    --muted:#74827a; --line:rgba(23,37,31,.12); --line-strong:rgba(23,37,31,.24);
+    --amber:#9a6b1f; --amber-soft:rgba(154,107,31,.10);
+  }
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;
+       -webkit-font-smoothing:antialiased}
+  .display{font-family:Newsreader,Georgia,serif;font-weight:300;letter-spacing:-.02em}
+  .display em{font-style:italic;color:var(--amber)}
+  .mono{font-family:"JetBrains Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;font-size:.68rem}
+  .hair{background:var(--line);height:1px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:2px}
+  .card:hover{border-color:var(--line-strong)}
+  .kicker{color:var(--amber);letter-spacing:.18em}
+  .btn{display:inline-flex;align-items:center;gap:.45rem;border:1px solid var(--line-strong);
+       padding:.55rem .9rem;border-radius:2px;font-size:.8rem;transition:all .18s ease}
+  .btn:hover{background:var(--panel-2)}
+  .btn-primary{background:var(--amber);color:#0f1115;border-color:var(--amber);font-weight:600}
+  .btn-primary:hover{filter:brightness(1.06);background:var(--amber)}
+  .chip{display:inline-flex;align-items:center;gap:.35rem;border:1px solid var(--line);
+        padding:.3rem .6rem;border-radius:999px;font-size:.72rem;color:var(--dim)}
+  .chip[aria-pressed="true"]{border-color:var(--amber);color:var(--amber);background:var(--amber-soft)}
+  input,select{background:var(--panel);border:1px solid var(--line);color:var(--ink);
+        border-radius:2px;padding:.6rem .8rem;font-size:.9rem}
+  input:focus,select:focus{outline:none;border-color:var(--amber)}
+  input::placeholder{color:var(--muted)}
+  .flash{animation:flash 1.8s ease-out 1}
+  @keyframes flash{0%,35%{background:var(--amber-soft)}100%{background:transparent}}
+  .drawer{transform:translateX(100%);transition:transform .28s cubic-bezier(.22,.7,.2,1)}
+  .drawer[data-open="true"]{transform:none}
+  .scrim{opacity:0;pointer-events:none;transition:opacity .25s}
+  .scrim[data-open="true"]{opacity:1;pointer-events:auto}
+  .thumb{aspect-ratio:16/9;object-fit:cover;filter:saturate(.92)}
+  .gap-box{border-left:2px solid var(--amber);background:var(--amber-soft)}
+  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.flash{animation:none}}
+  ::selection{background:var(--amber);color:#0f1115}
+</style>
+</head>
+<body class="antialiased">
+
+<!-- NAV -->
+<header class="sticky top-0 z-40 backdrop-blur" style="background:color-mix(in srgb, var(--bg) 88%, transparent);border-bottom:1px solid var(--line)">
+  <div class="mx-auto flex max-w-6xl items-center gap-6 px-5 py-3.5">
+    <a href="#top" class="flex items-baseline gap-2 shrink-0">
+      <span class="display text-xl">Math&nbsp;Atlas</span>
+      <span class="mono hidden text-[.6rem]" style="color:var(--muted)">Topic-by-topic video explorer</span>
+    </a>
+    <nav class="ml-auto hidden items-center gap-6 md:flex">
+      <a href="#atlas" class="text-sm hover:opacity-100" style="color:var(--dim)">Topics</a>
+      <a href="#paths" class="text-sm hover:opacity-100" style="color:var(--dim)">Learning&nbsp;Paths</a>
+      <a href="#philosophy" class="text-sm hover:opacity-100" style="color:var(--dim)">Philosophy</a>
+      <a href="#about" class="text-sm hover:opacity-100" style="color:var(--dim)">About</a>
+    </nav>
+    <div class="ml-auto flex items-center gap-2 md:ml-0">
+      <button id="themeBtn" class="btn" aria-label="Toggle colour theme"><span aria-hidden="true">◐</span></button>
+      <button id="drawerBtn" class="btn">
+        My watchlist <span id="watchCount" class="mono" style="color:var(--amber)">[0]</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="mx-auto max-w-6xl px-5 pt-16 pb-14 sm:pt-24">
+    <p class="kicker mono">Math Atlas · Curated video explorer</p>
+    <h1 class="display mt-4 max-w-3xl text-[clamp(2.4rem,6vw,4.6rem)] leading-[1.02]">
+      Learn where the intuition feels <em>wider.</em>
+    </h1>
+    <p class="mt-5 max-w-2xl text-[1.02rem] leading-relaxed" style="color:var(--dim)">
+      A topic-by-topic map of maths videos. Every entry says what it does, why it earns a place,
+      and the gap it leaves open — because the gap is the useful part.
+    </p>
+
+    <div class="mt-9 flex max-w-2xl flex-col gap-2 sm:flex-row">
+      <label class="sr-only" for="heroQ">Search</label>
+      <input id="heroQ" type="search" class="w-full" placeholder="Search math topics, concepts, or creators…">
+      <button id="heroGo" class="btn btn-primary justify-center whitespace-nowrap">Explore</button>
+    </div>
+
+    <div class="mt-4 flex flex-wrap items-center gap-2">
+      <span class="mono" style="color:var(--muted)">Start with:</span>
+      <button class="chip" data-quick="Linear Algebra">Linear Algebra</button>
+      <button class="chip" data-quick="Calculus">Calculus</button>
+      <button class="chip" data-quick="eigen">Eigenvalues</button>
+      <button class="chip" data-quick="Probability">Probability</button>
+    </div>
+
+    <div id="statStrip" class="mt-12 grid grid-cols-2 gap-y-6 border-t pt-6 sm:grid-cols-4" style="border-color:var(--line)"></div>
+  </section>
+
+  <!-- ATLAS -->
+  <section id="atlas" class="mx-auto max-w-6xl px-5 pb-20" style="scroll-margin-top:5rem">
+    <p class="kicker mono">The curated atlas</p>
+    <h2 class="display mt-3 max-w-3xl text-[clamp(1.7rem,3.4vw,2.6rem)] leading-tight">
+      Not a list of everything. <em>A shortlist</em> that rewards attention.
+    </h2>
+
+    <div class="mt-8 flex flex-col gap-3 border-y py-4 lg:flex-row lg:items-center" style="border-color:var(--line)">
+      <label class="sr-only" for="q">Search the atlas</label>
+      <input id="q" type="search" class="w-full lg:max-w-xs" placeholder="Search…">
+      <div class="flex flex-wrap items-center gap-2">
+        <label class="sr-only" for="domain">Domain</label>
+        <select id="domain"><option value="">All domains</option></select>
+        <label class="sr-only" for="level">Level</label>
+        <select id="level"><option value="">All levels</option></select>
+        <label class="sr-only" for="sort">Sort</label>
+        <select id="sort">
+          <option value="curated">Curated order</option>
+          <option value="az">Topic: A–Z</option>
+          <option value="views">Most viewed</option>
+        </select>
+        <span id="count" class="mono ml-1" style="color:var(--muted)"></span>
+        <button id="reset" class="text-sm underline underline-offset-4" style="color:var(--dim)">Reset filters</button>
+      </div>
+    </div>
+
+    <div id="grid" class="mt-8 grid gap-6 md:grid-cols-2"></div>
+    <p id="empty" class="hidden py-20 text-center text-sm" style="color:var(--dim)"></p>
+  </section>
+
+  <!-- PATHS -->
+  <section id="paths" class="border-t py-20" style="border-color:var(--line);background:var(--panel)">
+    <div class="mx-auto max-w-6xl px-5">
+      <p class="kicker mono">Signature learning paths</p>
+      <h2 class="display mt-3 max-w-2xl text-[clamp(1.7rem,3.4vw,2.6rem)] leading-tight">
+        Start with a shape, <em>not a checklist.</em>
+      </h2>
+      <div id="pathsGrid" class="mt-9 grid gap-6 md:grid-cols-3"></div>
+    </div>
+  </section>
+
+  <!-- PHILOSOPHY -->
+  <section id="philosophy" class="py-20" style="scroll-margin-top:5rem">
+    <div class="mx-auto max-w-6xl px-5">
+      <p class="kicker mono">Editorial philosophy</p>
+      <h2 class="display mt-3 text-[clamp(1.7rem,3.4vw,2.6rem)] leading-tight">Fewer videos. <em>Better intuition.</em></h2>
+      <blockquote class="display mt-8 max-w-3xl border-l pl-6 text-[clamp(1.25rem,2.4vw,1.8rem)] italic leading-snug" style="border-color:var(--amber);color:var(--dim)">
+        A video earns its place by what it refuses to skip. We do not rate by view count; we record the count,
+        date it, and then say what the video leaves out — because that is what you need before you spend forty minutes.
+      </blockquote>
+      <div id="philStats" class="mt-10 grid gap-6 border-t pt-8 sm:grid-cols-3" style="border-color:var(--line)"></div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="border-t py-20" style="border-color:var(--line);background:var(--panel)">
+    <div class="mx-auto max-w-6xl px-5">
+      <p class="kicker mono">About the atlas</p>
+      <h2 class="display mt-3 text-[clamp(1.7rem,3.4vw,2.6rem)] leading-tight">Built to be read <em>before</em> you watch.</h2>
+      <div class="mt-9 grid gap-8 sm:grid-cols-3">
+        <div><h3 class="display text-xl">Honest gaps, not hype</h3>
+          <p class="mt-2 text-sm leading-relaxed" style="color:var(--dim)">Every card carries the one thing its video does not do. If we cannot say what is missing, it does not belong here.</p></div>
+        <div><h3 class="display text-xl">Measured view counts</h3>
+          <p class="mt-2 text-sm leading-relaxed" style="color:var(--dim)">Counts are read from the video's own page and dated. Where we could not read one, the card says <em>not measured</em> rather than guessing.</p></div>
+        <div><h3 class="display text-xl">A watchlist that remembers</h3>
+          <p class="mt-2 text-sm leading-relaxed" style="color:var(--dim)">Saved in your browser only. No accounts, no server, no tracking — export the links or take the markdown with you.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="border-t py-10" style="border-color:var(--line)">
+  <div class="mx-auto flex max-w-6xl flex-col gap-3 px-5 text-xs sm:flex-row sm:items-center sm:justify-between" style="color:var(--muted)">
+    <p>Link, never copy. Every count dated or absent.</p>
+    <p class="flex gap-4">
+      <a class="underline underline-offset-4" href="../SOURCES.md">SOURCES.md</a>
+      <a class="underline underline-offset-4" href="../topics.json">topics.json</a>
+      <a class="underline underline-offset-4" href="https://github.com/somphol/math-learning">repository</a>
+    </p>
+  </div>
+</footer>
+
+<!-- WATCHLIST DRAWER -->
+<div id="scrim" class="scrim fixed inset-0 z-40" style="background:rgba(0,0,0,.5)"></div>
+<aside id="drawer" class="drawer fixed right-0 top-0 z-50 h-full w-full max-w-md overflow-y-auto border-l"
+       style="background:var(--panel);border-color:var(--line)" aria-label="My watchlist" aria-hidden="true">
+  <div class="flex items-center justify-between border-b px-5 py-4" style="border-color:var(--line)">
+    <h2 class="display text-xl">My watchlist <span id="drawerCount" class="mono" style="color:var(--amber)">[0]</span></h2>
+    <button id="closeDrawer" class="btn" aria-label="Close watchlist">✕</button>
+  </div>
+  <div id="drawerBody" class="p-5"></div>
+  <div class="sticky bottom-0 border-t p-5" style="border-color:var(--line);background:var(--panel)">
+    <div class="flex flex-wrap gap-2">
+      <button id="copyLinks" class="btn">Copy links</button>
+      <button id="downloadMd" class="btn">Download Markdown</button>
+      <button id="clearList" class="btn" style="color:var(--dim)">Clear</button>
+    </div>
+    <p id="copyMsg" class="mono mt-3 h-4" style="color:var(--amber)"></p>
+  </div>
+</aside>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

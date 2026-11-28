@@ -52,7 +52,11 @@ function renderToolbar() {
 
 function cover(url, domain) {
   const id = vid(url);
-  const img = id ? `<img src="https://i.ytimg.com/vi/${esc(id)}/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()">` : "";
+  // A playlist URL yields no video id. Rather than an empty beige rectangle, the domain
+  // becomes the picture: a typographic cover that still says what the card is about.
+  const img = id
+    ? `<img data-domain="${esc(domain || "")}" src="https://i.ytimg.com/vi/${esc(id)}/hqdefault.jpg" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'cover-fallback',textContent:this.dataset.domain||''}))">`
+    : `<div class="cover-fallback">${esc(domain || "")}</div>`;
   return `<div class="cover">${img}<span class="badge">${esc(domain || "")}</span></div>`;
 }
 

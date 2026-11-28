@@ -138,6 +138,13 @@
   .alt{display:flex;gap:10px;align-items:flex-start;padding:11px 0;border-top:1px solid var(--line)}
   .alt:first-of-type{border-top:0}
   .alt img{width:74px;height:42px;object-fit:cover;border-radius:8px;flex:none;background:var(--paper-deep)}
+  @media(max-width:560px){
+    .alt img{display:none}
+    .alt{padding:9px 0}
+  }
+  .cover-fallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    text-align:center;padding:0 18px;background:var(--paper-deep);
+    font-family:Newsreader,Georgia,serif;font-style:italic;color:var(--muted);font-size:1.05rem}
   .alt .t{font-size:.86rem;font-weight:500;line-height:1.3}
   .alt .m{font-size:.72rem;color:var(--muted);margin-top:2px}
   .row{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}

@@ -260,11 +260,12 @@ document.addEventListener("click", (e) => {
   e.preventDefault();
   const details = a.closest("details");
   if (details) details.removeAttribute("open");
+  syncHeaderOffset();
   history.replaceState(null, "", "#" + id);
   if (!scrollToHash()) return;
   syncHashHighlight();
 });
-window.addEventListener("hashchange", () => { scrollToHash(false); syncHashHighlight(); });
+window.addEventListener("hashchange", () => { syncHeaderOffset(); scrollToHash(false); syncHashHighlight(); });
 window.addEventListener("resize", syncHeaderOffset);
 if ("ResizeObserver" in window) {
   const hdr = document.querySelector("header");

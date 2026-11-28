@@ -1258,6 +1258,17 @@
         "misses": "the delta search is done for you; the failure case is never tried"
       },
       {
+        "url": "https://www.youtube.com/watch?v=ftAuCXNAvtE",
+        "channel": "Krista King",
+        "title": "Finding delta from a graph and the epsilon-delta definition of the limit (KristaKingMath)",
+        "views": 202268,
+        "views_on": "2026-11-27",
+        "mins": 7,
+        "approach": "finds a delta from a graph for a given epsilon, with the band drawn",
+        "why": "the only candidate that makes the definition a graphical search rather than a symbolic ritual",
+        "misses": "one example; no proof writing and no discontinuity"
+      },
+      {
         "url": "https://www.youtube.com/watch?v=DdtEQk_DHQs",
         "channel": "blackpenredpen",
         "title": "epsilon-delta definition ultimate introduction",
@@ -1265,7 +1276,7 @@
         "views_on": "2026-11-27",
         "mins": 19,
         "approach": "builds the definition slowly, then writes proofs for linear and quadratic limits",
-        "why": "the most patient full derivation, with the algebra of finding delta shown rather than hidden",
+        "why": "the most patient full derivation, with the algebra of finding delta shown",
         "misses": "every example succeeds; a delta that fails is never exhibited"
       },
       {
@@ -1275,9 +1286,9 @@
         "views": 175635,
         "views_on": "2026-11-27",
         "mins": 4,
-        "approach": "four-minute compression of the definition with one worked proof",
-        "why": "the best quick check that you actually understand the quantifier order",
-        "misses": "too fast to learn from cold, and the search for delta is skipped"
+        "approach": "a four-minute compression of the definition with one proof",
+        "why": "the best quick check that you understand the quantifier order",
+        "misses": "too fast to learn from cold; the delta search is skipped"
       },
       {
         "url": "https://www.youtube.com/watch?v=APmwlKEQMr0",
@@ -1288,22 +1299,11 @@
         "mins": 6,
         "approach": "template proofs: state epsilon, choose delta, verify the inequality",
         "why": "the cleanest procedure for writing one under time pressure",
-        "misses": "procedure without motivation; nothing on why the order of the quantifiers matters"
-      },
-      {
-        "url": "https://www.youtube.com/watch?v=AEIXlrLD2RY",
-        "channel": "The Math Sorcerer",
-        "title": "How to Write a Delta Epsilon Proof",
-        "views": 44594,
-        "views_on": "2026-11-27",
-        "mins": 4,
-        "approach": "one delta-epsilon proof written out line by line",
-        "why": "the shortest complete example to copy while practising",
-        "misses": "one example only, and no diagram of the epsilon band"
+        "misses": "procedure without motivation; nothing on why the order of quantifiers matters"
       }
     ],
     "gap": "every candidate works near a point where the function is continuous and tame, so the definition is never tested on something that oscillates.",
-    "our_angle": "hand the viewer a wrong delta, let the proof break in public, and make the correct choice feel forced.",
+    "our_angle": "point the same definition at sin(1/x) and watch the epsilon band refuse to settle.",
     "level": "undergrad",
     "start": "Khan Academy — Epsilon-delta limit definition 1",
     "domain": "Calculus"
@@ -2707,6 +2707,874 @@
     "our_angle": "give two equilibria with different payoffs and see whether the room finds the good one.",
     "level": "school → curious adult",
     "start": "William Spaniel — Game Theory 101: What Is a Nash Equilibrium?",
+    "domain": "Applications"
+  },
+  {
+    "id": "matrices-determinants",
+    "topic": "The determinant as area",
+    "prereqs": "matrices as transformations, area of a parallelogram",
+    "candidates": [
+      {
+        "url": "https://www.youtube.com/watch?v=Ip3X9LOh2dk",
+        "channel": "3Blue1Brown",
+        "title": "The determinant | Chapter 6, Essence of linear algebra",
+        "views": 5063450,
+        "views_on": "2026-11-27",
+        "mins": 10,
+        "approach": "the determinant as the factor by which a transformation scales area, then the zero case",
+        "why": "the standard picture, and the only one that makes the sign meaningful",
+        "misses": "3D determinant is mentioned only in passing; cofactor expansion is not derived"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=Cm0QXPoM-js",
+        "channel": "Aion",
+        "title": "What the Determinant Actually Means",
+        "views": 97074,
+        "views_on": "2026-11-27",
+        "mins": 8,
+        "approach": "builds the determinant from what a matrix does to a unit square",
+        "why": "the most careful recent build, with the algebra following the picture",
+        "misses": "no proof of the multiplication rule; applications absent"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=ER_96Mx-KEE",
+        "channel": "Khan Academy",
+        "title": "Interpreting determinants in terms of area | Matrices | Precalculus | Khan Academy",
+        "views": 37909,
+        "views_on": "2026-11-27",
+        "mins": 4,
+        "approach": "interprets a determinant as the area of a transformed unit square, with worked numbers",
+        "why": "the shortest correct link between the number and the picture",
+        "misses": "no zero case and no inverse; one idea only"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=E34M3F71urU",
+        "channel": "MathTheBeautiful",
+        "title": "Linear Algebra 14TBD: The Determinant is Zero ⇔ Matrix Is Singular",
+        "views": 24211,
+        "views_on": "2026-11-27",
+        "mins": 4,
+        "approach": "proves that a zero determinant is equivalent to a singular matrix",
+        "why": "the only candidate that argues the equivalence rather than asserting it",
+        "misses": "no geometry; the proof is algebraic and dry"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=KRPyY76faRs",
+        "channel": "DataMListic",
+        "title": "The Determinant - Explained",
+        "views": 28384,
+        "views_on": "2026-11-27",
+        "mins": 3,
+        "approach": "walks the definition and one 2x2 and 3x3 computation",
+        "why": "the clearest quick drill for computing one by hand",
+        "misses": "no interpretation; why the formula has that shape is not discussed"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=X5AKfID0aXQ",
+        "channel": "Vizuara",
+        "title": "Foundations for Machine Learning | A simple physical intuition for determinants [Lecture 6]",
+        "views": 10253,
+        "views_on": "2026-11-27",
+        "mins": 55,
+        "approach": "a long physical intuition for the determinant in machine learning",
+        "why": "the only source that connects the determinant to volumes in high dimensions",
+        "misses": "an hour long and assumes linear algebra already; not an introduction"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=2OJJhfKwrRc",
+        "channel": "Sri Chaitanya Academy NEET",
+        "title": "Singular Matrix and Non-Singular Matrix | Don't Memorise",
+        "views": 484124,
+        "views_on": "2026-11-27",
+        "mins": 2,
+        "approach": "defines singular and non-singular matrices through the determinant",
+        "why": "the fastest vocabulary fix for the zero case",
+        "misses": "no explanation of why zero means collapse; two minutes is a definition only"
+      }
+    ],
+    "gap": "none shows a transformation that squashes area to zero and then asks where the inverse went, so singularity is a test result rather than a visible collapse.",
+    "our_angle": "animate a matrix that flattens the plane onto a line, and let the lost dimension be the reason no inverse exists.",
+    "level": "undergrad",
+    "start": "3Blue1Brown — The determinant",
+    "domain": "Linear Algebra"
+  },
+  {
+    "id": "linear-regression",
+    "topic": "The line of best fit and what least squares minimises",
+    "prereqs": "scatter plots, mean, the equation of a line",
+    "candidates": [
+      {
+        "url": "https://www.youtube.com/watch?v=PaFPbb66DxQ",
+        "channel": "StatQuest with Josh Starmer",
+        "title": "The Main Ideas of Fitting a Line to Data (The Main Ideas of Least Squares and Linear Regression.)",
+        "views": 867427,
+        "views_on": "2026-11-27",
+        "mins": 9,
+        "approach": "fitting a line by minimising squared vertical distances, with the residuals shown",
+        "why": "the clearest statement of what is being minimised and why vertical",
+        "misses": "no derivation of the slope formula; no inference or uncertainty"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=P8hT5nDai6A",
+        "channel": "The Organic Chemistry Tutor",
+        "title": "Linear Regression Using Least Squares Method - Line of Best Fit Equation",
+        "views": 2159781,
+        "views_on": "2026-11-27",
+        "mins": 15,
+        "approach": "computes the least-squares line from a table of data",
+        "why": "the fastest route to the formula with worked numbers",
+        "misses": "no intuition for the criterion; squares are accepted without argument"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=S0ptaAXNxBU",
+        "channel": "AlphaOpt",
+        "title": "What is Least Squares?",
+        "views": 193152,
+        "views_on": "2026-11-27",
+        "mins": 3,
+        "approach": "what least squares means in two and a half minutes",
+        "why": "the best short answer to the question in the title",
+        "misses": "no data and no computation; a definition only"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=yMgFHbjbAW8",
+        "channel": "Khan Academy",
+        "title": "Introduction to residuals and least squares regression",
+        "views": 717765,
+        "views_on": "2026-11-27",
+        "mins": 8,
+        "approach": "residuals introduced, then the line that makes their squares smallest",
+        "why": "the best conceptual build from residuals to the criterion",
+        "misses": "no formula; the algebra is left for the next video"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=6OvhLPS7rj4",
+        "channel": "Khan Academy",
+        "title": "Squared error of regression line | Regression | Probability and Statistics | Khan Academy",
+        "views": 469226,
+        "views_on": "2026-11-27",
+        "mins": 7,
+        "approach": "why the squared error of a regression line is the quantity to minimise",
+        "why": "the only candidate that interrogates the square itself",
+        "misses": "no alternative criteria; robust regression never appears"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=PjeOmOz9jSY",
+        "channel": "Steve Brunton",
+        "title": "Linear Systems of Equations, Least Squares Regression, Pseudoinverse",
+        "views": 128561,
+        "views_on": "2026-11-27",
+        "mins": 12,
+        "approach": "least squares as a projection onto a column space, with the pseudoinverse",
+        "why": "the only one that explains the geometry behind the normal equations",
+        "misses": "lecture pacing; no data example"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=87S82fh4rI4",
+        "channel": "Cyrill Stachniss",
+        "title": "Least Squares - 5 Minutes with Cyrill",
+        "views": 23754,
+        "views_on": "2026-11-27",
+        "mins": 5,
+        "approach": "a five-minute summary of the least-squares problem and its solution",
+        "why": "the most efficient revision of the whole idea",
+        "misses": "no derivation and no residuals"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=dDMH65Mkal0",
+        "channel": "ML Insights",
+        "title": "Why Square the Errors? The Idea Behind Linear Regression",
+        "views": 2629,
+        "views_on": "2026-11-27",
+        "mins": 6,
+        "approach": "why the errors are squared rather than absolute, argued from likelihood",
+        "why": "the only candidate that gives the statistical reason for squaring",
+        "misses": "short and assumes some probability; no worked example"
+      }
+    ],
+    "gap": "none of them plots the residuals and shows a pattern the line cannot capture, so the assumption behind least squares is never tested.",
+    "our_angle": "fit a line to curved data, then look at the residuals, and let the shape of the leftovers be the argument.",
+    "level": "school → undergrad",
+    "start": "StatQuest with Josh Starmer — The Main Ideas of Fitting a Line to Data",
+    "domain": "Probability & Statistics"
+  },
+  {
+    "id": "primes-and-number-theory",
+    "topic": "Primes, the sieve, and why factoring is hard",
+    "prereqs": "multiplication, divisibility, factors",
+    "candidates": [
+      {
+        "url": "https://www.youtube.com/watch?v=EK32jo7i5LQ",
+        "channel": "3Blue1Brown",
+        "title": "Why do prime numbers make these spirals? | Dirichlet’s theorem and pi approximations",
+        "views": 7680959,
+        "views_on": "2026-11-27",
+        "mins": 22,
+        "approach": "primes plotted on spirals, then Dirichlet's theorem and pi hidden in the pattern",
+        "why": "the most beautiful answer to why primes matter, and it is honest about what it does not prove",
+        "misses": "no sieve and no factoring; the theorem is illustrated, not proved"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=zlm1aajH6gY",
+        "channel": "Quanta Magazine",
+        "title": "The Riemann Hypothesis, Explained",
+        "views": 8210750,
+        "views_on": "2026-11-27",
+        "mins": 16,
+        "approach": "the Riemann hypothesis explained through the prime distribution it controls",
+        "why": "the only candidate that shows what is still unknown about primes",
+        "misses": "no elementary prime facts; assumes the viewer knows why primes are the atoms"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=XGbOiYhHY2c",
+        "channel": "mathantics",
+        "title": "Math Antics - Prime Factorization",
+        "views": 3498917,
+        "views_on": "2026-11-27",
+        "mins": 7,
+        "approach": "prime factorisation worked with factor trees",
+        "why": "the cleanest school-level method for breaking a number down",
+        "misses": "no proof of uniqueness; factoring difficulty is not discussed"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=5gBtzdM5M5k",
+        "channel": "Math with Mr. J",
+        "title": "What are Prime Numbers? | Math with Mr. J",
+        "views": 1339782,
+        "views_on": "2026-11-27",
+        "mins": 5,
+        "approach": "what a prime is, with examples and non-examples",
+        "why": "the fastest correct definition for a beginner",
+        "misses": "no sieve, no factoring, no theory"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=V08g_lkKj6Q",
+        "channel": "Region 10 ESC",
+        "title": "Prime Numbers - Sieve of Eratosthenes",
+        "views": 947798,
+        "views_on": "2026-11-27",
+        "mins": 6,
+        "approach": "the sieve of Eratosthenes demonstrated step by step",
+        "why": "the clearest visual of the sieve actually running",
+        "misses": "no complexity discussion; why it is slow for large numbers is absent"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=qrKlPzceeqc",
+        "channel": "Polylog",
+        "title": "The OPTIMAL algorithm for factoring!",
+        "views": 64133,
+        "views_on": "2026-11-27",
+        "mins": 3,
+        "approach": "the best known factoring algorithms ranked by speed",
+        "why": "the only candidate that explains what makes factoring hard in practice",
+        "misses": "assumes algorithmic notation; no worked factorisation"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=tq8dTl74bL0",
+        "channel": "Udacity",
+        "title": "Factoring Is Still Hard - Applied Cryptography",
+        "views": 20747,
+        "views_on": "2026-11-27",
+        "mins": 3,
+        "approach": "why factoring is believed hard and what that buys cryptography",
+        "why": "the shortest correct link from factoring to security",
+        "misses": "three minutes; no algorithm and no numbers"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=S8pZW7TLZek",
+        "channel": "Math4CS",
+        "title": "The Quadratic Sieve: Fast Integer Factorization Algorithm  #SoME4",
+        "views": 2161,
+        "views_on": "2026-11-27",
+        "mins": 22,
+        "approach": "the quadratic sieve derived and demonstrated",
+        "why": "the only full treatment of a real factoring algorithm",
+        "misses": "long and specialised; no intuition for why it beats trial division"
+      }
+    ],
+    "gap": "none of them factors a number that is actually hard, so the difficulty is asserted rather than felt.",
+    "our_angle": "give the viewer a 20-digit semiprime, let trial division run out of time, and make the hardness a stopwatch result.",
+    "level": "school → curious adult",
+    "start": "3Blue1Brown — Why do prime numbers make these spirals?",
+    "domain": "Discrete/CS Maths"
+  },
+  {
+    "id": "sets-and-logic",
+    "topic": "Sets, quantifiers and the shape of a proof",
+    "prereqs": "basic algebra, the idea of a definition",
+    "candidates": [
+      {
+        "url": "https://www.youtube.com/watch?v=tyDKR4FG3Yw",
+        "channel": "TrevTutor",
+        "title": "INTRODUCTION to SET THEORY - DISCRETE MATHEMATICS",
+        "views": 2953807,
+        "views_on": "2026-11-27",
+        "mins": 17,
+        "approach": "set notation, operations and Venn diagrams built from scratch",
+        "why": "the most complete introduction to the objects a proof talks about",
+        "misses": "no logic and no proofs; quantifiers are absent"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=GJpezCUMOxA",
+        "channel": "Dr. Trefor Bazett",
+        "title": "Universal and Existential Quantifiers,  ∀ \"For All\" and ∃ \"There Exists\"",
+        "views": 471101,
+        "views_on": "2026-11-27",
+        "mins": 10,
+        "approach": "universal and existential quantifiers, with the negation rules",
+        "why": "the clearest treatment of why the order of quantifiers changes meaning",
+        "misses": "no sets beyond notation; proof technique is separate"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=gyoqX0W-NH4",
+        "channel": "TrevTutor",
+        "title": "PREDICATE LOGIC and QUANTIFIER NEGATION - DISCRETE MATHEMATICS",
+        "views": 589167,
+        "views_on": "2026-11-27",
+        "mins": 15,
+        "approach": "predicate logic and negating quantified statements, worked",
+        "why": "the best practice for the manipulation proofs actually use",
+        "misses": "no set theory; long lecture format"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=UN6Hd4UlrnM",
+        "channel": "Neso Academy",
+        "title": "Quantifiers",
+        "views": 600646,
+        "views_on": "2026-11-27",
+        "mins": 5,
+        "approach": "quantifiers defined with short examples",
+        "why": "the fastest correct vocabulary pass",
+        "misses": "no negation practice and no proofs"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=YYgepDY3rHw",
+        "channel": "zeropercent",
+        "title": "An Introduction to Mathematical Proofs",
+        "views": 283856,
+        "views_on": "2026-11-27",
+        "mins": 10,
+        "approach": "what a mathematical proof is and the standard templates",
+        "why": "the only candidate that shows the shape of a direct, contrapositive and contradiction proof",
+        "misses": "no logic background; assumes comfort with symbols"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=-6b-tQEBUT8",
+        "channel": "Dr. Trefor Bazett",
+        "title": "9 tips to help you PROVE MATH THEOREMS",
+        "views": 176831,
+        "views_on": "2026-11-27",
+        "mins": 15,
+        "approach": "nine habits that make proofs easier, from a working mathematician",
+        "why": "the most practical advice in the survey, and it is honest about failure",
+        "misses": "no formal logic; tips rather than a system"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=0rvKhma-3f4",
+        "channel": "Mathematical Visual Proofs",
+        "title": "Predicates and Quantifiers [Discrete Math Class]",
+        "views": 32076,
+        "views_on": "2026-11-27",
+        "mins": 10,
+        "approach": "predicates and quantifiers with visual notation",
+        "why": "the gentlest visual introduction to the symbols",
+        "misses": "no set theory and no proof practice"
+      }
+    ],
+    "gap": "none of them writes a proof that uses a quantifier it has just defined, so the logic and the proof stay in separate lessons.",
+    "our_angle": "state a theorem with two quantifiers, swap them, and show the statement become false.",
+    "level": "school → undergrad",
+    "start": "TrevTutor — INTRODUCTION to SET THEORY",
+    "domain": "Foundations"
+  },
+  {
+    "id": "conditional-probability",
+    "topic": "Conditional probability: given that",
+    "prereqs": "basic probability, fractions, two-way tables",
+    "candidates": [
+      {
+        "url": "https://www.youtube.com/watch?v=ibINrxJLvlM",
+        "channel": "Dr. Trefor Bazett",
+        "title": "Intro to Conditional Probability",
+        "views": 1746981,
+        "views_on": "2026-11-27",
+        "mins": 6,
+        "approach": "conditional probability defined as shrinking the sample space",
+        "why": "the cleanest statement of why the denominator changes",
+        "misses": "no independence and no Bayes; one idea only"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=_IgyaD7vOOA",
+        "channel": "StatQuest with Josh Starmer",
+        "title": "Conditional Probabilities, Clearly Explained!!!",
+        "views": 345050,
+        "views_on": "2026-11-27",
+        "mins": 11,
+        "approach": "conditional probabilities built from a table, with the conditioning made explicit",
+        "why": "the best worked intuition for what 'given' does to a population",
+        "misses": "no formula derivation; independence is mentioned late"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=sqDVrXq_eh0",
+        "channel": "The Organic Chemistry Tutor",
+        "title": "Conditional Probability With Venn Diagrams & Contingency Tables",
+        "views": 1589623,
+        "views_on": "2026-11-27",
+        "mins": 16,
+        "approach": "Venn diagrams and contingency tables, with both rules worked",
+        "why": "the most complete practice set for the two-table version of the problem",
+        "misses": "no conceptual discussion of dependence; drill-heavy"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=pIfpHdGVwLU",
+        "channel": "Khan Academy",
+        "title": "Conditional probability and independence | Probability | AP Statistics | Khan Academy",
+        "views": 221384,
+        "views_on": "2026-11-27",
+        "mins": 4,
+        "approach": "conditional probability and independence tested together",
+        "why": "the shortest correct treatment of the distinction that confuses everyone",
+        "misses": "no examples beyond one; Bayes is absent"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=aVqmWW3xmdU",
+        "channel": "Ace Tutors",
+        "title": "Mutually Exclusive vs. Independent Events EXPLAINED in 4 minutes",
+        "views": 559707,
+        "views_on": "2026-11-27",
+        "mins": 4,
+        "approach": "mutually exclusive versus independent, side by side",
+        "why": "the only candidate that fixes the most common misconception directly",
+        "misses": "no conditional formula; four minutes only"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=LS-_ihDKr2M",
+        "channel": "Simple Learning Pro",
+        "title": "Probability of Independent and Dependent Events (6.2)",
+        "views": 665911,
+        "views_on": "2026-11-27",
+        "mins": 7,
+        "approach": "independent and dependent events worked with and without replacement",
+        "why": "the best hands-on feel for how dependence changes an answer",
+        "misses": "no formal definition of independence; no Bayes"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=by3_weGwnMg",
+        "channel": "Harvard Online",
+        "title": "Conditional Probability Explained: Visual Intuition",
+        "views": 48807,
+        "views_on": "2026-11-27",
+        "mins": 5,
+        "approach": "conditional probability with a visual tree",
+        "why": "the briefest correct visual intuition",
+        "misses": "no examples; it stops before practice"
+      }
+    ],
+    "gap": "none shows the same event become more and less likely as the condition changes, so conditioning is a formula rather than a shift in information.",
+    "our_angle": "one population, three different given facts, and the same question answered three ways.",
+    "level": "school → undergrad",
+    "start": "Dr. Trefor Bazett — Intro to Conditional Probability",
+    "domain": "Probability & Statistics"
+  },
+  {
+    "id": "vectors-3d",
+    "topic": "Vectors in space and the cross product",
+    "prereqs": "2D vectors, components, the dot product",
+    "candidates": [
+      {
+        "url": "https://www.youtube.com/watch?v=eu6i7WJeinw",
+        "channel": "3Blue1Brown",
+        "title": "Cross products | Chapter 10, Essence of linear algebra",
+        "views": 2498361,
+        "views_on": "2026-11-27",
+        "mins": 9,
+        "approach": "the cross product computed as a determinant and read as an oriented area",
+        "why": "the only candidate that explains the direction convention rather than dictating it",
+        "misses": "no 3D geometry problems; the right-hand rule is assumed"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=xoeoGQ1Bzqc",
+        "channel": "Dr. Trefor Bazett",
+        "title": "Geometrically Defining the Cross Product | Multivariable Calculus",
+        "views": 113334,
+        "views_on": "2026-11-27",
+        "mins": 5,
+        "approach": "defines the cross product geometrically from area and perpendicularity",
+        "why": "the clearest derivation of why the formula has that shape",
+        "misses": "2D diagrams for a 3D object; no computation practice"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=gPnWm-IXoAY",
+        "channel": "Professor Dave Explains",
+        "title": "The Vector Cross Product",
+        "views": 1339290,
+        "views_on": "2026-11-27",
+        "mins": 7,
+        "approach": "the cross product defined, then worked on several vector pairs",
+        "why": "the best practice set for computing one correctly",
+        "misses": "no geometric meaning; the direction is a rule to memorise"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=w4x7RLUizJ0",
+        "channel": "Inductica",
+        "title": "The Physical Meaning of the Cross Product and Dot Product",
+        "views": 83541,
+        "views_on": "2026-11-27",
+        "mins": 17,
+        "approach": "the physical meaning of both products in torque and rotation",
+        "why": "the only candidate where the cross product is a physical quantity",
+        "misses": "long and discursive; no formal definition"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=zJvVhwaPT1g",
+        "channel": "Less Boring Lectures",
+        "title": "3D VECTOR Components in 2 Minutes! - Statics",
+        "views": 271204,
+        "views_on": "2026-11-27",
+        "mins": 2,
+        "approach": "3D components and the blue triangle method in two minutes",
+        "why": "the fastest fix for resolving a vector into components",
+        "misses": "statics convention only; no cross product"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=I2JGiSMF1UE",
+        "channel": "Jeff Hanson",
+        "title": "Statics: Lesson 8 - Intro to 3D Vectors & Blue Triangle Equations",
+        "views": 315636,
+        "views_on": "2026-11-27",
+        "mins": 15,
+        "approach": "3D vectors in an engineering statics setting, with worked component problems",
+        "why": "the best applied practice for 3D components",
+        "misses": "no cross product; assumes a statics course"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=3qZcgiTZRPA",
+        "channel": "Serpentine Integral",
+        "title": "The Vector Equation of a 3D Line",
+        "views": 32422,
+        "views_on": "2026-11-27",
+        "mins": 4,
+        "approach": "the vector equation of a line in 3D",
+        "why": "the only candidate covering lines, which is where 3D vectors get used",
+        "misses": "short and narrow; no planes or products"
+      }
+    ],
+    "gap": "none shows the cross product's magnitude as an area you could shade, so the link between the formula and the parallelogram stays verbal.",
+    "our_angle": "shade the parallelogram, compute the area both ways, and let the cross product fall out as the same number with a direction.",
+    "level": "undergrad",
+    "start": "3Blue1Brown — Cross products",
+    "domain": "Geometry"
+  },
+  {
+    "id": "related-rates",
+    "topic": "Related rates: two quantities changing together",
+    "prereqs": "differentiation, the chain rule, implicit differentiation",
+    "candidates": [
+      {
+        "url": "https://www.youtube.com/watch?v=qb40J4N1fa4",
+        "channel": "3Blue1Brown",
+        "title": "Implicit differentiation, what's going on here? | Chapter 6, Essence of calculus",
+        "views": 2363609,
+        "views_on": "2026-11-27",
+        "mins": 16,
+        "approach": "implicit differentiation as the engine behind every related-rate problem",
+        "why": "the only candidate that explains why differentiating both sides is legitimate",
+        "misses": "no worked rate problem; the application is left implicit"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=j6I3EXiKB2A",
+        "channel": "Professor Dave Explains",
+        "title": "Related Rates in Calculus",
+        "views": 946541,
+        "views_on": "2026-11-27",
+        "mins": 9,
+        "approach": "the classic ladder and balloon problems set up and solved",
+        "why": "the clearest full workflow from diagram to answer",
+        "misses": "no discussion of when the method fails; units are sketched"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=kQF9pOqmS0U",
+        "channel": "Khan Academy",
+        "title": "Related rates intro | Applications of derivatives | AP Calculus AB | Khan Academy",
+        "views": 458298,
+        "views_on": "2026-11-27",
+        "mins": 8,
+        "approach": "one related-rates problem built from the diagram to the derivative",
+        "why": "the best-paced first example, with the setup narrated",
+        "misses": "one example only; no cone or shadow problems"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=kBVDSu7v8os",
+        "channel": "Khan Academy",
+        "title": "Related rates: Falling ladder | Applications of derivatives | AP Calculus AB | Khan Academy",
+        "views": 564075,
+        "views_on": "2026-11-27",
+        "mins": 6,
+        "approach": "the falling ladder worked completely, including the sign",
+        "why": "the best single problem for seeing why the rate is negative",
+        "misses": "no general method; one geometry only"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=-En2IABPR0I",
+        "channel": "The Organic Chemistry Tutor",
+        "title": "Related Rates - The Shadow Problem",
+        "views": 742339,
+        "views_on": "2026-11-27",
+        "mins": 11,
+        "approach": "the shadow problem worked with similar triangles and the chain rule",
+        "why": "the only candidate that combines geometry with the derivative properly",
+        "misses": "no conceptual explanation; a worked drill"
+      }
+    ],
+    "gap": "none checks the answer against a finite change, so the instantaneous rate is never compared with what actually happened over a second.",
+    "our_angle": "measure the ladder over a real interval, then compare the average rate with the derivative at one instant.",
+    "level": "school → early undergrad",
+    "start": "3Blue1Brown — Implicit differentiation, what's going on here?",
+    "domain": "Calculus"
+  },
+  {
+    "id": "greedy-algorithms",
+    "topic": "Greedy algorithms: when the best next step is wrong",
+    "prereqs": "loops, arrays, big-O notation helps",
+    "candidates": [
+      {
+        "url": "https://www.youtube.com/watch?v=HzeK7g8cD0Y",
+        "channel": "GeeksforGeeks",
+        "title": "Introduction to Greedy Algorithms | GeeksforGeeks",
+        "views": 882272,
+        "views_on": "2026-11-27",
+        "mins": 6,
+        "approach": "what a greedy algorithm is, with the classic examples",
+        "why": "the clearest first definition and the standard example set",
+        "misses": "no failure case; the correctness question is not raised"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=5d5tVcUAzJU",
+        "channel": "Professor Bryce",
+        "title": "Greedy Exchange Arguments (Algorithms 09)",
+        "views": 23470,
+        "views_on": "2026-11-27",
+        "mins": 26,
+        "approach": "exchange arguments for proving a greedy choice safe",
+        "why": "the only candidate that supplies the proof technique the topic needs",
+        "misses": "long lecture; no simple counterexample first"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=zx2deFr_zdw",
+        "channel": "VarPi",
+        "title": "Greedy Algorithms - Algorithms Part 6",
+        "views": 2322,
+        "views_on": "2026-11-27",
+        "mins": 9,
+        "approach": "greedy strategy on several problems, with the choice made explicit",
+        "why": "the best pace for seeing the pattern across problems",
+        "misses": "no counterexample and no proof; assumes comfort with algorithms"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=xxHX3wKe68M",
+        "channel": "Dr. Muhammad Aasim Qureshi",
+        "title": "Greedy Algorithms - Part II | Coin Change Problem: When Greedy Works and Fails",
+        "views": 257,
+        "views_on": "2026-11-27",
+        "mins": 14,
+        "approach": "coin change where greedy works and where it fails",
+        "why": "the only candidate built around a failure, which is the point of the topic",
+        "misses": "tiny audience and rough production; no proof"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=KnWorqyDSLA",
+        "channel": "ByteQuest",
+        "title": "Coin Change Problem | Minimum Number Of Coins Needed | Dynamic Programming | LeetCode 322",
+        "views": 64190,
+        "views_on": "2026-11-27",
+        "mins": 4,
+        "approach": "the coin change problem solved by dynamic programming after greedy fails",
+        "why": "the best contrast between the two strategies on one problem",
+        "misses": "no greedy proof; assumes DP is known"
+      }
+    ],
+    "gap": "none proves a greedy algorithm correct or produces the counterexample that kills one, so 'it works here' is a habit rather than a claim.",
+    "our_angle": "run greedy on a coin system where it fails, then repair it with the exchange argument.",
+    "level": "undergrad → curious adult",
+    "start": "GeeksforGeeks — Introduction to Greedy Algorithms",
+    "domain": "Discrete/CS Maths"
+  },
+  {
+    "id": "polynomials-and-roots",
+    "topic": "Polynomials, roots and the fundamental theorem",
+    "prereqs": "factorising, the quadratic formula, complex numbers help",
+    "candidates": [
+      {
+        "url": "https://www.youtube.com/watch?v=shEk8sz1oOw",
+        "channel": "Numberphile",
+        "title": "Fundamental Theorem of Algebra - Numberphile",
+        "views": 1472159,
+        "views_on": "2026-11-27",
+        "mins": 15,
+        "approach": "the fundamental theorem of algebra explained, with the winding argument sketched",
+        "why": "the only candidate that explains why every polynomial has a root",
+        "misses": "no proof in full; the analytic argument is gestured at"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=3ViClSc2NiY",
+        "channel": "Euler's Disciples",
+        "title": "The Fundamental Theorem of Algebra, proved by winding",
+        "views": 3325,
+        "views_on": "2026-11-27",
+        "mins": 12,
+        "approach": "the fundamental theorem proved by winding a curve around the origin",
+        "why": "the only complete proof in the survey, and it is visual",
+        "misses": "long setup; assumes comfort with complex numbers"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=a5x4lwnvHM0",
+        "channel": "The Organic Chemistry Tutor",
+        "title": "How To Graph Polynomial Functions Using End Behavior, Multiplicity & Zeros",
+        "views": 2319962,
+        "views_on": "2026-11-27",
+        "mins": 20,
+        "approach": "end behaviour, zeros and multiplicity used to sketch polynomials",
+        "why": "the best practical link from roots to the shape of the graph",
+        "misses": "no factor theorem; sketching rules are given, not derived"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=jrFLb9ZoZH0",
+        "channel": "Khan Academy",
+        "title": "Multiplicity of zeros of polynomials | Polynomial graphs | Algebra 2 | Khan Academy",
+        "views": 147890,
+        "views_on": "2026-11-27",
+        "mins": 7,
+        "approach": "multiplicity of zeros and what it does at the axis",
+        "why": "the clearest short treatment of the touching-versus-crossing distinction",
+        "misses": "one idea; no factorisation practice"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=p1lSRAeEMR0",
+        "channel": "The Organic Chemistry Tutor",
+        "title": "Remainder Theorem and Synthetic Division of Polynomials",
+        "views": 1395314,
+        "views_on": "2026-11-27",
+        "mins": 11,
+        "approach": "the remainder theorem with synthetic division worked repeatedly",
+        "why": "the fastest way to compute remainders without dividing",
+        "misses": "no factor theorem proof; drill format"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=xBD2sbfmtB8",
+        "channel": "Eddie Woo",
+        "title": "Remainder & Factor Theorem (1 of 2: How do we calculate remainders without dividing?)",
+        "views": 98738,
+        "views_on": "2026-11-27",
+        "mins": 9,
+        "approach": "remainder and factor theorem built from the division identity",
+        "why": "the clearest explanation of why the remainder is f(a)",
+        "misses": "two-part series; no graphing"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=hPgL_bqa_fM",
+        "channel": "1st Class Maths",
+        "title": "The Factor Theorem",
+        "views": 165525,
+        "views_on": "2026-11-27",
+        "mins": 12,
+        "approach": "the factor theorem applied to factorising cubics",
+        "why": "the best worked application of the theorem",
+        "misses": "no proof; assumes the remainder theorem"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=CwvuZ8aHyH4",
+        "channel": "Aleph 0",
+        "title": "What is the square root of two? | The Fundamental Theorem of Galois Theory",
+        "views": 322137,
+        "views_on": "2026-11-27",
+        "mins": 25,
+        "approach": "Galois theory framing of why some roots cannot be written with radicals",
+        "why": "the only candidate that says where the story goes after the fundamental theorem",
+        "misses": "graduate-level; far beyond the topic"
+      }
+    ],
+    "gap": "none connects a root to a factor in a way you can check by multiplying back, so the factor theorem stays a rule about substitution.",
+    "our_angle": "divide, multiply back, and let the remainder appear as the thing that did not divide.",
+    "level": "school → undergrad",
+    "start": "Numberphile — Fundamental Theorem of Algebra",
+    "domain": "Algebra"
+  },
+  {
+    "id": "spherical-navigation",
+    "topic": "Great circles and why the map lies",
+    "prereqs": "circles, angles, latitude and longitude",
+    "candidates": [
+      {
+        "url": "https://www.youtube.com/watch?v=kIID5FDi2JQ",
+        "channel": "Vox",
+        "title": "Why all world maps are wrong",
+        "views": 23798990,
+        "views_on": "2026-11-27",
+        "mins": 6,
+        "approach": "why every flat map distorts something, demonstrated with projections",
+        "why": "the best honest account of the map's lie, which is the topic's premise",
+        "misses": "no great circles or navigation; distortion only"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=2QpuLS_vOXs",
+        "channel": "StarTalk",
+        "title": "Why Some Circles Are Greater Than Others",
+        "views": 1314195,
+        "views_on": "2026-11-27",
+        "mins": 12,
+        "approach": "great circles explained through flight paths and the globe",
+        "why": "the clearest intuition for why the shortest path curves on a map",
+        "misses": "no calculation; no spherical trigonometry"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=a4L-coX4HLY",
+        "channel": "Beau Janzen",
+        "title": "Creating Geodesics on a Sphere",
+        "views": 445160,
+        "views_on": "2026-11-27",
+        "mins": 3,
+        "approach": "geodesics on a sphere constructed visually",
+        "why": "the only candidate that builds a great circle as the intersection with a plane through the centre",
+        "misses": "short; no navigation and no distance formula"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=UNwcQ-OuJ14",
+        "channel": "SAILORSTUBE",
+        "title": "Calculation of Great Circle ( GC) Distance Example 2",
+        "views": 59838,
+        "views_on": "2026-11-27",
+        "mins": 7,
+        "approach": "a great-circle distance computed with the spherical formula",
+        "why": "the only worked calculation in the survey",
+        "misses": "seafaring notation; no derivation of the formula"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=02HHoNN3cuE",
+        "channel": "CodeLucky",
+        "title": "Great Circles Explained: Sphere & Plane Intersection | Geometry Basics",
+        "views": 1146,
+        "views_on": "2026-11-27",
+        "mins": 3,
+        "approach": "great circles defined as sphere-plane intersections",
+        "why": "the fastest correct definition",
+        "misses": "no examples; under two minutes"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=-PoFLtoSvxw",
+        "channel": "kanwaljeet singh",
+        "title": "The Great Circles and the Small Circles",
+        "views": 37892,
+        "views_on": "2026-11-27",
+        "mins": 1,
+        "approach": "great and small circles distinguished on a globe",
+        "why": "the quickest fix for the vocabulary",
+        "misses": "no route, no distance, no map"
+      }
+    ],
+    "gap": "none draws the same route on a globe and on a flat map side by side, so the distortion is described rather than seen.",
+    "our_angle": "plot one flight path on both surfaces at once and let the straight line on the map become the curve it really is.",
+    "level": "school → curious adult",
+    "start": "Vox — Why all world maps are wrong",
     "domain": "Applications"
   }
 ]

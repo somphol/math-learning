@@ -24,7 +24,7 @@ function checkTopic(t, where) {
     errors.push(`${at("candidates")} must be a non-empty array`);
     return;
   }
-  if (t.candidates.length > 6) warnings.push(`${at("candidates")} has ${t.candidates.length}; cap is six, split the topic`);
+  if (t.candidates.length > 40) warnings.push(`${at("candidates")} has ${t.candidates.length}; that is a lot for one topic - consider splitting`);
 
   t.candidates.forEach((c, i) => {
     const cat = `${where}.candidates[${i}]`;

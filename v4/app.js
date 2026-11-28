@@ -106,8 +106,11 @@ function card(t) {
       </div>
 
       ${rest.length ? `<div class="more">
-        <p class="lbl" style="margin:0 0 6px">Complete list · all ${t.candidates.length} videos on this topic</p>
-        ${rest.map(altRow).join("")}</div>` : `<div class="more"><p class="lbl" style="margin:0">Complete list · 1 video</p></div>`}
+        <p class="lbl" style="margin:0 0 6px">All ${t.candidates.length} videos on this topic${rest.length > 4 ? ` · showing 5` : ""}</p>
+        <div class="alts">${rest.slice(0, 4).map(altRow).join("")}</div>
+        ${rest.length > 4 ? `<div class="alts" id="more-${esc(t.id)}" hidden>${rest.slice(4).map(altRow).join("")}</div>
+        <button class="chip" style="margin-top:10px" data-expand="${esc(t.id)}">Show the other ${rest.length - 4}</button>` : ""}
+      </div>` : `<div class="more"><p class="lbl" style="margin:0">1 video on this topic</p></div>`}
     </div>
   </article>`;
 }
@@ -253,6 +256,13 @@ function wire() {
   });
 
   document.addEventListener("click", e => {
+    const ex = e.target.closest("[data-expand]");
+    if (ex) {
+      const id = ex.dataset.expand;
+      const rest2 = document.getElementById("more-" + id);
+      if (rest2) { const open = !rest2.hidden; rest2.hidden = open; ex.textContent = open ? `Show the other ${rest2.children.length}` : "Show fewer"; }
+      return;
+    }
     const sv = e.target.closest("[data-save]");
     if (sv && sv.dataset.save) { const u = sv.dataset.save; saved.has(u) ? saved.delete(u) : saved.add(u); save(); renderDrawer(); return; }
     const rm = e.target.closest("[data-remove]");

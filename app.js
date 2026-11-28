@@ -170,6 +170,7 @@ function matches(t) {
 function render() {
   const list = DATA.filter(matches);
   out.innerHTML = list.map(card).join("");
+  syncHeaderOffset();
   renderToc(list);
   renderPills();
   clearBtn.classList.toggle("hidden", !state.q && state.domain === "All" && !state.measuredOnly);
@@ -178,6 +179,12 @@ function render() {
     emptyEl.innerHTML = `Nothing matches${state.q ? ` “${esc(state.q)}”` : ""}. This map holds ${DATA.length} topics and ${DATA.reduce((n, t) => n + t.candidates.length, 0)} videos — try a channel name, or clear the filters.`;
   }
   syncHashHighlight();
+}
+
+function syncHeaderOffset() {
+  const h = document.querySelector("header");
+  if (!h) return;
+  document.documentElement.style.setProperty("--header-h", Math.round(h.getBoundingClientRect().height) + "px");
 }
 
 function scrollToHash(smooth = true) {
@@ -258,6 +265,11 @@ document.addEventListener("click", (e) => {
   syncHashHighlight();
 });
 window.addEventListener("hashchange", () => { scrollToHash(false); syncHashHighlight(); });
+window.addEventListener("resize", syncHeaderOffset);
+if ("ResizeObserver" in window) {
+  const hdr = document.querySelector("header");
+  if (hdr) new ResizeObserver(syncHeaderOffset).observe(hdr);
+}
 
 // Load
 async function load() {
@@ -273,7 +285,8 @@ async function load() {
     statusEl.innerHTML = `Showing <strong>sample data</strong> — <code>topics.json</code> could not be loaded (${esc(err.message)}). Serve this folder over HTTP to see the real map.`;
   }
   render();
-  if (location.hash) requestAnimationFrame(() => scrollToHash(false));
+  syncHeaderOffset();
+  if (location.hash) requestAnimationFrame(() => { syncHeaderOffset(); scrollToHash(false); });
 }
 
 initTheme();

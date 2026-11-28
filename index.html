@@ -31,8 +31,9 @@
   /* Fallbacks that hold the page together if the CDN is blocked. */
   :root { color-scheme: dark; }
   html:not(.dark) { color-scheme: light; }
-  html { scroll-padding-top: 14.5rem; }            /* mobile header is ~217px */
-  @media (min-width: 640px) { html { scroll-padding-top: 11rem; } }
+  /* The sticky header grows with the number of domain pills, which comes from the data.
+     A fixed offset cannot track it, so app.js measures the header and sets --header-h. */
+  html { scroll-padding-top: calc(var(--header-h, 240px) + 12px); }
   body { margin: 0; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
   .flash { animation: flash 1.6s ease-out 1; }
   @keyframes flash { 0%,40% { background-color: rgb(121 192 255 / .14); } 100% { background-color: transparent; } }
